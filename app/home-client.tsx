@@ -8,6 +8,7 @@ import { HeroGeometric } from "@/components/ui/shadcn-io/shape-landing-hero";
 import { ArrowRight, Mail, MessageCircle, Plus, Minus, CheckCircle, Clock, MapPin, ExternalLink, Globe, Smartphone, Palette, Search } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { LocalPresence } from "@/components/local-presence";
 import { useLanguage } from "@/lib/language-context";
 
 export default function HomeClient() {
@@ -281,100 +282,7 @@ export default function HomeClient() {
         </div>
       </section>
 
-      {/* Local SEO / Belgian Service Areas Section */}
-      <section id="local-presence" className="w-full max-w-6xl py-32 flex flex-col gap-16">
-        <div className="text-left space-y-2">
-          <h2 className="text-sm font-bold tracking-widest uppercase text-neutral-400">{t.localSeo.title}</h2>
-          <AnimatedText
-            text={t.localSeo.subtitle}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-[1.1]"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left card: local agency description */}
-          <div className="lg:col-span-7 group relative p-8 sm:p-10 border border-neutral-300 dark:border-neutral-850 rounded-[2rem] bg-white/50 dark:bg-neutral-900/50 backdrop-blur-xl hover:border-neutral-900 dark:hover:border-white transition-all duration-500 flex flex-col justify-between overflow-hidden">
-            {/* Ambient background glow inside the card */}
-            <div className="absolute -right-20 -top-20 w-60 h-60 rounded-full bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-transparent blur-3xl group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
-            <div className="absolute -left-20 -bottom-20 w-60 h-60 rounded-full bg-gradient-to-tr from-rose-500/10 via-orange-500/5 to-transparent blur-3xl group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
-            
-            <div className="space-y-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 text-xs font-bold uppercase tracking-wider">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>{t.localSeo.badgeService}</span>
-              </div>
-              
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-                {t.localSeo.cardTitle}
-              </h3>
-              
-              <p className="text-neutral-500 dark:text-neutral-400 leading-relaxed text-sm sm:text-base">
-                {t.localSeo.cardDesc}
-              </p>
-
-              <div className="border-t border-neutral-200 dark:border-neutral-800/80 pt-6">
-                <h4 className="font-bold text-foreground text-sm uppercase tracking-wider mb-3">
-                  {t.localSeo.whyLocalTitle}
-                </h4>
-                <p className="text-neutral-500 dark:text-neutral-400 text-xs sm:text-sm leading-relaxed">
-                  {t.localSeo.whyLocalDesc}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3 relative z-10">
-              {["Bruxelles", "Liège", "Waterloo", "Namur", "Mons", "Charleroi"].map((city) => (
-                <span key={city} className="px-3.5 py-1.5 rounded-full border border-neutral-250 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-indigo-500/5 hover:border-indigo-500/30 dark:hover:border-indigo-400/30 transition-all duration-300 cursor-default">
-                  {city}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Right card: Interactive list of locations & Regions */}
-          <div className="lg:col-span-5 p-8 sm:p-10 border border-neutral-300 dark:border-neutral-800 rounded-[2rem] bg-white/30 dark:bg-neutral-900/30 backdrop-blur-xl flex flex-col justify-between">
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-xs font-bold tracking-widest uppercase text-neutral-400 mb-4">{t.localSeo.regionsTitle}</h3>
-                <div className="space-y-3">
-                  {t.localSeo.regions.map((region, idx) => (
-                    <div key={idx} className="flex items-center gap-3 group">
-                      <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 group-hover:scale-150 transition-transform duration-305" />
-                      <span className="text-sm font-semibold text-foreground/80 group-hover:text-foreground transition-colors">
-                        {region}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="border-t border-neutral-200 dark:border-neutral-800 pt-6">
-                <h3 className="text-xs font-bold tracking-widest uppercase text-neutral-400 mb-4">{t.localSeo.citiesTitle}</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {t.localSeo.cities.map((city, idx) => (
-                    <div key={idx} className="p-3 rounded-xl bg-neutral-100/50 dark:bg-neutral-800/30 border border-neutral-200/50 dark:border-neutral-800/50 hover:border-indigo-500/30 dark:hover:border-indigo-400/30 hover:bg-indigo-500/[0.02] dark:hover:bg-indigo-400/[0.02] transition-all duration-300 group">
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400 group-hover:animate-bounce" />
-                        <span className="text-[11px] sm:text-xs font-bold text-foreground/90 group-hover:text-foreground">
-                          {city}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Micro-callout */}
-            <div className="mt-8 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-400">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Disponible pour réunions physiques & Teams
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <LocalPresence />
 
       {/* FAQ Section */}
       <section id="faq" className="w-full max-w-4xl py-32 flex flex-col gap-12">

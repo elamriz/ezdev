@@ -14,24 +14,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryzq.dev"),
-  title: "Ryzq Digital | Agence Web & Mobile Bruxelles - Développement Premium",
-  description: "Agence digitale à Bruxelles spécialisée en développement web, applications mobiles et design UI/UX. Next.js, React, SEO. Réponse sous 24h. Basé en Belgique.",
-  keywords: [
-    "agence web Bruxelles",
-    "développement web Belgique",
-    "application mobile Bruxelles",
-    "Next.js Belgique",
-    "React developer Bruxelles",
-    "SEO Bruxelles",
-    "agence digitale Belgique",
-    "développeur fullstack Bruxelles",
-    "UI/UX design Belgique",
-    "création site web Bruxelles",
-  ],
+  title: "Ryzq Digital | Sites web pour artisans et PME en Hainaut",
+  description: "Création et refonte de sites vitrines pour artisans et PME en Hainaut. Présentez vos services et facilitez les demandes de devis sur mobile.",
+  keywords: ["création site web Hainaut", "site vitrine artisan", "refonte site web PME"],
   authors: [{ name: "Ryzq Digital" }],
   openGraph: {
-    title: "Ryzq Digital | Agence Web & Mobile Bruxelles",
-    description: "Transformons vos idées en expériences digitales d'exception. Développement web, apps mobiles, SEO.",
+    title: "Ryzq Digital | Sites web pour artisans et PME en Hainaut",
+    description: "Création et refonte de sites vitrines pour artisans et PME en Hainaut. Présentez vos services et facilitez les demandes de devis sur mobile.",
     url: "https://ryzq.dev",
     siteName: "Ryzq Digital",
     locale: "fr_BE",
@@ -39,8 +28,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ryzq Digital | Agence Web Bruxelles",
-    description: "Agence digitale spécialisée en développement web et mobile premium.",
+    title: "Ryzq Digital | Sites web pour artisans et PME en Hainaut",
+    description: "Création et refonte de sites vitrines pour artisans et PME en Hainaut. Présentez vos services et facilitez les demandes de devis sur mobile.",
   },
   alternates: {
     canonical: "https://ryzq.dev",
