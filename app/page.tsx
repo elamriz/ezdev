@@ -26,38 +26,16 @@ export default function Home() {
   // Structured Data for Local Business SEO
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "ProfessionalService",
     "@id": "https://ryzq.dev",
     name: "Ryzq Digital",
-    description: "Agence digitale spécialisée en développement web, applications mobiles et design UI/UX à Bruxelles",
+    description: "Création et refonte de sites web pour artisans et PME du Hainaut et de Belgique",
     url: "https://ryzq.dev",
     telephone: "+32470886024",
     email: "hello@ryzq.dev",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Bruxelles",
-      addressRegion: "Bruxelles-Capitale",
-      addressCountry: "BE",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 50.8503,
-      longitude: 4.3517,
-    },
     areaServed: [
-      {
-        "@type": "City",
-        name: "Bruxelles",
-      },
-      {
-        "@type": "Country",
-        name: "Belgique",
-      },
-    ],
-    priceRange: "€€",
-    openingHours: "Mo-Fr 09:00-18:00",
-    sameAs: [
-      "https://ryzq.dev",
+      { "@type": "AdministrativeArea", name: "Hainaut" },
+      { "@type": "Country", name: "Belgique" },
     ],
     serviceType: [
       "Développement Web",
@@ -266,8 +244,8 @@ export default function Home() {
                           )}
                           <div className="flex-1" />
                           {isInProgress && (
-                            <div className="px-1.5 py-0.5 md:px-2.5 md:py-1 bg-amber-500/90 text-white rounded-full flex items-center gap-1 shadow-lg backdrop-blur-sm">
-                              <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
+                            <div className="px-1.5 py-0.5 md:px-2.5 md:py-1 bg-neutral-900/90 text-white rounded-full flex items-center gap-1 shadow-lg backdrop-blur-sm">
+                              <span className="w-1.5 h-1.5 bg-white rounded-full" />
                               <span className="text-[7px] md:text-[10px] font-bold uppercase tracking-wide">
                                 {t.projects.inProgress}
                               </span>
@@ -299,7 +277,7 @@ export default function Home() {
                               target="_blank"
                               className="px-3 py-1 bg-foreground text-background text-[10px] md:text-xs font-bold rounded-full flex items-center gap-1.5 transition-transform hover:scale-105 shadow-sm"
                             >
-                              <span>Demo</span>
+                              <span>Démo</span>
                               <ExternalLink className="w-3 h-3 md:w-3.5 md:h-3.5" />
                             </Link>
                           )}
@@ -372,7 +350,7 @@ export default function Home() {
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3 relative z-10">
-                {["Bruxelles", "Liège", "Waterloo", "Namur", "Mons", "Charleroi"].map((city) => (
+                {["Manage", "La Louvière", "Nivelles", "Mons", "Charleroi", "Bruxelles"].map((city) => (
                   <span key={city} className="px-3.5 py-1.5 rounded-full border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 text-xs font-semibold text-neutral-600 dark:text-neutral-350 hover:bg-indigo-500/5 hover:border-indigo-500/30 dark:hover:border-indigo-400/30 transition-all duration-300 cursor-default">
                     {city}
                   </span>
