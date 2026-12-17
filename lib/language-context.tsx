@@ -72,18 +72,9 @@ type Translations = {
         phonetic: string;
         meaning: string;
     };
-    localSeo: {
+    localPresence: {
         title: string;
-        subtitle: string;
-        citiesTitle: string;
-        cities: string[];
-        regionsTitle: string;
-        regions: string[];
-        cardTitle: string;
-        cardDesc: string;
-        whyLocalTitle: string;
-        whyLocalDesc: string;
-        badgeService: string;
+        description: string;
     };
 };
 
@@ -191,18 +182,9 @@ const translations: Record<Language, Translations> = {
             phonetic: "/rizq/",
             meaning: "Rizq (رِزْق) désigne la provision, la subsistance, ou tout ce qui est bénéfique et accordé. Cela symbolise l'abondance et la valeur que nous apportons à vos projets.",
         },
-        localSeo: {
-            title: "PRÉSENCE LOCALE",
-            subtitle: "Votre Agence Web & Mobile de Proximité en Belgique",
-            citiesTitle: "Villes et communes prioritaires",
-            cities: ["Bruxelles (Uccle, Ixelles, Etterbeek)", "Liège & sa province", "Namur & Gembloux", "Waterloo & Brabant Wallon", "Charleroi & Mons", "Wavre & Nivelles"],
-            regionsTitle: "Régions desservies",
-            regions: ["Région de Bruxelles-Capitale", "Région Wallonne (Wallonie)", "Brabant Wallon", "Flandre (Gand, Anvers)"],
-            cardTitle: "Un accompagnement sur-mesure",
-            cardDesc: "Que vous soyez à Bruxelles, Liège ou Waterloo, nous concevons des sites vitrines, e-commerce, applications web Next.js et applications mobiles sur mesure. Nous comprenons les spécificités du marché belge pour maximiser votre impact.",
-            whyLocalTitle: "Pourquoi le SEO Local en Belgique ?",
-            whyLocalDesc: "Cibler précisément les recherches locales comme 'Création site web Bruxelles' ou 'Développeur Next.js Belgique' permet d'attirer des clients qualifiés et de dominer le marché belge de la transformation digitale.",
-            badgeService: "Partout en Belgique",
+        localPresence: {
+            title: "Basés dans le Hainaut",
+            description: "On accompagne les entreprises du coin et on travaille aussi à distance partout en Belgique.",
         },
     },
     en: {
@@ -308,18 +290,9 @@ const translations: Record<Language, Translations> = {
             phonetic: "/rizq/",
             meaning: "Rizq (رِزْق) refers to provision, sustenance, or anything beneficial granted. It symbolizes the abundance and value we bring to your projects.",
         },
-        localSeo: {
-            title: "LOCAL PRESENCE",
-            subtitle: "Your Near-by Web & Mobile Agency in Belgium",
-            citiesTitle: "Priority cities & municipalities",
-            cities: ["Brussels (Uccle, Ixelles, Etterbeek)", "Liège & province", "Namur & Gembloux", "Waterloo & Walloon Brabant", "Charleroi & Mons", "Wavre & Nivelles"],
-            regionsTitle: "Regions served",
-            regions: ["Brussels-Capital Region", "Walloon Region (Wallonia)", "Walloon Brabant", "Flanders (Ghent, Antwerp)"],
-            cardTitle: "Tailor-made local support",
-            cardDesc: "Whether you are in Brussels, Liège or Waterloo, we design tailor-made showcase websites, e-commerce, Next.js web applications and mobile apps. We understand the specificities of the Belgian market to maximize your impact.",
-            whyLocalTitle: "Why Local SEO in Belgium?",
-            whyLocalDesc: "Precisely targeting local searches like 'Brussels website creation' or 'Next.js developer Belgium' attracts qualified customers and helps dominate the Belgian digital transformation market.",
-            badgeService: "Everywhere in Belgium",
+        localPresence: {
+            title: "Based in Hainaut",
+            description: "We work with local businesses and remotely across Belgium.",
         },
     },
 };
