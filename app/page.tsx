@@ -46,6 +46,7 @@ export default function Home() {
     sameAs: ["https://ryzq.dev", "https://github.com/elamriz"],
     serviceType: [
       "Création de site web",
+      "Création de boutique e-commerce & Shopify",
       "Développement Next.js",
       "Application Mobile iOS & Android",
       "UI/UX Design",
@@ -61,6 +62,14 @@ export default function Home() {
             "@type": "Service",
             name: "Création de site web & SaaS Next.js",
             url: "https://ryzq.dev/creation-site-web-hainaut",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Création de boutique e-commerce & Shopify",
+            url: "https://ryzq.dev/creation-ecommerce-shopify-belgique",
           },
         },
         {
@@ -104,7 +113,7 @@ export default function Home() {
         name: "Quels types de projets réalisez-vous ?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Nous concevons des sites vitrines orientés conversion, des plateformes e-commerce, des applications web SaaS sur mesure (Next.js) ainsi que des applications mobiles iOS et Android.",
+          text: "Nous concevons des sites vitrines orientés conversion, des boutiques e-commerce (Shopify ou sur mesure avec Bancontact), des applications web SaaS (Next.js) ainsi que des applications mobiles iOS et Android.",
         },
       },
       {

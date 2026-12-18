@@ -30,6 +30,7 @@ export const metadata: Metadata = {
   keywords: [
     "agence web Hainaut",
     "création site web Manage",
+    "création e-commerce Shopify Belgique",
     "développeur web La Louvière",
     "agence digitale Wallonie",
     "développement web Belgique",

@@ -102,6 +102,14 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
+                  href="/creation-ecommerce-shopify-belgique"
+                  className="text-foreground/80 transition-colors hover:text-brand"
+                >
+                  E-commerce & Shopify
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/developpement-application-mobile-belgique"
                   className="text-foreground/80 transition-colors hover:text-brand"
                 >
