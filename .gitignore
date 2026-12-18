@@ -32,6 +32,12 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# Google Search Console credentials & local SEO reports
+gsc-service-account.json
+*.credentials.json
+.seo-reports/
 
 # vercel
 .vercel
