@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "seo:auth": "node scripts/gsc.mjs auth",
     "seo:sites": "node scripts/gsc.mjs sites",
     "seo:submit": "node scripts/gsc.mjs submit",
     "seo:inspect": "node scripts/gsc.mjs inspect",

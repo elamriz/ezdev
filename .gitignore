@@ -36,6 +36,8 @@ yarn-error.log*
 
 # Google Search Console credentials & local SEO reports
 gsc-service-account.json
+gsc-oauth-client.json
+.gsc-token.json
 *.credentials.json
 .seo-reports/
 

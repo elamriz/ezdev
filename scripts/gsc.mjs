@@ -3,7 +3,13 @@
 /**
  * Google Search Console API CLI for ryzq.dev
  *
+ * Supports BOTH:
+ *   1. OAuth2 Desktop flow (`npm run seo:auth`) — recommended when org policy
+ *      disables Service Account key creation (`iam.disableServiceAccountKeyCreation`).
+ *   2. Service Account JSON key (`GSC_SERVICE_ACCOUNT_JSON` or `GSC_CLIENT_EMAIL` + `GSC_PRIVATE_KEY`).
+ *
  * Commands:
+ *   node scripts/gsc.mjs auth           Authenticate via Google OAuth2 and save refresh token
  *   node scripts/gsc.mjs sites          List verified GSC properties accessible to credentials
  *   node scripts/gsc.mjs submit         Submit https://ryzq.dev/sitemap.xml and show status
  *   node scripts/gsc.mjs inspect        Inspect indexing & rich-results status for all site URLs
@@ -14,10 +20,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import http from "node:http";
 
 const DEFAULT_SITE_URL = "sc-domain:ryzq.dev";
 const BASE_PUBLIC_URL = "https://ryzq.dev";
 const SITEMAP_URL = `${BASE_PUBLIC_URL}/sitemap.xml`;
+const OAUTH_TOKEN_FILE = path.resolve(process.cwd(), ".gsc-token.json");
+const GSC_SCOPE = "https://www.googleapis.com/auth/webmasters";
 
 function loadEnvFiles() {
   for (const filename of [".env.local", ".env"]) {
@@ -48,23 +57,45 @@ function getServiceAccountCredentials() {
   const jsonPath = process.env.GSC_SERVICE_ACCOUNT_JSON;
   if (jsonPath) {
     const resolved = path.resolve(process.cwd(), jsonPath);
-    if (!fs.existsSync(resolved)) {
-      throw new Error(`Service account JSON not found at: ${resolved}`);
+    if (fs.existsSync(resolved)) {
+      const parsed = JSON.parse(fs.readFileSync(resolved, "utf8"));
+      if (parsed.client_email && parsed.private_key) {
+        return {
+          clientEmail: parsed.client_email,
+          privateKey: parsed.private_key,
+        };
+      }
     }
-    const parsed = JSON.parse(fs.readFileSync(resolved, "utf8"));
-    if (!parsed.client_email || !parsed.private_key) {
-      throw new Error("Invalid service account JSON: missing client_email or private_key.");
-    }
-    return {
-      clientEmail: parsed.client_email,
-      privateKey: parsed.private_key,
-    };
   }
 
   const clientEmail = process.env.GSC_CLIENT_EMAIL;
   const privateKey = process.env.GSC_PRIVATE_KEY?.replace(/\\n/g, "\n");
   if (clientEmail && privateKey) {
     return { clientEmail, privateKey };
+  }
+
+  return null;
+}
+
+function getOAuthClientConfig() {
+  const jsonPath =
+    process.env.GSC_OAUTH_CLIENT_JSON || "./gsc-oauth-client.json";
+  const resolved = path.resolve(process.cwd(), jsonPath);
+  if (fs.existsSync(resolved)) {
+    const parsed = JSON.parse(fs.readFileSync(resolved, "utf8"));
+    const cfg = parsed.installed || parsed.web || parsed;
+    if (cfg.client_id && cfg.client_secret) {
+      return {
+        clientId: cfg.client_id,
+        clientSecret: cfg.client_secret,
+      };
+    }
+  }
+
+  const clientId = process.env.GSC_OAUTH_CLIENT_ID;
+  const clientSecret = process.env.GSC_OAUTH_CLIENT_SECRET;
+  if (clientId && clientSecret) {
+    return { clientId, clientSecret };
   }
 
   return null;
@@ -78,13 +109,13 @@ function base64Url(input) {
     .replace(/\//g, "_");
 }
 
-async function getAccessToken(creds) {
+async function getServiceAccountAccessToken(creds) {
   const now = Math.floor(Date.now() / 1000);
   const header = base64Url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claimSet = base64Url(
     JSON.stringify({
       iss: creds.clientEmail,
-      scope: "https://www.googleapis.com/auth/webmasters",
+      scope: GSC_SCOPE,
       aud: "https://oauth2.googleapis.com/token",
       exp: now + 3600,
       iat: now,
@@ -114,6 +145,137 @@ async function getAccessToken(creds) {
     );
   }
   return data.access_token;
+}
+
+async function getOAuthRefreshAccessToken(oauthCfg) {
+  let refreshToken = process.env.GSC_OAUTH_REFRESH_TOKEN;
+  if (!refreshToken && fs.existsSync(OAUTH_TOKEN_FILE)) {
+    const saved = JSON.parse(fs.readFileSync(OAUTH_TOKEN_FILE, "utf8"));
+    refreshToken = saved.refresh_token;
+  }
+
+  if (!refreshToken) return null;
+
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: oauthCfg.clientId,
+      client_secret: oauthCfg.clientSecret,
+      refresh_token: refreshToken,
+      grant_type: "refresh_token",
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    throw new Error(
+      `OAuth refresh failed (${res.status}): ${JSON.stringify(data)}. Try running 'npm run seo:auth' again.`
+    );
+  }
+  return data.access_token;
+}
+
+async function cmdAuth() {
+  const oauthCfg = getOAuthClientConfig();
+  if (!oauthCfg) {
+    console.error("Missing OAuth Client credentials.");
+    console.error(
+      "Create a Desktop OAuth Client ID in Google Cloud Console and save it as ./gsc-oauth-client.json (or set GSC_OAUTH_CLIENT_ID & GSC_OAUTH_CLIENT_SECRET in .env.local)."
+    );
+    process.exitCode = 1;
+    return;
+  }
+
+  const state = crypto.randomBytes(16).toString("hex");
+
+  const server = http.createServer();
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const addr = server.address();
+  const redirectUri = `http://127.0.0.1:${addr.port}/callback`;
+
+  const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authUrl.searchParams.set("client_id", oauthCfg.clientId);
+  authUrl.searchParams.set("redirect_uri", redirectUri);
+  authUrl.searchParams.set("response_type", "code");
+  authUrl.searchParams.set("scope", GSC_SCOPE);
+  authUrl.searchParams.set("access_type", "offline");
+  authUrl.searchParams.set("prompt", "consent");
+  authUrl.searchParams.set("state", state);
+
+  console.log("\nOpen this URL in your browser to authorize Google Search Console:\n");
+  console.log(authUrl.toString());
+  console.log("\nWaiting for Google authorization callback...\n");
+
+  const code = await new Promise((resolve, reject) => {
+    server.on("request", (req, res) => {
+      const reqUrl = new URL(req.url || "/", redirectUri);
+      if (reqUrl.pathname !== "/callback") {
+        res.writeHead(404);
+        res.end("Not found");
+        return;
+      }
+      const err = reqUrl.searchParams.get("error");
+      const returnedState = reqUrl.searchParams.get("state");
+      const authCode = reqUrl.searchParams.get("code");
+
+      if (err || returnedState !== state || !authCode) {
+        res.writeHead(400, { "Content-Type": "text/html; charset=utf-8" });
+        res.end("<h1>Authorization failed</h1><p>You can close this tab.</p>");
+        server.close();
+        reject(new Error(`OAuth callback error: ${err || "invalid state/code"}`));
+        return;
+      }
+
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end(
+        "<h1>Ryzq Digital — Search Console connected!</h1><p>You can close this tab and return to your terminal.</p>"
+      );
+      server.close();
+      resolve(authCode);
+    });
+  });
+
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      code,
+      client_id: oauthCfg.clientId,
+      client_secret: oauthCfg.clientSecret,
+      redirect_uri: redirectUri,
+      grant_type: "authorization_code",
+    }),
+  });
+
+  const tokenData = await tokenRes.json();
+  if (!tokenRes.ok || !tokenData.refresh_token) {
+    throw new Error(
+      `Failed to obtain refresh token (${tokenRes.status}): ${JSON.stringify(tokenData)}`
+    );
+  }
+
+  fs.writeFileSync(
+    OAUTH_TOKEN_FILE,
+    JSON.stringify({ refresh_token: tokenData.refresh_token }, null, 2),
+    "utf8"
+  );
+  console.log(`Saved OAuth refresh token to ${OAUTH_TOKEN_FILE}`);
+  console.log("You can now run: npm run seo:all");
+}
+
+async function resolveAccessToken() {
+  const oauthCfg = getOAuthClientConfig();
+  if (oauthCfg) {
+    const token = await getOAuthRefreshAccessToken(oauthCfg);
+    if (token) return token;
+  }
+
+  const saCreds = getServiceAccountCredentials();
+  if (saCreds) {
+    return getServiceAccountAccessToken(saCreds);
+  }
+
+  return null;
 }
 
 async function gscFetch(token, url, options = {}) {
@@ -181,10 +343,7 @@ async function cmdSites(token) {
   );
   const entries = data.siteEntry || [];
   if (entries.length === 0) {
-    console.log("No Search Console properties found for this service account.");
-    console.log(
-      "Add the service account email as Owner/Full User in Google Search Console."
-    );
+    console.log("No Search Console properties found for these credentials.");
     return;
   }
   console.log("Accessible GSC properties:");
@@ -406,7 +565,8 @@ Usage:
   node scripts/gsc.mjs <command>
 
 Commands:
-  sites           List verified GSC properties accessible to the service account
+  auth            Authenticate via OAuth2 Desktop flow (no service account key needed)
+  sites           List verified GSC properties accessible to your credentials
   submit          Submit ${SITEMAP_URL} to Google Search Console
   inspect         Inspect indexing & rich results status for every sitemap URL
   opportunities   Pull Search Analytics (last 28 days) to find quick-win keywords
@@ -414,8 +574,8 @@ Commands:
 
 Environment (.env.local):
   GSC_SITE_URL=sc-domain:ryzq.dev
-  GSC_SERVICE_ACCOUNT_JSON=./gsc-service-account.json
-  (or GSC_CLIENT_EMAIL + GSC_PRIVATE_KEY)
+  GSC_OAUTH_CLIENT_JSON=./gsc-oauth-client.json
+  (or GSC_OAUTH_CLIENT_ID + GSC_OAUTH_CLIENT_SECRET, or GSC_SERVICE_ACCOUNT_JSON)
 `);
 }
 
@@ -427,18 +587,21 @@ async function main() {
     return;
   }
 
-  const creds = getServiceAccountCredentials();
-  if (!creds) {
-    console.error("Missing Google Search Console credentials.");
-    console.error(
-      "Set GSC_SERVICE_ACCOUNT_JSON in .env.local (see .env.example) and add the service account email in Google Search Console."
-    );
-    process.exitCode = 1;
+  if (cmd === "auth") {
+    await cmdAuth();
     return;
   }
 
   const siteUrl = process.env.GSC_SITE_URL || DEFAULT_SITE_URL;
-  const token = await getAccessToken(creds);
+  const token = await resolveAccessToken();
+  if (!token) {
+    console.error("Missing Google Search Console credentials.");
+    console.error(
+      "Recommended: create an OAuth Desktop Client ID, save ./gsc-oauth-client.json, and run 'npm run seo:auth'."
+    );
+    process.exitCode = 1;
+    return;
+  }
 
   if (cmd === "sites") {
     await cmdSites(token);
