@@ -94,6 +94,30 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
+                  href="/creation-site-web-hainaut"
+                  className="text-foreground/80 transition-colors hover:text-brand"
+                >
+                  Sites Web Hainaut
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/developpement-application-mobile-belgique"
+                  className="text-foreground/80 transition-colors hover:text-brand"
+                >
+                  Apps Mobiles Belgique
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/referencement-seo-belgique"
+                  className="text-foreground/80 transition-colors hover:text-brand"
+                >
+                  SEO & Performance
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/business-card"
                   className="text-foreground/80 transition-colors hover:text-brand"
                 >
