@@ -166,14 +166,14 @@ export const blogPosts: BlogPost[] = [
     content: {
       fr: `
         <h2>Pourquoi les tarifs varient-ils autant d'un prestataire à l'autre ?</h2>
-        <p>En Belgique, un devis pour un site web peut aller de 600 € à plus de 25 000 €. Cet écart s'explique par un point simple : on ne compare pas un thème pré-fabriqué installé en deux heures avec un produit conçu sur mesure pour attirer des clients sur Google et convertir.</p>
+        <p>En Belgique, un devis pour un site web peut aller de 500 € à plus de 25 000 €. Cet écart s'explique par les coûts de structure (les grosses agences facturent souvent leurs frais fixes) et par la complexité réelle du projet : un site vitrine bien structuré n'exige pas le même temps d'ingénierie qu'un e-commerce ou une application mobile sur mesure.</p>
 
-        <h3>Repères budgétaires réalistes en 2026</h3>
+        <h3>Nos repères budgétaires chez Ryzq Digital (HTVA)</h3>
         <ul>
-          <li><strong>Site vitrine orienté conversion & SEO (1 500 € – 3 500 €)</strong> : design sur mesure, copywriting structuré, Next.js ultra-rapide, balisage SEO local et suivi analytique. Délai : 2 à 4 semaines.</li>
-          <li><strong>E-commerce ou plateforme avec réservation (3 500 € – 8 000 €)</strong> : catalogue produits, paiement Bancontact / Stripe, gestion des commandes et optimisation fiche produit.</li>
-          <li><strong>Application Web / SaaS sur mesure (6 000 € – 18 000 €+)</strong> : authentification, base de données, tableau de bord métier, intégrations API ou IA.</li>
-          <li><strong>Application Mobile iOS & Android (8 000 € – 25 000 €+)</strong> : design mobile natif, temps réel, notifications push et publication App Store / Google Play.</li>
+          <li><strong>Site vitrine orienté conversion & SEO (à partir de 500 € HTVA)</strong> : design sur mesure, copywriting structuré, Next.js ultra-rapide, balisage SEO local et suivi analytique. Délai : 2 à 4 semaines.</li>
+          <li><strong>E-commerce & Shopify (à partir de 1 000 € HTVA)</strong> : boutique clé en main ou headless, catalogue produits, paiement Bancontact / Stripe, gestion des commandes et SEO fiches produits.</li>
+          <li><strong>Application Web / SaaS sur mesure (à partir de 1 000 € HTVA)</strong> : authentification, base de données, tableau de bord métier, intégrations API ou automatisations IA.</li>
+          <li><strong>Application Mobile iOS & Android (à partir de 1 000 € HTVA)</strong> : design mobile soigné, temps réel, notifications push et accompagnement App Store / Google Play selon le périmètre.</li>
         </ul>
 
         <h3>Les coûts cachés à vérifier avant de signer</h3>
@@ -187,14 +187,14 @@ export const blogPosts: BlogPost[] = [
       `,
       en: `
         <h2>Why do web development quotes vary so widely in Belgium?</h2>
-        <p>In Belgium, quotes range from €600 to over €25,000. The gap comes down to whether you are buying a generic pre-built template or a custom-engineered product built for search visibility and conversion.</p>
+        <p>In Belgium, quotes range from €500 to over €25,000 depending on agency overhead and technical complexity—a focused marketing site does not require the same engineering scope as a custom e-commerce store or mobile application.</p>
 
-        <h3>Realistic 2026 budget ranges</h3>
+        <h3>Ryzq Digital transparent starting rates (excl. VAT)</h3>
         <ul>
-          <li><strong>Conversion & SEO marketing site (€1,500 – €3,500)</strong>: custom design, fast Next.js build, structured local SEO, and analytics. Timeline: 2–4 weeks.</li>
-          <li><strong>E-commerce or booking platform (€3,500 – €8,000)</strong>: Bancontact/Stripe checkout, product catalog, and conversion optimization.</li>
-          <li><strong>Custom Web App / SaaS (€6,000 – €18,000+)</strong>: authentication, database design, dashboards, and API or AI workflows.</li>
-          <li><strong>iOS & Android Mobile App (€8,000 – €25,000+)</strong>: mobile UX, real-time sync, push notifications, and store publishing.</li>
+          <li><strong>Conversion & SEO marketing site (from €500 excl. VAT)</strong>: custom design, fast Next.js build, structured local SEO, and analytics. Timeline: 2–4 weeks.</li>
+          <li><strong>E-commerce & Shopify store (from €1,000 excl. VAT)</strong>: Bancontact/Stripe checkout, product catalog, delivery setup, and product SEO.</li>
+          <li><strong>Custom Web App / SaaS (from €1,000 excl. VAT)</strong>: authentication, database design, dashboards, and API or AI workflows.</li>
+          <li><strong>iOS & Android Mobile App (from €1,000 excl. VAT)</strong>: mobile UX, real-time sync, push notifications, and store publishing depending on scope.</li>
         </ul>
 
         <h3>Hidden costs to check before signing</h3>

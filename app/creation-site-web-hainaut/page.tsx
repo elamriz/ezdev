@@ -69,7 +69,7 @@ const data: SeoLandingData = {
     "Propriété 100% du code source",
   ],
   timeline: "2 à 4 semaines pour un site vitrine",
-  budget: "À partir de 1 500 € selon périmètre",
+  budget: "À partir de 500 € HTVA selon périmètre",
   zonesTitle: "Proximité dans tout le Hainaut",
   zonesDesc:
     "Rendez-vous possibles en présentiel dans la région du Centre, à Mons, Charleroi ou Nivelles, et suivi fluide en visio partout en Belgique.",

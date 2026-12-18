@@ -58,7 +58,7 @@ const data: SeoLandingData = {
     "Suivi de positionnement & rapport clair",
   ],
   timeline: "Premiers effets techniques sous 2 à 6 semaines",
-  budget: "Audit + optimisation à partir de 750 €",
+  budget: "À partir de 500 € HTVA (audit & optimisation)",
   zonesTitle: "Ciblage local & national",
   zonesDesc:
     "Nous positionnons vos services sur des requêtes locales précises dans le Hainaut et en Wallonie, ainsi que sur des requêtes nationales en Belgique.",
