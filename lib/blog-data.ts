@@ -90,8 +90,8 @@ export const blogPosts: BlogPost[] = [
           <li><strong>Prise de contact sans friction</strong> : bouton WhatsApp direct, formulaire court et réponse rapide.</li>
         </ul>
 
-        <h3>Travailler avec un studio local à Manage plutôt qu'une grosse agence</h3>
-        <p>Choisir un studio indépendant implanté à <strong>Manage</strong>, c'est parler directement à la personne qui conçoit et code votre outil, sans payer les frais de structure d'une grande agence ni subir des délais interminables. On peut se rencontrer autour d'un café dans le Centre ou avancer efficacement en visio.</p>
+        <h3>Travailler avec une agence locale à Manage plutôt qu'une grosse structure</h3>
+        <p>Choisir une agence indépendante implantée à <strong>Manage</strong>, c'est parler directement à la personne qui conçoit et code votre outil, sans payer les frais de structure d'un grand groupe ni subir des délais interminables. On peut se rencontrer autour d'un café dans le Centre ou avancer efficacement en visio.</p>
         <p>Pour aller plus loin sur la partie technique, consultez également <a href="/blog/optimiser-seo-nextjs">notre guide SEO technique avec Next.js</a> ou <a href="/#contact">contactez-nous pour discuter de votre projet</a>.</p>
       `,
       en: `
@@ -107,8 +107,8 @@ export const blogPosts: BlogPost[] = [
           <li><strong>Frictionless contact</strong>: direct WhatsApp access, email, and clear response times.</li>
         </ul>
 
-        <h3>Working with an independent studio in Manage</h3>
-        <p>Partnering with a studio based in <strong>Manage</strong> means working directly with the engineer building your product—faster iterations, transparent pricing, and zero agency bloat. <a href="/#contact">Reach out to discuss your project</a>.</p>
+        <h3>Working with an independent agency in Manage</h3>
+        <p>Partnering with an independent agency based in <strong>Manage</strong> means working directly with the engineer building your product—faster iterations, transparent pricing, and zero corporate bloat. <a href="/#contact">Reach out to discuss your project</a>.</p>
       `,
     },
     faqs: [
@@ -118,8 +118,8 @@ export const blogPosts: BlogPost[] = [
           en: "Do you only work in Manage and Hainaut?",
         },
         answer: {
-          fr: "Notre studio est basé à Manage (7170, Hainaut), ce qui facilite les rencontres en personne dans le Centre, à Mons, Charleroi ou Nivelles, mais nous accompagnons des clients partout en Wallonie, à Bruxelles, en Flandre et en remote.",
-          en: "Our studio is based in Manage (Hainaut), making in-person meetings easy across Hainaut and Walloon Brabant, while we also serve clients across Brussels, Wallonia, Flanders, and remotely.",
+          fr: "Ryzq Digital est basé à Manage (7170, Hainaut), ce qui facilite les rencontres en personne dans le Centre, à Mons, Charleroi ou Nivelles, mais nous accompagnons des clients partout en Wallonie, à Bruxelles, en Flandre et en remote.",
+          en: "Ryzq Digital is based in Manage (Hainaut), making in-person meetings easy across Hainaut and Walloon Brabant, while we also serve clients across Brussels, Wallonia, Flanders, and remotely.",
         },
       },
       {
@@ -359,7 +359,7 @@ export const blogPosts: BlogPost[] = [
     },
     keywords: {
       fr: ["IA générative développement web", "développement assisté IA", "agence digitale Hainaut", "qualité logicielle 2026"],
-      en: ["generative AI web development", "AI software engineering", "product studio Belgium"],
+      en: ["generative AI web development", "AI software engineering", "web agency Belgium"],
     },
     date: "2026-01-03",
     readTime: "7 min",
@@ -546,16 +546,16 @@ export const blogPosts: BlogPost[] = [
     slug: "agence-web-belgique-2025",
     category: "business",
     title: {
-      fr: "Pourquoi choisir un studio web de proximité en Wallonie & Belgique ?",
-      en: "Why choose a local web studio in Wallonia & Belgium?",
+      fr: "Pourquoi choisir une agence web de proximité en Wallonie & Belgique ?",
+      en: "Why choose a local web agency in Wallonia & Belgium?",
     },
     excerpt: {
       fr: "Proximité, transparence et compréhension du marché belge : les vrais avantages d'un partenaire technique local pour votre croissance.",
       en: "Proximity, transparency, and local Belgian market insight: the real advantages of a nearby technical partner.",
     },
     keywords: {
-      fr: ["agence web Wallonie", "studio web Belgique", "développeur fullstack Hainaut", "partenaire digital PME"],
-      en: ["web studio Wallonia", "web agency Belgium", "fullstack developer Hainaut"],
+      fr: ["agence web Wallonie", "agence digitale Belgique", "développeur fullstack Hainaut", "partenaire digital PME"],
+      en: ["web agency Wallonia", "web agency Belgium", "fullstack developer Hainaut"],
     },
     date: "2025-09-12",
     readTime: "6 min",
@@ -563,9 +563,9 @@ export const blogPosts: BlogPost[] = [
     content: {
       fr: `
         <h2>Le marché digital belge et ses spécificités</h2>
-        <p>Travailler avec un <strong>studio web en Belgique</strong> (que vous soyez dans le Hainaut, à Namur, Liège ou Bruxelles) garantit un partenaire qui comprend les réalités locales : habitudes des consommateurs, enjeux multilingues et exigences légales européennes (RGPD).</p>
+        <p>Travailler avec une <strong>agence web en Belgique</strong> (que vous soyez dans le Hainaut, à Namur, Liège ou Bruxelles) garantit un partenaire qui comprend les réalités locales : habitudes des consommateurs, enjeux multilingues et exigences légales européennes (RGPD).</p>
         
-        <h3>L'avantage d'un studio à taille humaine</h3>
+        <h3>L'avantage d'une agence à taille humaine</h3>
         <p>Chez Ryzq Digital, vous bénéficiez d'une réactivité directe et d'un interlocuteur unique sur l'ensemble de votre projet :</p>
         <ul>
           <li>Création de sites vitrines et e-commerce orientés conversion</li>
@@ -576,9 +576,9 @@ export const blogPosts: BlogPost[] = [
       `,
       en: `
         <h2>Understanding the Belgian digital landscape</h2>
-        <p>Partnering with a <strong>Belgian web studio</strong> ensures your product reflects local customer expectations, multilingual realities, and European compliance (GDPR).</p>
+        <p>Partnering with a <strong>Belgian web agency</strong> ensures your product reflects local customer expectations, multilingual realities, and European compliance (GDPR).</p>
         
-        <h3>Why a human-sized studio works better</h3>
+        <h3>Why a human-sized agency works better</h3>
         <p>At Ryzq Digital, you get direct responsiveness and a single dedicated engineering partner across design, Next.js web builds, mobile apps, and technical SEO.</p>
       `,
     },

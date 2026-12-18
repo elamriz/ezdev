@@ -19,14 +19,6 @@ export type ProjectItem = {
     image: string;
 };
 
-type ProcessSlide = {
-    kicker: string;
-    title: string;
-    desc: string;
-    cta: string;
-    tabLabel: string;
-};
-
 type Translations = {
     menu: {
         home: string;
@@ -45,16 +37,13 @@ type Translations = {
         description: string;
         ctaPrimary: string;
         ctaSecondary: string;
-        capabilities: string[];
+        trustLine: string;
     };
-    trust: {
-        projects: string;
-        response: string;
-        location: string;
-    };
-    method: {
-        slides: ProcessSlide[];
-    };
+    proofBar: {
+        stat: string;
+        label: string;
+        detail: string;
+    }[];
     services: {
         kicker: string;
         title: string;
@@ -167,61 +156,39 @@ const translations: Record<Language, Translations> = {
             home: "Accueil",
             services: "Expertise",
             projects: "Projets",
-            local: "Studio",
+            local: "À propos",
             blog: "Journal",
             card: "Carte",
             contact: "Contact",
         },
         hero: {
-            kicker: "STUDIO DIGITAL & PRODUIT • HAINAUT",
+            kicker: "AGENCE WEB & MOBILE • MANAGE, HAINAUT",
             titleStart: "Nous imaginons, bâtissons et ",
             titleHighlight: "propulsons",
             titleEnd: " vos produits numériques",
             description:
-                "Ryzq Digital est un studio indépendant basé à Manage (Hainaut). Nous concevons des applications web Next.js, des apps mobiles iOS & Android et des interfaces pensées pour convertir partout en Belgique.",
+                "Ryzq Digital est une agence digitale indépendante basée à Manage (Hainaut). Nous concevons des plateformes web Next.js, des apps mobiles et des interfaces pensées pour convertir partout en Belgique.",
             ctaPrimary: "Démarrer un projet",
             ctaSecondary: "Voir les réalisations",
-            capabilities: [
-                "Next.js & React",
-                "Apps iOS & Android",
-                "SaaS sur mesure",
-                "UI/UX Design",
-                "IA Générative",
-                "E-commerce",
-                "SEO Technique",
-                "Branding",
-            ],
+            trustLine: "Réponse sous 24h · Code 100% propriétaire · Belgique & Remote",
         },
-        trust: {
-            projects: "5+ produits lancés",
-            response: "Réponse sous 24h",
-            location: "Basé à Manage (Hainaut)",
-        },
-        method: {
-            slides: [
-                {
-                    kicker: "01 · Comment on démarre",
-                    title: "Un cadrage rapide. Une feuille de route nette.",
-                    desc: "Avant d'écrire la moindre ligne de code, nous clarifions vos objectifs, vos utilisateurs et l'architecture technique. En quelques jours, vous avez un périmètre précis, un prototype interactif et un budget transparent.",
-                    cta: "Planifier un appel",
-                    tabLabel: "Cadrage",
-                },
-                {
-                    kicker: "02 · Comment on construit",
-                    title: "Des itérations courtes, visibles chaque semaine.",
-                    desc: "Nous développons avec des stacks éprouvées (Next.js, TypeScript, React Native) et vous donnez votre retour en continu sur un environnement de pré-production dédié. Zéro effet tunnel.",
-                    cta: "Voir nos projets",
-                    tabLabel: "Production",
-                },
-                {
-                    kicker: "03 · Comment ça performe",
-                    title: "Pensé pour la vitesse, le SEO et l'adoption réelle.",
-                    desc: "Un beau produit ne suffit pas s'il reste invisible. Chaque livraison intègre l'optimisation Core Web Vitals, le balisage SEO structuré et les fondations analytiques pour mesurer votre croissance.",
-                    cta: "Discuter croissance",
-                    tabLabel: "Croissance",
-                },
-            ],
-        },
+        proofBar: [
+            {
+                stat: "+180%",
+                label: "de trafic organique",
+                detail: "Mesuré sur COSTI ELEC grâce au SEO local et Next.js.",
+            },
+            {
+                stat: "2–4 sem.",
+                label: "pour lancer votre site",
+                detail: "Du premier appel jusqu'à la mise en production clé en main.",
+            },
+            {
+                stat: "100%",
+                label: "propriétaire du code",
+                detail: "Dépôt Git, domaine et données restent entièrement à vous.",
+            },
+        ],
         services: {
             kicker: "CE QUE NOUS FAISONS",
             title: "Quatre expertises, un même niveau d'exigence",
@@ -254,7 +221,7 @@ const translations: Record<Language, Translations> = {
             kicker: "RÉALISATIONS",
             title: "Des produits conçus pour générer un impact concret",
             subtitle:
-                "Une sélection de plateformes livrées pour nos clients et de produits développés au sein du studio.",
+                "Une sélection de projets livrés pour nos clients et de produits développés en interne.",
             viewDemo: "Voir la démo",
             inProgress: "En cours",
             delivered: "Livré",
@@ -276,7 +243,7 @@ const translations: Record<Language, Translations> = {
                     name: "Carivo",
                     desc: "Marketplace automobile européenne intégrant une recherche sémantique assistée par IA pour trouver le véhicule idéal.",
                     typeLabel: "Plateforme IA",
-                    scopeLabel: "Produit Studio",
+                    scopeLabel: "Produit interne",
                     category: "ai",
                     tags: ["Marketplace", "Recherche IA", "Web App"],
                     status: "in-progress",
@@ -286,7 +253,7 @@ const translations: Record<Language, Translations> = {
                     name: "Mon Mariage Oriental",
                     desc: "Application et marketplace dédiée aux futurs mariés et prestataires : robes, salles et organisation centralisée.",
                     typeLabel: "App Mobile",
-                    scopeLabel: "Produit Studio",
+                    scopeLabel: "Produit interne",
                     category: "marketplace",
                     tags: ["iOS & Android", "Marketplace", "Événementiel"],
                     status: "in-progress",
@@ -296,7 +263,7 @@ const translations: Record<Language, Translations> = {
                     name: "Loveline",
                     desc: "Application de couple axée sur l'intimité : frise chronologique de souvenirs, journal partagé et suivi d'objectifs.",
                     typeLabel: "App Mobile",
-                    scopeLabel: "Produit Studio",
+                    scopeLabel: "Produit interne",
                     category: "app",
                     tags: ["Mobile", "Lifestyle", "UX"],
                     status: "in-progress",
@@ -306,7 +273,7 @@ const translations: Record<Language, Translations> = {
                     name: "RentHub",
                     desc: "Outil tout-en-un pour loueurs automobiles indépendants : messagerie client, états des lieux photo et planning.",
                     typeLabel: "SaaS & Mobile",
-                    scopeLabel: "Produit Studio",
+                    scopeLabel: "Produit interne",
                     category: "marketplace",
                     tags: ["SaaS", "Mobilité", "Workflow"],
                     status: "in-progress",
@@ -316,7 +283,7 @@ const translations: Record<Language, Translations> = {
                     name: "Familink",
                     desc: "Espace privé familial réunissant listes de courses, répartition des tâches, messagerie et organisation de voyages.",
                     typeLabel: "App Mobile",
-                    scopeLabel: "Produit Studio",
+                    scopeLabel: "Produit interne",
                     category: "app",
                     tags: ["Famille", "Temps réel", "Design"],
                     status: "in-progress",
@@ -325,7 +292,7 @@ const translations: Record<Language, Translations> = {
             ],
         },
         studio: {
-            kicker: "LE STUDIO",
+            kicker: "À PROPOS",
             title: "Un interlocuteur unique, du premier échange à la mise en ligne",
             subtitle:
                 "Pas de commerciaux ni de sous-traitance opaque. Vous travaillez directement avec le fondateur sur un produit pensé pour durer.",
@@ -426,9 +393,9 @@ const translations: Record<Language, Translations> = {
         },
         footer: {
             summary:
-                "Studio indépendant de conception web, mobile et produit basé à Manage (Hainaut). Du prototype au référencement.",
+                "Agence web, mobile et produit indépendante basée à Manage (Hainaut). Du prototype au référencement.",
             navTitle: "Navigation",
-            studioTitle: "Studio",
+            studioTitle: "Agence",
             contactTitle: "Contact",
             hours: "Lun – Ven, 09:00 – 18:00",
             location: "Manage (Hainaut), Belgique",
@@ -447,61 +414,39 @@ const translations: Record<Language, Translations> = {
             home: "Home",
             services: "Expertise",
             projects: "Work",
-            local: "Studio",
+            local: "About",
             blog: "Journal",
             card: "Card",
             contact: "Contact",
         },
         hero: {
-            kicker: "DIGITAL & PRODUCT STUDIO • HAINAUT",
+            kicker: "WEB & MOBILE AGENCY • MANAGE, HAINAUT",
             titleStart: "We design, engineer and ",
             titleHighlight: "scale",
             titleEnd: " memorable digital products",
             description:
-                "Ryzq Digital is an independent studio based in Manage (Hainaut, Belgium). We craft Next.js web platforms, iOS & Android mobile apps, and conversion-focused interfaces across Belgium.",
+                "Ryzq Digital is an independent digital agency based in Manage (Hainaut, Belgium). We craft Next.js web platforms, mobile apps, and conversion-focused interfaces across Belgium.",
             ctaPrimary: "Start a project",
             ctaSecondary: "Explore our work",
-            capabilities: [
-                "Next.js & React",
-                "iOS & Android Apps",
-                "Custom SaaS",
-                "UI/UX Design",
-                "Generative AI",
-                "E-commerce",
-                "Technical SEO",
-                "Brand Systems",
-            ],
+            trustLine: "Reply within 24h · 100% code ownership · Belgium & Remote",
         },
-        trust: {
-            projects: "5+ products shipped",
-            response: "Reply within 24h",
-            location: "Based in Manage (Hainaut)",
-        },
-        method: {
-            slides: [
-                {
-                    kicker: "01 · How we start",
-                    title: "A focused discovery. A crystal-clear roadmap.",
-                    desc: "Before writing a single line of code, we align on your business goals, user flows, and technical stack. Within days, you get a defined scope, an interactive prototype, and transparent pricing.",
-                    cta: "Book a discovery call",
-                    tabLabel: "Discovery",
-                },
-                {
-                    kicker: "02 · How we build",
-                    title: "Short iterations, visible every week.",
-                    desc: "We build with battle-tested technology (Next.js, TypeScript, React Native) and share live staging previews throughout development so you always stay in control.",
-                    cta: "View case studies",
-                    tabLabel: "Engineering",
-                },
-                {
-                    kicker: "03 · How it grows",
-                    title: "Engineered for speed, SEO and real adoption.",
-                    desc: "Great design needs visibility. Every launch ships with Core Web Vitals optimization, structured SEO metadata, and clean analytics foundations to measure growth.",
-                    cta: "Talk growth",
-                    tabLabel: "Growth",
-                },
-            ],
-        },
+        proofBar: [
+            {
+                stat: "+180%",
+                label: "organic search traffic",
+                detail: "Achieved on COSTI ELEC through Next.js & local SEO.",
+            },
+            {
+                stat: "2–4 wks",
+                label: "to launch your site",
+                detail: "From discovery call to live production deployment.",
+            },
+            {
+                stat: "100%",
+                label: "code ownership",
+                detail: "Git repository, domain, and data remain fully yours.",
+            },
+        ],
         services: {
             kicker: "WHAT WE DO",
             title: "Four disciplines, one standard of craft",
@@ -534,7 +479,7 @@ const translations: Record<Language, Translations> = {
             kicker: "SELECTED WORK",
             title: "Digital products built for measurable impact",
             subtitle:
-                "A mix of client platforms shipped to production and internal ventures incubated in our Hainaut studio.",
+                "A mix of client platforms shipped to production and products built in-house.",
             viewDemo: "Live demo",
             inProgress: "In Progress",
             delivered: "Shipped",
@@ -556,7 +501,7 @@ const translations: Record<Language, Translations> = {
                     name: "Carivo",
                     desc: "European automotive marketplace powered by AI semantic search to simplify finding the right car.",
                     typeLabel: "AI Platform",
-                    scopeLabel: "Studio Product",
+                    scopeLabel: "In-house",
                     category: "ai",
                     tags: ["Marketplace", "AI Search", "Web App"],
                     status: "in-progress",
@@ -566,7 +511,7 @@ const translations: Record<Language, Translations> = {
                     name: "Mon Mariage Oriental",
                     desc: "Mobile app and curated marketplace connecting brides-to-be with dresses, venues, and wedding vendors.",
                     typeLabel: "Mobile App",
-                    scopeLabel: "Studio Product",
+                    scopeLabel: "In-house",
                     category: "marketplace",
                     tags: ["iOS & Android", "Marketplace", "Events"],
                     status: "in-progress",
@@ -576,7 +521,7 @@ const translations: Record<Language, Translations> = {
                     name: "Loveline",
                     desc: "Intimate couples app featuring a memory timeline, shared journal, mutual goals, and mood check-ins.",
                     typeLabel: "Mobile App",
-                    scopeLabel: "Studio Product",
+                    scopeLabel: "In-house",
                     category: "app",
                     tags: ["Mobile", "Lifestyle", "UX"],
                     status: "in-progress",
@@ -586,7 +531,7 @@ const translations: Record<Language, Translations> = {
                     name: "RentHub",
                     desc: "Operations platform for independent car rental agencies with client chat and before/after inspections.",
                     typeLabel: "SaaS & Mobile",
-                    scopeLabel: "Studio Product",
+                    scopeLabel: "In-house",
                     category: "marketplace",
                     tags: ["SaaS", "Mobility", "Workflow"],
                     status: "in-progress",
@@ -596,7 +541,7 @@ const translations: Record<Language, Translations> = {
                     name: "Familink",
                     desc: "Private family hub combining grocery lists, chores, group chat, trip planning, and shared albums.",
                     typeLabel: "Mobile App",
-                    scopeLabel: "Studio Product",
+                    scopeLabel: "In-house",
                     category: "app",
                     tags: ["Family", "Real-time", "Design"],
                     status: "in-progress",
@@ -605,7 +550,7 @@ const translations: Record<Language, Translations> = {
             ],
         },
         studio: {
-            kicker: "THE STUDIO",
+            kicker: "ABOUT",
             title: "One direct partner, from first call to launch",
             subtitle:
                 "No account managers or hidden outsourcing. You work directly with the founder on a product built to last.",
@@ -641,7 +586,7 @@ const translations: Record<Language, Translations> = {
             cta: "Discuss your project",
         },
         journal: {
-            kicker: "STUDIO JOURNAL",
+            kicker: "JOURNAL",
             title: "Notes on product, engineering & SEO",
             subtitle: "Latest articles on Next.js architecture, applied AI, and modern design systems.",
             viewAll: "All articles",
@@ -706,9 +651,9 @@ const translations: Record<Language, Translations> = {
         },
         footer: {
             summary:
-                "Independent web, mobile & product studio based in Manage (Hainaut). From discovery sprint to search growth.",
+                "Independent web, mobile & product agency based in Manage (Hainaut). From discovery sprint to search growth.",
             navTitle: "Navigation",
-            studioTitle: "Studio",
+            studioTitle: "Agency",
             contactTitle: "Contact",
             hours: "Mon – Fri, 09:00 – 18:00",
             location: "Manage (Hainaut), Belgium",

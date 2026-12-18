@@ -24,9 +24,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryzq.dev"),
-  title: "Ryzq Digital | Studio Web, Mobile & Produit — Manage, Hainaut",
+  title: "Ryzq Digital | Agence Web, Mobile & Produit — Manage, Hainaut",
   description:
-    "Studio digital basé à Manage (Hainaut, Belgique) spécialisé en développement web Next.js, applications mobiles iOS/Android, design UI/UX et SEO local. Réponse sous 24h.",
+    "Agence digitale basée à Manage (Hainaut, Belgique) spécialisée en développement web Next.js, applications mobiles iOS/Android, design UI/UX et SEO local. Réponse sous 24h.",
   keywords: [
     "agence web Hainaut",
     "création site web Manage",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Zakariyae El Amri", url: "https://ryzq.dev" }],
   openGraph: {
-    title: "Ryzq Digital | Studio Web & Mobile — Manage, Hainaut",
+    title: "Ryzq Digital | Agence Web & Mobile — Manage, Hainaut",
     description:
       "Nous imaginons, bâtissons et propulsons vos produits numériques depuis Manage (Hainaut). Développement web, apps mobiles, UI/UX et SEO partout en Belgique.",
     url: "https://ryzq.dev",
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ryzq Digital | Studio Web & Mobile — Hainaut, Belgique",
+    title: "Ryzq Digital | Agence Web & Mobile — Hainaut, Belgique",
     description:
-      "Studio digital basé à Manage (Hainaut) : plateformes web Next.js, applications mobiles et SEO.",
+      "Agence digitale basée à Manage (Hainaut) : plateformes web Next.js, applications mobiles et SEO.",
   },
   alternates: {
     canonical: "https://ryzq.dev",

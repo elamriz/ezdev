@@ -7,7 +7,7 @@ export default function Home() {
     "@id": "https://ryzq.dev",
     name: "Ryzq Digital",
     description:
-      "Studio digital basé à Manage (Hainaut) spécialisé en développement web Next.js, applications mobiles, design UI/UX et SEO local en Belgique",
+      "Agence digitale basée à Manage (Hainaut) spécialisé en développement web Next.js, applications mobiles, design UI/UX et SEO local en Belgique",
     url: "https://ryzq.dev",
     telephone: "+32470886024",
     email: "hello@ryzq.dev",

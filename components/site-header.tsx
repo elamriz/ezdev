@@ -44,7 +44,7 @@ export function SiteHeader() {
   const navLinks = [
     { label: t.menu.services, href: "/#services" },
     { label: t.menu.projects, href: "/#projects" },
-    { label: t.menu.local, href: "/#studio" },
+    { label: t.menu.local, href: "/#about" },
     { label: t.menu.blog, href: "/blog" },
   ];
 

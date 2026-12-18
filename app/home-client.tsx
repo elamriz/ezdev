@@ -8,8 +8,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  Clock,
-  MapPin,
   Mail,
   MessageCircle,
   Plus,
@@ -52,11 +50,8 @@ const CATEGORY_TINTS: Record<ProjectCategory, string> = {
 
 export default function HomeClient() {
   const { t, language } = useLanguage();
-  const [activeSlide, setActiveSlide] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const slides = t.method.slides;
-  const currentSlide = slides[activeSlide];
   const latestPosts = blogPosts.slice(0, 3);
 
   const scrollTo = (id: string) => {
@@ -68,14 +63,14 @@ export default function HomeClient() {
       {/* ================================================================= */}
       {/* 1. EDITORIAL HERO                                                  */}
       {/* ================================================================= */}
-      <section className="hero-ambient relative border-b border-border/60">
-        <div className="mx-auto max-w-[1120px] px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-20">
+      <section className="hero-ambient relative">
+        <div className="mx-auto max-w-[1120px] px-5 pt-20 pb-20 sm:px-8 sm:pt-28 sm:pb-24">
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase shadow-xs"
+              className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase shadow-xs"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               {t.hero.kicker}
@@ -85,7 +80,7 @@ export default function HomeClient() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.06 }}
-              className="text-[clamp(2.25rem,6vw,3.65rem)] leading-[1.07] font-extrabold tracking-[-0.03em] text-foreground"
+              className="text-[clamp(2.35rem,6vw,3.75rem)] leading-[1.06] font-extrabold tracking-[-0.03em] text-foreground"
             >
               {t.hero.titleStart}
               <span className="relative inline-block text-brand">
@@ -112,7 +107,7 @@ export default function HomeClient() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.14 }}
-              className="mt-6 max-w-[56ch] text-base leading-[1.68] text-muted-foreground sm:text-[1.1rem]"
+              className="mt-6 max-w-[54ch] text-base leading-[1.7] text-muted-foreground sm:text-[1.125rem]"
             >
               {t.hero.description}
             </motion.p>
@@ -122,12 +117,12 @@ export default function HomeClient() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.22 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+              className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
             >
               <button
                 type="button"
                 onClick={() => scrollTo("contact")}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand hover:text-white"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand hover:text-white"
               >
                 <span>{t.hero.ctaPrimary}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -136,148 +131,48 @@ export default function HomeClient() {
               <button
                 type="button"
                 onClick={() => scrollTo("projects")}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/30"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-7 py-3.5 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/30"
               >
                 <span>{t.hero.ctaSecondary}</span>
               </button>
             </motion.div>
 
-            {/* Capability Tag Strip */}
-            <motion.div
+            {/* Single quiet reassurance line */}
+            <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="mt-9 flex max-w-2xl flex-wrap items-center justify-center gap-2"
+              className="mt-7 text-xs font-medium tracking-wide text-muted-foreground"
             >
-              {t.hero.capabilities.map((cap) => (
-                <span
-                  key={cap}
-                  className="rounded-full border border-border bg-card/85 px-3.5 py-1 text-xs font-medium text-muted-foreground"
-                >
-                  {cap}
-                </span>
-              ))}
-            </motion.div>
-
-            {/* Subtle Trust Strip */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.36 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                {t.trust.projects}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-brand" />
-                {t.trust.response}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-                {t.trust.location}
-              </span>
-            </motion.div>
+              {t.hero.trustLine}
+            </motion.p>
           </div>
+        </div>
+      </section>
 
-          {/* =============================================================== */}
-          {/* 2. INTERACTIVE PROCESS DECK                                     */}
-          {/* =============================================================== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.4 }}
-            className="mx-auto mt-14 max-w-[740px]"
-          >
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-[0_20px_50px_-34px_rgba(25,24,21,0.35)] sm:p-9">
-              {/* Top Step Tabs */}
+      {/* ================================================================= */}
+      {/* 2. CONCRETE PROOF & METRICS STRIP (NO CARDS, PURE TYPOGRAPHY)     */}
+      {/* ================================================================= */}
+      <section className="border-t border-b border-border/70 bg-background">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
+            {t.proofBar.map((item) => (
               <div
-                className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4"
-                role="tablist"
-                aria-label="Studio process"
+                key={item.stat}
+                className="py-7 md:px-8 md:py-9 md:first:pl-0 md:last:pr-0"
               >
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {slides.map((slide, idx) => {
-                    const isActive = idx === activeSlide;
-                    return (
-                      <button
-                        key={slide.tabLabel}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setActiveSlide(idx)}
-                        className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
-                          isActive
-                            ? "bg-foreground text-background"
-                            : "bg-panel text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        0{idx + 1} · {slide.tabLabel}
-                      </button>
-                    );
-                  })}
+                <div className="text-3xl font-extrabold tracking-tight whitespace-nowrap text-brand sm:text-4xl">
+                  {item.stat}
                 </div>
-                <span className="font-mono text-xs text-muted-foreground">
-                  0{activeSlide + 1} / 0{slides.length}
-                </span>
+                <p className="mt-1.5 text-sm font-bold text-foreground">
+                  {item.label}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {item.detail}
+                </p>
               </div>
-
-              {/* Slide Content */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeSlide}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.24, ease: "easeOut" }}
-                  className="space-y-4"
-                >
-                  <p className="text-[11px] font-bold tracking-[0.14em] text-brand uppercase">
-                    {currentSlide.kicker}
-                  </p>
-                  <h2 className="text-2xl leading-[1.15] font-extrabold tracking-[-0.025em] text-foreground sm:text-3xl">
-                    {currentSlide.title}
-                  </h2>
-                  <p className="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                    {currentSlide.desc}
-                  </p>
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        scrollTo(activeSlide === 1 ? "projects" : "contact")
-                      }
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-xs font-semibold text-background transition-all hover:bg-brand hover:text-white sm:text-sm"
-                    >
-                      <span>{currentSlide.cta}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Pagination Dots */}
-            <div className="mt-4 flex items-center justify-center gap-2">
-              {slides.map((slide, idx) => {
-                const isActive = idx === activeSlide;
-                return (
-                  <button
-                    key={slide.tabLabel}
-                    type="button"
-                    aria-label={slide.tabLabel}
-                    onClick={() => setActiveSlide(idx)}
-                    className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
-                      isActive
-                        ? "w-6 bg-foreground"
-                        : "w-2 bg-foreground/20 hover:bg-foreground/40"
-                    }`}
-                  />
-                );
-              })}
-            </div>
-          </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -488,7 +383,7 @@ export default function HomeClient() {
       {/* 5. STUDIO & FOUNDER COMMITMENTS (PANEL BAND)                      */}
       {/* ================================================================= */}
       <section
-        id="studio"
+        id="about"
         className="border-y border-border bg-panel py-20 sm:py-24"
       >
         <div className="mx-auto max-w-[1120px] px-5 sm:px-8">

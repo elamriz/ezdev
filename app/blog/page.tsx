@@ -4,7 +4,7 @@ import { BlogList } from "@/components/blog-list";
 export const metadata: Metadata = {
   title: "Journal | Ryzq Digital — Blog Web, SEO & Produit (Manage, Hainaut)",
   description:
-    "Guides pratiques sur la création de site web dans le Hainaut, le SEO technique Next.js, les tarifs web en Belgique et l'automatisation IA. Studio basé à Manage.",
+    "Guides pratiques sur la création de site web dans le Hainaut, le SEO technique Next.js, les tarifs web en Belgique et l'automatisation IA. Agence digitale basée à Manage.",
   keywords: [
     "blog développement web Belgique",
     "création site web Hainaut",
