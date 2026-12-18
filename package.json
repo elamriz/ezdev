@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seo:sites": "node scripts/gsc.mjs sites",
+    "seo:submit": "node scripts/gsc.mjs submit",
+    "seo:inspect": "node scripts/gsc.mjs inspect",
+    "seo:opportunities": "node scripts/gsc.mjs opportunities",
+    "seo:all": "node scripts/gsc.mjs all"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
