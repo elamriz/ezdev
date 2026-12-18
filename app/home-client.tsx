@@ -1,363 +1,555 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { AnimatedText } from "@/components/ui/animated-text";
-import { ShinyButton } from "@/components/ui/shiny-button";
-import { HeroGeometric } from "@/components/ui/shadcn-io/shape-landing-hero";
-import { ArrowRight, Mail, MessageCircle, Plus, Minus, CheckCircle, Clock, MapPin, ExternalLink, Globe, Smartphone, Palette, Search } from "lucide-react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useLanguage } from "@/lib/language-context";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  MapPin,
+  Mail,
+  MessageCircle,
+  Plus,
+  Minus,
+  Calendar,
+} from "lucide-react";
+import { useLanguage, ProjectCategory } from "@/lib/language-context";
+import { blogPosts } from "@/lib/blog-data";
+
+const SERVICE_ACCENTS = [
+  {
+    bar: "bg-indigo-600 dark:bg-indigo-400",
+    orb: "bg-indigo-500/15",
+    chip: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300",
+  },
+  {
+    bar: "bg-amber-500 dark:bg-amber-400",
+    orb: "bg-amber-500/15",
+    chip: "bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300",
+  },
+  {
+    bar: "bg-emerald-600 dark:bg-emerald-400",
+    orb: "bg-emerald-500/15",
+    chip: "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300",
+  },
+  {
+    bar: "bg-rose-500 dark:bg-rose-400",
+    orb: "bg-rose-500/15",
+    chip: "bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300",
+  },
+];
+
+const CATEGORY_TINTS: Record<ProjectCategory, string> = {
+  web: "bg-indigo-50 text-indigo-700 border-indigo-200/70 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/60",
+  app: "bg-amber-50 text-amber-800 border-amber-200/70 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60",
+  ai: "bg-violet-50 text-violet-700 border-violet-200/70 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800/60",
+  marketplace:
+    "bg-emerald-50 text-emerald-800 border-emerald-200/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60",
+};
 
 export default function HomeClient() {
-  const { t } = useLanguage();
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [showScrollIndicator, setShowScrollIndicator] = useState(true);
+  const { t, language } = useLanguage();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowScrollIndicator(window.scrollY < 100);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const slides = t.method.slides;
+  const currentSlide = slides[activeSlide];
+  const latestPosts = blogPosts.slice(0, 3);
+
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center p-8 sm:p-20 overflow-hidden bg-background selection:bg-foreground selection:text-background transition-colors duration-300">
-      {/* Hero Section */}
-      <HeroGeometric
-        title1="RYZQ"
-        title2="DIGITAL"
-        description={t.hero.description}
-        className="!p-0"
-        logo={
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            whileHover={{ scale: 1.05, rotate: 2 }}
-          >
-            <Image
-              src="/logo.png"
-              alt="Ryzq Digital Logo"
-              width={630}
-              height={325}
-              className="w-28 sm:w-36 md:w-44 h-auto object-contain mx-auto drop-shadow-2xl dark:invert dark:brightness-0 dark:contrast-200"
-              priority
-            />
-          </motion.div>
-        }
-      >
-        <div className="flex flex-col items-center gap-4 sm:gap-6 lg:gap-8">
-          {/* Trust Badges */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 lg:gap-8"
-          >
-            <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm lg:text-base text-foreground/60">
-              <CheckCircle className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-emerald-500" />
-              <span>{t.trust.projects}</span>
-            </div>
-            <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm lg:text-base text-foreground/60">
-              <Clock className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-indigo-500" />
-              <span>{t.trust.response}</span>
-            </div>
-            <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm lg:text-base text-foreground/60">
-              <MapPin className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-rose-500" />
-              <span>{t.trust.location}</span>
-            </div>
-          </motion.div>
-
-          {/* CTA Button */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.98 }}
-            className="inline-block"
-          >
-            <ShinyButton onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}>
-              <span className="flex items-center gap-2 sm:gap-3 text-sm sm:text-base lg:text-lg">
-                {t.hero.cta}
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
-              </span>
-            </ShinyButton>
-          </motion.div>
-
-          {/* Services with Icons */}
-          <div className="flex items-center justify-center gap-3 sm:gap-6 lg:gap-8 text-[11px] sm:text-sm lg:text-base text-foreground/50 font-medium tracking-wider">
-            <span className="flex items-center gap-1 sm:gap-2 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors cursor-default">
-              <Globe className="w-3 h-3 sm:w-4 sm:h-4" />
-              WEB
-            </span>
-            <span className="flex items-center gap-1 sm:gap-2 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors cursor-default">
-              <Smartphone className="w-3 h-3 sm:w-4 sm:h-4" />
-              APPS
-            </span>
-            <span className="flex items-center gap-1 sm:gap-2 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors cursor-default">
-              <Palette className="w-3 h-3 sm:w-4 sm:h-4" />
-              UI/UX
-            </span>
-            <span className="flex items-center gap-1 sm:gap-2 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors cursor-default">
-              <Search className="w-3 h-3 sm:w-4 sm:h-4" />
-              SEO
-            </span>
-          </div>
-        </div>
-      </HeroGeometric>
-
-      {/* Scroll Indicator - Fixed at bottom, hidden on scroll */}
-      <AnimatePresence>
-        {showScrollIndicator && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-8 left-0 right-0 flex-col items-center gap-2 text-foreground/40 z-30 pointer-events-none hidden min-[500px]:flex"
-          >
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="flex flex-col items-center gap-2"
+    <main className="overflow-x-hidden">
+      {/* ================================================================= */}
+      {/* 1. EDITORIAL HERO                                                  */}
+      {/* ================================================================= */}
+      <section className="hero-ambient relative border-b border-border/60">
+        <div className="mx-auto max-w-[1120px] px-5 pt-14 pb-16 sm:px-8 sm:pt-20 sm:pb-20">
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase shadow-xs"
             >
-              <span className="text-xs uppercase tracking-[0.3em] font-medium">{t.hero.scroll}</span>
-              <ArrowRight className="w-4 h-4 rotate-90" />
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              {t.hero.kicker}
+            </motion.p>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.06 }}
+              className="text-[clamp(2.25rem,6vw,3.65rem)] leading-[1.07] font-extrabold tracking-[-0.03em] text-foreground"
+            >
+              {t.hero.titleStart}
+              <span className="relative inline-block text-brand">
+                {t.hero.titleHighlight}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 220 12"
+                  className="absolute -bottom-1 left-0 h-2.5 w-full text-brand/30"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M2 8.5C55 2.5 140 1.5 218 7.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              {t.hero.titleEnd}
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.14 }}
+              className="mt-6 max-w-[56ch] text-base leading-[1.68] text-muted-foreground sm:text-[1.1rem]"
+            >
+              {t.hero.description}
+            </motion.p>
+
+            {/* Primary & Secondary CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.22 }}
+              className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+            >
+              <button
+                type="button"
+                onClick={() => scrollTo("contact")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand hover:text-white"
+              >
+                <span>{t.hero.ctaPrimary}</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollTo("projects")}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/30"
+              >
+                <span>{t.hero.ctaSecondary}</span>
+              </button>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
-      {/* Services Section */}
-      <section id="services" className="w-full max-w-6xl py-32 flex flex-col gap-24">
-        <div className="text-left space-y-2">
-          <h2 className="text-sm font-bold tracking-widest uppercase text-neutral-400">{t.services.title}</h2>
-          <AnimatedText
-            text={t.services.keywords}
-            className="text-5xl sm:text-7xl font-bold tracking-tight text-foreground leading-[1.1]"
-            repeatDelay={5000} // Loop the animation every 5s
-            once={false}
-          />
-        </div>
+            {/* Capability Tag Strip */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="mt-9 flex max-w-2xl flex-wrap items-center justify-center gap-2"
+            >
+              {t.hero.capabilities.map((cap) => (
+                <span
+                  key={cap}
+                  className="rounded-full border border-border bg-card/85 px-3.5 py-1 text-xs font-medium text-muted-foreground"
+                >
+                  {cap}
+                </span>
+              ))}
+            </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {t.services.items.map((service, i) => (
-            <div key={i} className="group p-8 border border-neutral-300 dark:border-neutral-800 rounded-[2rem] bg-transparent hover:border-2 hover:border-neutral-900 dark:hover:border-white hover:shadow-2xl hover:shadow-black/[0.03] transition-all duration-300">
-              <h3 className="text-xl font-bold mb-3 group-hover:translate-x-1 transition-transform duration-300 text-foreground">{service.title}</h3>
-              <p className="text-neutral-500 dark:text-neutral-400 text-sm leading-relaxed">{service.desc}</p>
+            {/* Subtle Trust Strip */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.36 }}
+              className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                {t.trust.projects}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-brand" />
+                {t.trust.response}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                {t.trust.location}
+              </span>
+            </motion.div>
+          </div>
+
+          {/* =============================================================== */}
+          {/* 2. INTERACTIVE PROCESS DECK                                     */}
+          {/* =============================================================== */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.4 }}
+            className="mx-auto mt-14 max-w-[740px]"
+          >
+            <div className="rounded-2xl border border-border bg-card p-6 shadow-[0_20px_50px_-34px_rgba(25,24,21,0.35)] sm:p-9">
+              {/* Top Step Tabs */}
+              <div
+                className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4"
+                role="tablist"
+                aria-label="Studio process"
+              >
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {slides.map((slide, idx) => {
+                    const isActive = idx === activeSlide;
+                    return (
+                      <button
+                        key={slide.tabLabel}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setActiveSlide(idx)}
+                        className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                          isActive
+                            ? "bg-foreground text-background"
+                            : "bg-panel text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        0{idx + 1} · {slide.tabLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="font-mono text-xs text-muted-foreground">
+                  0{activeSlide + 1} / 0{slides.length}
+                </span>
+              </div>
+
+              {/* Slide Content */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSlide}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.24, ease: "easeOut" }}
+                  className="space-y-4"
+                >
+                  <p className="text-[11px] font-bold tracking-[0.14em] text-brand uppercase">
+                    {currentSlide.kicker}
+                  </p>
+                  <h2 className="text-2xl leading-[1.15] font-extrabold tracking-[-0.025em] text-foreground sm:text-3xl">
+                    {currentSlide.title}
+                  </h2>
+                  <p className="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+                    {currentSlide.desc}
+                  </p>
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        scrollTo(activeSlide === 1 ? "projects" : "contact")
+                      }
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-xs font-semibold text-background transition-all hover:bg-brand hover:text-white sm:text-sm"
+                    >
+                      <span>{currentSlide.cta}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
             </div>
-          ))}
+
+            {/* Pagination Dots */}
+            <div className="mt-4 flex items-center justify-center gap-2">
+              {slides.map((slide, idx) => {
+                const isActive = idx === activeSlide;
+                return (
+                  <button
+                    key={slide.tabLabel}
+                    type="button"
+                    aria-label={slide.tabLabel}
+                    onClick={() => setActiveSlide(idx)}
+                    className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
+                      isActive
+                        ? "w-6 bg-foreground"
+                        : "w-2 bg-foreground/20 hover:bg-foreground/40"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Projects Section */}
-      <section id="projects" className="w-full max-w-6xl py-24 sm:py-32 flex flex-col gap-12 sm:gap-16">
-        <div className="text-left space-y-2">
-          <h2 className="text-sm font-bold tracking-widest uppercase text-neutral-400">{t.projects.title}</h2>
-          <AnimatedText
-            text={t.projects.subtitle}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-[1.1]"
-          />
-        </div>
+      {/* ================================================================= */}
+      {/* 3. SERVICES / EXPERTISE (PANEL BAND)                              */}
+      {/* ================================================================= */}
+      <section
+        id="services"
+        className="border-b border-border bg-panel py-20 sm:py-24"
+      >
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+              {t.services.kicker}
+            </p>
+            <h2 className="mt-2.5 text-[clamp(1.75rem,4vw,2.35rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-foreground">
+              {t.services.title}
+            </h2>
+            <p className="mt-3.5 text-base leading-relaxed text-muted-foreground">
+              {t.services.subtitle}
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-          {t.projects.items.map((project, i) => {
-            const images: Record<string, string> = {
-              "COSTI ELEC": "/projects/costi-real.png",
-              "Carivo": "/projects/carivo.png",
-              "Mon Mariage Oriental": "/projects/mmo.png",
-              "Loveline": "/projects/loveline.png",
-              "RentHub": "/projects/renthub.png",
-              "Familink": "/projects/familink.png",
-            };
-            const isInProgress = project.status === "in-progress";
-            const isFeatured = i === 0;
-            const isCompact = i === 1 || i === 2;
-
-            return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08, duration: 0.4 }}
-                className={`group overflow-hidden rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-neutral-400 dark:hover:border-neutral-600 hover:shadow-xl transition-all duration-300
-                  ${isFeatured ? 'md:col-span-2 md:row-span-2' : ''}`}
-              >
-                {/* Mobile: Horizontal layout | Desktop: Vertical layout */}
-                <div className={`flex h-full ${isFeatured ? 'flex-col' : 'flex-row md:flex-col'}`}>
-                  {/* Image Section */}
-                  <div className={`relative overflow-hidden flex-shrink-0
-                    ${isFeatured
-                      ? 'w-full aspect-[2.65/1] sm:aspect-[2.1/1]'
-                      : isCompact
-                        ? 'w-28 self-stretch md:w-full md:h-auto md:aspect-[2.35/1]'
-                        : 'w-28 self-stretch md:w-full md:h-auto md:aspect-[3/2]'
-                    }`}
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {t.services.items.map((service, i) => {
+              const tone = SERVICE_ACCENTS[i % SERVICE_ACCENTS.length];
+              return (
+                <motion.div
+                  key={service.title}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: i * 0.06 }}
+                  className="group relative flex min-h-[255px] flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-[0_18px_40px_-34px_rgba(25,24,21,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-[0_22px_48px_-28px_rgba(25,24,21,0.35)]"
+                >
+                  {/* Watermark Number */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-3 right-5 text-6xl font-extrabold tracking-tighter text-foreground/[0.05] select-none"
                   >
-                    {/* Blurred Background Layer */}
-                    <div className={`absolute inset-0 transition-all duration-500 ${isInProgress ? 'blur-[2px] scale-110' : ''}`}>
-                      <Image
-                        src={images[project.name]}
-                        alt={project.name}
-                        fill
-                        priority={isFeatured}
-                        className={`transition-transform duration-500 group-hover:scale-110 ${isFeatured ? 'object-cover object-center' : 'object-cover object-top'}`}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    </div>
+                    0{i + 1}
+                  </span>
 
-                    {/* Status Badges - Always crisp */}
-                    <div className="absolute inset-0 p-2 md:p-3 pointer-events-none">
-                      <div className="flex justify-between items-start w-full">
-                        {project.results && isFeatured && (
-                          <div className="px-2.5 py-1 bg-emerald-500 text-white text-[10px] font-bold rounded-full shadow-lg backdrop-blur-sm bg-opacity-90">
-                            {project.results}
-                          </div>
-                        )}
-                        <div className="flex-1" />
-                        {isInProgress && (
-                          <div className="px-1.5 py-0.5 md:px-2.5 md:py-1 bg-amber-500/90 text-white rounded-full flex items-center gap-1 shadow-lg backdrop-blur-sm">
-                            <span className="w-1.5 h-1.5 bg-white rounded-full animate-pulse" />
-                            <span className="text-[7px] md:text-[10px] font-bold uppercase tracking-wide">
-                              {t.projects.inProgress}
-                            </span>
-                          </div>
-                        )}
-                      </div>
+                  {/* Subtle Bottom-Right Glow */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -right-10 -bottom-10 h-32 w-32 rounded-full blur-2xl transition-opacity duration-300 opacity-50 group-hover:opacity-90 ${tone.orb}`}
+                  />
+
+                  <div className="relative z-10 space-y-4">
+                    <div className={`h-[5px] w-9 rounded-full ${tone.bar}`} />
+                    <h3 className="text-lg font-bold tracking-[-0.015em] text-foreground">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {service.desc}
+                    </p>
+                  </div>
+
+                  <div className="relative z-10 mt-6 flex flex-wrap gap-1.5">
+                    {service.highlights.map((chip) => (
+                      <span
+                        key={chip}
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${tone.chip}`}
+                      >
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 4. SELECTED WORK / PROJECTS                                       */}
+      {/* ================================================================= */}
+      <section id="projects" className="bg-background py-20 sm:py-24">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-xl">
+              <p className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                {t.projects.kicker}
+              </p>
+              <h2 className="mt-2.5 text-[clamp(1.75rem,4vw,2.35rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-foreground">
+                {t.projects.title}
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                {t.projects.subtitle}
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-brand"
+            >
+              <span>{t.projects.moreBlog}</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+            {t.projects.items.map((project, i) => {
+              const isInProgress = project.status === "in-progress";
+              return (
+                <motion.article
+                  key={project.name}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.35, delay: i * 0.05 }}
+                  className="group flex flex-col"
+                >
+                  {/* Thumbnail Frame */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_20px_44px_-26px_rgba(25,24,21,0.35)]">
+                    <Image
+                      src={project.image}
+                      alt={project.name}
+                      fill
+                      priority={i < 2}
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-60" />
+
+                    {/* Top Status Badges */}
+                    <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
+                      {project.results ? (
+                        <span className="rounded-full bg-emerald-600/95 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm backdrop-blur-xs">
+                          {project.results}
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+
+                      {isInProgress ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/95 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase shadow-sm backdrop-blur-xs">
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
+                          {t.projects.inProgress}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-card/95 px-2.5 py-1 text-[10px] font-bold tracking-wide text-emerald-700 uppercase shadow-sm backdrop-blur-xs dark:text-emerald-300">
+                          <CheckCircle2 className="h-3 w-3" />
+                          {t.projects.delivered}
+                        </span>
+                      )}
                     </div>
                   </div>
 
-                  {/* Content Section */}
-                  <div className={`flex-1 flex flex-col justify-between
-                    ${isFeatured ? 'p-3 sm:p-4 md:p-5' : isCompact ? 'p-2 md:p-3' : 'p-3 md:p-4'}`}
-                  >
-                    <div className="space-y-1.5 md:space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5 md:gap-2">
-                          <h3 className={`font-bold text-foreground
-                            ${isFeatured ? 'text-lg md:text-xl' : isCompact ? 'text-sm' : 'text-sm md:text-base'}`}
-                          >
-                            {project.name}
-                          </h3>
-                          {!isInProgress && (
-                            <CheckCircle className={`text-emerald-500 ${isFeatured ? 'w-4 h-4' : 'w-3.5 h-3.5'}`} />
-                          )}
-                        </div>
+                  {/* Metadata & Copy */}
+                  <div className="mt-4 flex flex-1 flex-col justify-between space-y-3">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${
+                            CATEGORY_TINTS[project.category]
+                          }`}
+                        >
+                          {project.typeLabel}
+                        </span>
+                        <span className="rounded-md border border-border bg-panel px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                          {project.scopeLabel}
+                        </span>
+                      </div>
+
+                      <div className="mt-2.5 flex items-center justify-between gap-2">
+                        <h3 className="text-lg font-bold tracking-[-0.015em] text-foreground transition-colors group-hover:text-brand">
+                          {project.name}
+                        </h3>
+
                         {project.demoUrl && (
                           <Link
                             href={project.demoUrl}
                             target="_blank"
-                            className="px-3 py-1 bg-foreground text-background text-[10px] md:text-xs font-bold rounded-full flex items-center gap-1.5 transition-transform hover:scale-105 shadow-sm"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:border-brand hover:text-brand"
                           >
-                            <span>Demo</span>
-                            <ExternalLink className="w-3 h-3 md:w-3.5 md:h-3.5" />
+                            <span>{t.projects.viewDemo}</span>
+                            <ArrowUpRight className="h-3 w-3" />
                           </Link>
                         )}
                       </div>
-                      <p className={`text-foreground/60 leading-relaxed
-                        ${isFeatured ? 'text-sm line-clamp-2 max-w-xl' : isCompact ? 'text-[10px] md:text-[11px] line-clamp-2' : 'text-[11px] md:text-xs line-clamp-2'}`}
-                      >
+
+                      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                         {project.desc}
                       </p>
                     </div>
 
-                    <div className={`flex flex-wrap gap-1.5 ${isFeatured ? 'mt-4' : 'mt-2 md:mt-3'}`}>
-                      {project.tags.slice(0, isFeatured ? 4 : 3).map((tag, j) => (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {project.tags.map((tag) => (
                         <span
-                          key={j}
-                          className={`font-medium rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400
-                            ${isFeatured ? 'px-2.5 py-1 text-[10px]' : 'px-2 py-0.5 text-[9px]'}`}
+                          key={tag}
+                          className="rounded-full bg-panel px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-                </div>
-              </motion.div>
-            );
-          })}
+                </motion.article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Local SEO / Belgian Service Areas Section */}
-      <section id="local-presence" className="w-full max-w-6xl py-32 flex flex-col gap-16">
-        <div className="text-left space-y-2">
-          <h2 className="text-sm font-bold tracking-widest uppercase text-neutral-400">{t.localSeo.title}</h2>
-          <AnimatedText
-            text={t.localSeo.subtitle}
-            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground leading-[1.1]"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left card: local agency description */}
-          <div className="lg:col-span-7 group relative p-8 sm:p-10 border border-neutral-300 dark:border-neutral-850 rounded-[2rem] bg-white/50 dark:bg-neutral-900/50 backdrop-blur-xl hover:border-neutral-900 dark:hover:border-white transition-all duration-500 flex flex-col justify-between overflow-hidden">
-            {/* Ambient background glow inside the card */}
-            <div className="absolute -right-20 -top-20 w-60 h-60 rounded-full bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-transparent blur-3xl group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
-            <div className="absolute -left-20 -bottom-20 w-60 h-60 rounded-full bg-gradient-to-tr from-rose-500/10 via-orange-500/5 to-transparent blur-3xl group-hover:scale-110 transition-transform duration-500 pointer-events-none" />
-            
-            <div className="space-y-6 relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 text-xs font-bold uppercase tracking-wider">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>{t.localSeo.badgeService}</span>
-              </div>
-              
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-                {t.localSeo.cardTitle}
-              </h3>
-              
-              <p className="text-neutral-500 dark:text-neutral-400 leading-relaxed text-sm sm:text-base">
-                {t.localSeo.cardDesc}
-              </p>
-
-              <div className="border-t border-neutral-200 dark:border-neutral-800/80 pt-6">
-                <h4 className="font-bold text-foreground text-sm uppercase tracking-wider mb-3">
-                  {t.localSeo.whyLocalTitle}
-                </h4>
-                <p className="text-neutral-500 dark:text-neutral-400 text-xs sm:text-sm leading-relaxed">
-                  {t.localSeo.whyLocalDesc}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3 relative z-10">
-              {["Bruxelles", "Liège", "Waterloo", "Namur", "Mons", "Charleroi"].map((city) => (
-                <span key={city} className="px-3.5 py-1.5 rounded-full border border-neutral-250 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:bg-indigo-500/5 hover:border-indigo-500/30 dark:hover:border-indigo-400/30 transition-all duration-300 cursor-default">
-                  {city}
-                </span>
-              ))}
-            </div>
+      {/* ================================================================= */}
+      {/* 5. STUDIO & FOUNDER COMMITMENTS (PANEL BAND)                      */}
+      {/* ================================================================= */}
+      <section
+        id="studio"
+        className="border-y border-border bg-panel py-20 sm:py-24"
+      >
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+              {t.studio.kicker}
+            </p>
+            <h2 className="mt-2.5 text-[clamp(1.75rem,4vw,2.35rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-foreground">
+              {t.studio.title}
+            </h2>
+            <p className="mt-3.5 text-base leading-relaxed text-muted-foreground">
+              {t.studio.subtitle}
+            </p>
           </div>
 
-          {/* Right card: Interactive list of locations & Regions */}
-          <div className="lg:col-span-5 p-8 sm:p-10 border border-neutral-300 dark:border-neutral-800 rounded-[2rem] bg-white/30 dark:bg-neutral-900/30 backdrop-blur-xl flex flex-col justify-between">
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-xs font-bold tracking-widest uppercase text-neutral-400 mb-4">{t.localSeo.regionsTitle}</h3>
-                <div className="space-y-3">
-                  {t.localSeo.regions.map((region, idx) => (
-                    <div key={idx} className="flex items-center gap-3 group">
-                      <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 group-hover:scale-150 transition-transform duration-305" />
-                      <span className="text-sm font-semibold text-foreground/80 group-hover:text-foreground transition-colors">
-                        {region}
-                      </span>
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Left Card: Founder & Concrete Commitments */}
+            <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-7 sm:p-9 lg:col-span-7">
+              <div className="space-y-6">
+                {/* Founder Badge */}
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-lg font-extrabold text-white shadow-sm">
+                      Z
                     </div>
-                  ))}
-                </div>
-              </div>
+                    <div>
+                      <p className="text-sm font-bold text-foreground">
+                        Zakariyae El Amri
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {t.studio.founderRole}
+                      </p>
+                    </div>
+                  </div>
 
-              <div className="border-t border-neutral-200 dark:border-neutral-800 pt-6">
-                <h3 className="text-xs font-bold tracking-widest uppercase text-neutral-400 mb-4">{t.localSeo.citiesTitle}</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {t.localSeo.cities.map((city, idx) => (
-                    <div key={idx} className="p-3 rounded-xl bg-neutral-100/50 dark:bg-neutral-800/30 border border-neutral-200/50 dark:border-neutral-800/50 hover:border-indigo-500/30 dark:hover:border-indigo-400/30 hover:bg-indigo-500/[0.02] dark:hover:bg-indigo-400/[0.02] transition-all duration-300 group">
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400 group-hover:animate-bounce" />
-                        <span className="text-[11px] sm:text-xs font-bold text-foreground/90 group-hover:text-foreground">
-                          {city}
-                        </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    {t.studio.availability}
+                  </span>
+                </div>
+
+                <p className="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+                  {t.studio.intro}
+                </p>
+
+                <div className="grid grid-cols-1 gap-3.5 pt-1">
+                  {t.studio.commitments.map((item, idx) => (
+                    <div
+                      key={item.title}
+                      className="flex items-start gap-3.5 rounded-xl border border-border bg-panel/50 p-4"
+                    >
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft font-mono text-xs font-bold text-brand">
+                        0{idx + 1}
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-bold text-foreground">
+                          {item.title}
+                        </h3>
+                        <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
+                          {item.desc}
+                        </p>
                       </div>
                     </div>
                   ))}
@@ -365,132 +557,278 @@ export default function HomeClient() {
               </div>
             </div>
 
-            {/* Micro-callout */}
-            <div className="mt-8 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-400">
-              <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                Disponible pour réunions physiques & Teams
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section id="faq" className="w-full max-w-4xl py-32 flex flex-col gap-12">
-        <div className="text-center space-y-4">
-          <h2 className="text-sm font-bold tracking-widest uppercase text-neutral-400">{t.faq.title}</h2>
-          <AnimatedText
-            text="QUESTIONS"
-            className="text-5xl sm:text-7xl font-bold tracking-tight text-foreground"
-          />
-        </div>
-
-        <div className="space-y-4">
-          {t.faq.items.map((item, i) => (
-            <div
-              key={i}
-              className="border-b border-neutral-200 dark:border-neutral-800"
-            >
-              <button
-                onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                className="w-full py-6 flex items-center justify-between text-left group"
-              >
-                <span className="text-xl font-medium text-foreground group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                  {item.question}
-                </span>
-                <div className="shrink-0 ml-4">
-                  {openIndex === i ? (
-                    <Minus className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-                  ) : (
-                    <Plus className="w-5 h-5 text-neutral-400 group-hover:text-foreground transition-colors" />
-                  )}
+            {/* Right Card: Formats, Timelines & Practical Details */}
+            <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-7 sm:p-9 lg:col-span-5">
+              <div className="space-y-7">
+                <div>
+                  <h3 className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                    {t.studio.formatsTitle}
+                  </h3>
+                  <div className="mt-4 divide-y divide-border rounded-xl border border-border bg-panel/45">
+                    {t.studio.formats.map((fmt) => (
+                      <div
+                        key={fmt.label}
+                        className="flex items-center justify-between gap-3 px-4 py-3.5"
+                      >
+                        <span className="text-sm font-semibold text-foreground">
+                          {fmt.label}
+                        </span>
+                        <span className="shrink-0 rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-xs font-semibold text-brand">
+                          {fmt.timeline}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </button>
 
-              <AnimatePresence>
-                {openIndex === i && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                    className="overflow-hidden"
-                  >
-                    <p className="pb-6 text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                      {item.answer}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                <div className="space-y-4 border-t border-border pt-6">
+                  <h3 className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                    {t.studio.infoTitle}
+                  </h3>
+                  <dl className="space-y-3 text-sm">
+                    <div className="flex items-center justify-between gap-4">
+                      <dt className="text-muted-foreground">
+                        {t.studio.locationLabel}
+                      </dt>
+                      <dd className="font-semibold text-foreground">
+                        {t.studio.locationValue}
+                      </dd>
+                    </div>
+                    <div className="flex items-center justify-between gap-4">
+                      <dt className="text-muted-foreground">
+                        {t.studio.languagesLabel}
+                      </dt>
+                      <dd className="font-semibold text-foreground">
+                        {t.studio.languagesValue}
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <div className="mt-8 border-t border-border pt-5">
+                <button
+                  type="button"
+                  onClick={() => scrollTo("contact")}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand hover:text-white"
+                >
+                  <span>{t.studio.cta}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="w-full max-w-6xl py-32 flex flex-col items-center gap-12 text-center">
-        <div className="space-y-4">
-          <h2 className="text-3xl sm:text-5xl font-bold text-foreground">{t.contact.title}</h2>
-          <p className="text-neutral-500 max-w-lg mx-auto">
-            {t.contact.desc}
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-6 w-full max-w-md justify-center">
-          <Link
-            href="https://wa.me/32470886024"
-            target="_blank"
-            className="flex-1 group flex items-center justify-center gap-3 px-8 py-4 bg-[#25D366] text-white rounded-full font-medium transition-transform hover:scale-105"
-          >
-            <MessageCircle className="w-5 h-5" />
-            <span>{t.contact.whatsapp}</span>
-          </Link>
-
-          <Link
-            href="mailto:contact@ryzq.digital"
-            className="flex-1 group flex items-center justify-center gap-3 px-8 py-4 bg-black dark:bg-neutral-950 text-white border border-transparent dark:border-white/10 rounded-full font-medium transition-all hover:scale-105 hover:shadow-[0_0_25px_rgba(99,102,241,0.2)] dark:hover:border-white/20"
-          >
-            <Mail className="w-5 h-5" />
-            <span>{t.contact.email}</span>
-          </Link>
-        </div>
-
-        <p className="text-sm text-neutral-400 mt-8">
-          {t.contact.note}
-        </p>
-      </section>
-
-      <footer className="w-full py-16 flex flex-col items-center gap-8 border-t border-neutral-100 dark:border-neutral-800">
-        <div className="max-w-2xl px-8 flex flex-col items-center gap-3 text-center">
-          <div className="flex items-center gap-2">
-            <span className="text-xl font-bold text-foreground">RYZQ</span>
-            <span className="text-sm font-light text-neutral-400 dark:text-neutral-500 italic">{t.brandInfo.phonetic}</span>
           </div>
-          <p className="text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed font-light">
-            {t.brandInfo.meaning}
-          </p>
         </div>
-        <div className="text-neutral-400 text-xs tracking-widest uppercase">
-          {t.footer}
-        </div>
-      </footer>
+      </section>
 
-      {/* Floating WhatsApp Button */}
+      {/* ================================================================= */}
+      {/* 6. JOURNAL PREVIEW                                                */}
+      {/* ================================================================= */}
+      <section className="bg-background py-20 sm:py-24">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-xl">
+              <p className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+                {t.journal.kicker}
+              </p>
+              <h2 className="mt-2.5 text-[clamp(1.75rem,4vw,2.25rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-foreground">
+                {t.journal.title}
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+                {t.journal.subtitle}
+              </p>
+            </div>
+            <Link
+              href="/blog"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-brand"
+            >
+              <span>{t.journal.viewAll}</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {latestPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-28px_rgba(25,24,21,0.35)]"
+              >
+                {post.image && (
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-panel">
+                    <Image
+                      src={post.image}
+                      alt={post.title[language]}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <div className="flex items-center gap-3 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="h-3 w-3" />
+                        {new Date(post.date).toLocaleDateString(
+                          language === "fr" ? "fr-FR" : "en-US",
+                          { year: "numeric", month: "short", day: "numeric" }
+                        )}
+                      </span>
+                      <span>•</span>
+                      <span>{post.readTime}</span>
+                    </div>
+
+                    <h3 className="mt-3 line-clamp-2 text-lg leading-snug font-bold text-foreground transition-colors group-hover:text-brand">
+                      {post.title[language]}
+                    </h3>
+
+                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                      {post.excerpt[language]}
+                    </p>
+                  </div>
+
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-foreground transition-colors group-hover:text-brand">
+                    <span>{t.blog.readMore}</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 7. FAQ ACCORDION (PANEL BAND)                                     */}
+      {/* ================================================================= */}
+      <section id="faq" className="border-t border-border bg-panel py-20 sm:py-24">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-[11px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
+              {t.faq.kicker}
+            </p>
+            <h2 className="mt-2.5 text-[clamp(1.75rem,4vw,2.25rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-foreground">
+              {t.faq.title}
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+              {t.faq.subtitle}
+            </p>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-3xl divide-y divide-border rounded-2xl border border-border bg-card px-6 sm:px-8">
+            {t.faq.items.map((item, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <div key={item.question}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : i)}
+                    aria-expanded={isOpen}
+                    className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left"
+                  >
+                    <span className="text-base font-bold text-foreground transition-colors hover:text-brand sm:text-lg">
+                      {item.question}
+                    </span>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-panel text-foreground">
+                      {isOpen ? (
+                        <Minus className="h-3.5 w-3.5" />
+                      ) : (
+                        <Plus className="h-3.5 w-3.5" />
+                      )}
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pb-5 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                          {item.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* 8. HIGH-CONTRAST DARK CTA BANNER                                  */}
+      {/* ================================================================= */}
+      <section id="contact" className="bg-background py-16 sm:py-24">
+        <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <div className="relative overflow-hidden rounded-2xl border border-border/50 bg-[#191815] px-6 py-12 text-center text-[#f8f7f3] shadow-lg sm:px-12 sm:py-16 dark:bg-[#1f1e1b]">
+            {/* Ambient Glow inside dark card */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-indigo-500/20 blur-3xl"
+            />
+
+            <div className="relative z-10 mx-auto max-w-2xl space-y-5">
+              <p className="text-[11px] font-bold tracking-[0.16em] text-indigo-300 uppercase">
+                {t.ctaBanner.kicker}
+              </p>
+              <h2 className="text-[clamp(1.75rem,4.5vw,2.5rem)] leading-[1.12] font-extrabold tracking-[-0.03em] text-white">
+                {t.ctaBanner.title}
+              </h2>
+              <p className="mx-auto max-w-lg text-base leading-relaxed text-[#f8f7f3]/75">
+                {t.ctaBanner.desc}
+              </p>
+
+              <div className="flex flex-col items-center justify-center gap-3.5 pt-3 sm:flex-row">
+                <a
+                  href="https://wa.me/32470886024"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-400 sm:w-auto"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>{t.ctaBanner.whatsapp}</span>
+                </a>
+
+                <a
+                  href="mailto:hello@ryzq.dev"
+                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#f8f7f3] px-7 py-3.5 text-sm font-bold text-[#191815] transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-400 hover:text-white sm:w-auto"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>{t.ctaBanner.email}</span>
+                </a>
+              </div>
+
+              <p className="pt-2 text-xs text-[#f8f7f3]/55">
+                {t.ctaBanner.note}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================= */}
+      {/* FLOATING WHATSAPP QUICK ACTION                                    */}
+      {/* ================================================================= */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.5, y: 20 }}
+        initial={{ opacity: 0, scale: 0.8, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ delay: 1, duration: 0.5 }}
-        className="fixed bottom-6 right-6 z-50 pointer-events-auto"
+        transition={{ delay: 0.8, duration: 0.35 }}
+        className="fixed right-5 bottom-5 z-40 print:hidden"
       >
-        <Link
+        <a
           href="https://wa.me/32470886024"
           target="_blank"
-          className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 bg-[#25D366] text-white rounded-full shadow-[0_8px_30px_rgb(37,211,102,0.4)] hover:shadow-[0_8px_30px_rgb(37,211,102,0.6)] hover:scale-110 transition-all duration-300 group"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp Ryzq Digital"
+          className="flex h-13 w-13 items-center justify-center rounded-full bg-emerald-500 text-white shadow-[0_10px_28px_-6px_rgba(16,185,129,0.55)] transition-transform duration-200 hover:scale-105 hover:bg-emerald-400"
         >
-          <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-20 group-hover:opacity-40 transition-opacity" />
-          <MessageCircle className="w-7 h-7 sm:w-8 sm:h-8 z-10" />
-        </Link>
+          <MessageCircle className="h-6 w-6" />
+        </a>
       </motion.div>
     </main>
   );

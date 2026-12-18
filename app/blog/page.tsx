@@ -2,27 +2,32 @@ import type { Metadata } from "next";
 import { BlogList } from "@/components/blog-list";
 
 export const metadata: Metadata = {
-    title: "Journal | Ryzq Digital - Blog Développement Web Bruxelles",
+  title: "Journal | Ryzq Digital — Blog Web, SEO & Produit (Manage, Hainaut)",
+  description:
+    "Guides pratiques sur la création de site web dans le Hainaut, le SEO technique Next.js, les tarifs web en Belgique et l'automatisation IA. Studio basé à Manage.",
+  keywords: [
+    "blog développement web Belgique",
+    "création site web Hainaut",
+    "agence web Manage",
+    "SEO local Hainaut",
+    "Next.js Belgique",
+    "tarif site web Belgique",
+    "automatisation IA PME",
+  ],
+  alternates: {
+    canonical: "https://ryzq.dev/blog",
+  },
+  openGraph: {
+    title: "Journal | Ryzq Digital — Manage, Hainaut",
     description:
-        "Explorations techniques, design et réflexions sur le développement web, Next.js, React et SEO. Agence digitale basée à Bruxelles, Belgique.",
-    keywords: [
-        "blog développement web",
-        "Next.js Belgique",
-        "React Bruxelles",
-        "SEO technique",
-        "agence web Bruxelles",
-        "développement fullstack",
-    ],
-    openGraph: {
-        title: "Journal | Ryzq Digital",
-        description:
-            "Explorations techniques et réflexions sur le développement web moderne.",
-        url: "https://ryzq.dev/blog",
-        type: "website",
-    },
+      "Guides pratiques sur le développement Next.js, le SEO local en Belgique et la conception de produits digitaux.",
+    url: "https://ryzq.dev/blog",
+    siteName: "Ryzq Digital",
+    locale: "fr_BE",
+    type: "website",
+  },
 };
 
 export default function BlogPage() {
-    return <BlogList />;
+  return <BlogList />;
 }
-

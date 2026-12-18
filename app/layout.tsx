@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Providers } from "@/components/providers";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import Script from "next/script";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,24 +24,28 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ryzq.dev"),
-  title: "Ryzq Digital | Agence Web & Mobile Bruxelles - Développement Premium",
-  description: "Agence digitale à Bruxelles spécialisée en développement web, applications mobiles et design UI/UX. Next.js, React, SEO. Réponse sous 24h. Basé en Belgique.",
+  title: "Ryzq Digital | Studio Web, Mobile & Produit — Manage, Hainaut",
+  description:
+    "Studio digital basé à Manage (Hainaut, Belgique) spécialisé en développement web Next.js, applications mobiles iOS/Android, design UI/UX et SEO local. Réponse sous 24h.",
   keywords: [
-    "agence web Bruxelles",
+    "agence web Hainaut",
+    "création site web Manage",
+    "développeur web La Louvière",
+    "agence digitale Wallonie",
     "développement web Belgique",
-    "application mobile Bruxelles",
+    "application mobile Hainaut",
     "Next.js Belgique",
-    "React developer Bruxelles",
-    "SEO Bruxelles",
-    "agence digitale Belgique",
-    "développeur fullstack Bruxelles",
+    "SEO Hainaut",
+    "agence web Mons",
+    "agence web Charleroi",
+    "développeur fullstack Belgique",
     "UI/UX design Belgique",
-    "création site web Bruxelles",
   ],
-  authors: [{ name: "Ryzq Digital" }],
+  authors: [{ name: "Zakariyae El Amri", url: "https://ryzq.dev" }],
   openGraph: {
-    title: "Ryzq Digital | Agence Web & Mobile Bruxelles",
-    description: "Transformons vos idées en expériences digitales d'exception. Développement web, apps mobiles, SEO.",
+    title: "Ryzq Digital | Studio Web & Mobile — Manage, Hainaut",
+    description:
+      "Nous imaginons, bâtissons et propulsons vos produits numériques depuis Manage (Hainaut). Développement web, apps mobiles, UI/UX et SEO partout en Belgique.",
     url: "https://ryzq.dev",
     siteName: "Ryzq Digital",
     locale: "fr_BE",
@@ -39,8 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ryzq Digital | Agence Web Bruxelles",
-    description: "Agence digitale spécialisée en développement web et mobile premium.",
+    title: "Ryzq Digital | Studio Web & Mobile — Hainaut, Belgique",
+    description:
+      "Studio digital basé à Manage (Hainaut) : plateformes web Next.js, applications mobiles et SEO.",
   },
   alternates: {
     canonical: "https://ryzq.dev",
@@ -61,11 +76,6 @@ export const metadata: Metadata = {
     apple: "/favicon.ico",
   },
 };
-
-import { Providers } from "@/components/providers";
-import { Toggles } from "@/components/ui/toggles";
-import { MainMenu } from "@/components/main-menu";
-import Script from "next/script";
 
 export default function RootLayout({
   children,
@@ -90,12 +100,12 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground transition-colors duration-300`}
+        className={`${plusJakartaSans.variable} ${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col bg-background text-foreground transition-colors duration-300`}
       >
         <Providers>
-          <MainMenu />
-          <Toggles />
-          {children}
+          <SiteHeader />
+          <div className="flex-1">{children}</div>
+          <SiteFooter />
         </Providers>
       </body>
     </html>

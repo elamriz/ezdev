@@ -1,5 +1,19 @@
+export type BlogCategory = "seo" | "web" | "mobile" | "ai" | "business";
+
+export interface BlogFaq {
+  question: {
+    fr: string;
+    en: string;
+  };
+  answer: {
+    fr: string;
+    en: string;
+  };
+}
+
 export interface BlogPost {
   slug: string;
+  category: BlogCategory;
   title: {
     fr: string;
     en: string;
@@ -8,6 +22,10 @@ export interface BlogPost {
     fr: string;
     en: string;
   };
+  keywords: {
+    fr: string[];
+    en: string[];
+  };
   date: string;
   readTime: string;
   image?: string;
@@ -15,449 +33,676 @@ export interface BlogPost {
     fr: string;
     en: string;
   };
+  faqs?: BlogFaq[];
 }
+
+export const blogCategoryLabels: Record<BlogCategory, { fr: string; en: string }> = {
+  seo: { fr: "SEO & Local", en: "SEO & Local" },
+  web: { fr: "Web & Next.js", en: "Web & Next.js" },
+  mobile: { fr: "Apps Mobiles", en: "Mobile Apps" },
+  ai: { fr: "IA & Automation", en: "AI & Automation" },
+  business: { fr: "Budget & Stratégie", en: "Pricing & Strategy" },
+};
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: 'ia-generative-developpement-2026',
+    slug: "creation-site-web-hainaut-manage-pme",
+    category: "seo",
     title: {
-      fr: 'L\'IA Générative transforme le développement web en 2026',
-      en: 'Generative AI transforms web development in 2026'
+      fr: "Création de site web dans le Hainaut (Manage, La Louvière, Mons, Charleroi) : le guide 2026 pour les PME",
+      en: "Website creation in Hainaut (Manage, La Louvière, Mons, Charleroi): the 2026 SME guide",
     },
     excerpt: {
-      fr: 'Comment les outils d\'IA comme Claude, GPT-4 et Copilot redéfinissent notre métier de développeur.',
-      en: 'How AI tools like Claude, GPT-4 and Copilot are redefining our developer profession.'
+      fr: "Comment les indépendants et PME du Hainaut peuvent transformer leur site vitrine en véritable moteur de devis locaux sur Google.",
+      en: "How independents and SMEs in Hainaut can turn their website into a reliable local lead-generation engine on Google.",
     },
-    date: '2026-01-03',
-    readTime: '7 min',
-    image: '/blog/ai-development.png',
+    keywords: {
+      fr: [
+        "création site web Hainaut",
+        "agence web Manage",
+        "site internet La Louvière",
+        "développeur web Mons",
+        "agence digitale Charleroi",
+        "SEO local Hainaut",
+      ],
+      en: [
+        "website creation Hainaut",
+        "web agency Manage",
+        "web developer La Louvière",
+        "local SEO Hainaut",
+        "SME website Belgium",
+      ],
+    },
+    date: "2026-12-10",
+    readTime: "7 min",
+    image: "/blog/belgium-agency.png",
     content: {
       fr: `
-                <h2>Une révolution opérationnelle</h2>
-                <p>En janvier 2026, l'IA générative n'est plus une simple tendance : c'est le moteur du <strong>développement web moderne</strong>. Chez Ryzq Digital, nous utilisons ces technologies pour accélérer la livraison de vos projets sans compromis sur la qualité.</p>
-                
-                <h3>L'impact du Prompt Engineering sur le code</h3>
-                <p>Le métier de développeur a évolué vers l'orchestration de modèles d'IA complexes. Nous concevons des architectures robustes en utilisant l'IA pour générer du code boilerplate, permettant à nos experts de se concentrer sur la logique métier et l'expérience utilisateur (UX).</p>
-                
-                <h3>Bénéfices pour nos clients</h3>
-                <ul>
-                    <li>Moins de bugs grâce aux tests automatisés par IA</li>
-                    <li>Délais de mise sur le marché (Time to Market) réduits de 50%</li>
-                    <li>Coûts optimisés pour le développement d'applications sur mesure</li>
-                </ul>
-            `,
+        <h2>Pourquoi un simple site vitrine ne suffit plus dans le Hainaut</h2>
+        <p>Aujourd'hui, qu'un client cherche un artisan à <strong>Manage</strong>, un cabinet à <strong>La Louvière</strong>, un commerçant à <strong>Mons</strong> ou un prestataire B2B à <strong>Charleroi</strong>, le réflexe est identique : il compare trois résultats sur Google en moins de trente secondes.</p>
+        <p>Beaucoup de PME du Hainaut possèdent encore un site lent, mal adapté au mobile ou sans structure SEO claire. Résultat : le site existe, mais il ne génère ni appels ni demandes de devis.</p>
+
+        <h3>Les 4 piliers d'un site rentable pour une entreprise hennuyère</h3>
+        <ul>
+          <li><strong>Vitesse d'affichage irréprochable</strong> : avec Next.js et un hébergement edge, vos pages s'ouvrent instantanément sur 4G/5G, ce qui améliore à la fois le taux de conversion et le score Core Web Vitals.</li>
+          <li><strong>Structure SEO locale propre</strong> : des pages dédiées à vos métiers et zones d'intervention (Centre, Manage, Nivelles, Soignies, Binche, Mons, Charleroi) reliées à une fiche Google Business Profile cohérente.</li>
+          <li><strong>Preuve sociale concrète</strong> : réalisations réelles, avis clients vérifiables et résultats chiffrés (comme <a href="/#projects">notre accompagnement pour COSTI ELEC</a> qui a généré +180% de trafic organique).</li>
+          <li><strong>Prise de contact sans friction</strong> : bouton WhatsApp direct, formulaire court et réponse rapide.</li>
+        </ul>
+
+        <h3>Travailler avec un studio local à Manage plutôt qu'une grosse agence</h3>
+        <p>Choisir un studio indépendant implanté à <strong>Manage</strong>, c'est parler directement à la personne qui conçoit et code votre outil, sans payer les frais de structure d'une grande agence ni subir des délais interminables. On peut se rencontrer autour d'un café dans le Centre ou avancer efficacement en visio.</p>
+        <p>Pour aller plus loin sur la partie technique, consultez également <a href="/blog/optimiser-seo-nextjs">notre guide SEO technique avec Next.js</a> ou <a href="/#contact">contactez-nous pour discuter de votre projet</a>.</p>
+      `,
       en: `
-                <h2>An operational revolution</h2>
-                <p>In January 2026, generative AI is no longer a simple trend: it's the engine of <strong>modern web development</strong>. At Ryzq Digital, we use these technologies to accelerate project delivery without compromising on quality.</p>
-                
-                <h3>The impact of Prompt Engineering on code</h3>
-                <p>The developer profession has evolved towards orchestrating complex AI models. We design robust architectures by using AI to generate boilerplate code, allowing our experts to focus on business logic and user experience (UX).</p>
-                
-                <h3>Benefits for our clients</h3>
-                <ul>
-                    <li>Fewer bugs thanks to AI-automated testing</li>
-                    <li>Reduced Time to Market by 50%</li>
-                    <li>Optimized costs for custom application development</li>
-                </ul>
-            `
-    }
+        <h2>Why a basic brochure site is no longer enough in Hainaut</h2>
+        <p>Whether a prospect searches for a contractor in <strong>Manage</strong>, a practice in <strong>La Louvière</strong>, a retailer in <strong>Mons</strong>, or a B2B partner in <strong>Charleroi</strong>, the habit is the same: they compare the top three Google results in under thirty seconds.</p>
+        <p>Many SMEs in Hainaut still rely on slow, outdated templates that fail on mobile and lack clear search structure. The site exists, yet produces zero qualified leads.</p>
+
+        <h3>The 4 pillars of a high-converting SME website</h3>
+        <ul>
+          <li><strong>Instant loading speed</strong>: built with Next.js and edge delivery so pages open immediately on mobile networks, boosting conversions and Core Web Vitals.</li>
+          <li><strong>Clean local SEO architecture</strong>: focused service pages connected to an optimized Google Business Profile covering Manage, La Louvière, Mons, Charleroi, and Walloon Brabant.</li>
+          <li><strong>Real proof</strong>: tangible case studies and measurable outcomes, like <a href="/#projects">COSTI ELEC</a> (+180% organic traffic).</li>
+          <li><strong>Frictionless contact</strong>: direct WhatsApp access, email, and clear response times.</li>
+        </ul>
+
+        <h3>Working with an independent studio in Manage</h3>
+        <p>Partnering with a studio based in <strong>Manage</strong> means working directly with the engineer building your product—faster iterations, transparent pricing, and zero agency bloat. <a href="/#contact">Reach out to discuss your project</a>.</p>
+      `,
+    },
+    faqs: [
+      {
+        question: {
+          fr: "Intervenez-vous uniquement à Manage et dans le Hainaut ?",
+          en: "Do you only work in Manage and Hainaut?",
+        },
+        answer: {
+          fr: "Notre studio est basé à Manage (7170, Hainaut), ce qui facilite les rencontres en personne dans le Centre, à Mons, Charleroi ou Nivelles, mais nous accompagnons des clients partout en Wallonie, à Bruxelles, en Flandre et en remote.",
+          en: "Our studio is based in Manage (Hainaut), making in-person meetings easy across Hainaut and Walloon Brabant, while we also serve clients across Brussels, Wallonia, Flanders, and remotely.",
+        },
+      },
+      {
+        question: {
+          fr: "Combien de temps faut-il pour lancer un site vitrine optimisé SEO ?",
+          en: "How long does it take to launch an SEO-optimized website?",
+        },
+        answer: {
+          fr: "Comptez généralement 2 à 4 semaines entre le cadrage initial, le design, le développement Next.js et la mise en production avec indexation Google.",
+          en: "Typically 2 to 4 weeks from initial scoping and design to Next.js build, launch, and Google Search Console indexing.",
+        },
+      },
+    ],
   },
   {
-    slug: 'agence-web-belgique-2025',
+    slug: "combien-coute-site-web-belgique-2026",
+    category: "business",
     title: {
-      fr: 'Pourquoi choisir une agence web en Belgique en 2025 ?',
-      en: 'Why choose a web agency in Belgium in 2025?'
+      fr: "Combien coûte un site web ou une application mobile en Belgique en 2026 ?",
+      en: "How much does a website or mobile app cost in Belgium in 2026?",
     },
     excerpt: {
-      fr: 'Analyse du marché du développement web et mobile en Belgique : proximité, qualité et expertise locale.',
-      en: 'Analysis of the web and mobile development market in Belgium: proximity, quality, and local expertise.'
+      fr: "Fourchettes de prix transparentes pour un site vitrine, un e-commerce, un SaaS ou une app mobile iOS/Android en Belgique, sans mauvaises surprises.",
+      en: "Transparent budget ranges for a marketing site, e-commerce store, SaaS, or mobile app in Belgium without hidden surprises.",
     },
-    date: '2025-09-12',
-    readTime: '6 min',
-    image: '/blog/belgium-agency.png',
+    keywords: {
+      fr: [
+        "prix création site web Belgique",
+        "tarif site vitrine Hainaut",
+        "coût application mobile Belgique",
+        "devis site internet PME",
+        "tarif développeur Next.js",
+      ],
+      en: [
+        "website cost Belgium",
+        "mobile app pricing Belgium",
+        "web agency rates Hainaut",
+        "custom SaaS budget",
+      ],
+    },
+    date: "2026-11-28",
+    readTime: "8 min",
+    image: "/blog/saas-architecture.png",
     content: {
       fr: `
-                <h2>Le marché digital belge en pleine mutation</h2>
-                <p>Chercher une <strong>agence web en Belgique</strong> (Bruxelles, Liège, Namur) en 2025, c'est choisir l'assurance d'un partenaire qui comprend les spécificités du marché européen et local.</p>
-                
-                <h3>Expertise Next.js et React en Belgique</h3>
-                <p>La demande pour des sites ultra-performants ne cesse de croître. Faire appel à des experts locaux en <strong>développement Fullstack</strong> garantit une meilleure communication et un suivi personnalisé pour votre transformation digitale.</p>
-                
-                <h3>Services proposés par Ryzq Digital</h3>
-                <p>Notre agence se spécialise dans :</p>
-                <ul>
-                    <li>Création de sites internet vitrines et e-commerce</li>
-                    <li>Développement d'applications mobiles iOS et Android</li>
-                    <li>Audit SEO technique pour les entreprises belges</li>
-                    <li>Stratégie digitale et Growth Hacking</li>
-                </ul>
-                <p>En travaillant avec nous, vous bénéficiez d'une réactivité propre aux agences digitales à taille humaine tout en profitant des dernières innovations technologiques mondiales.</p>
-            `,
+        <h2>Pourquoi les tarifs varient-ils autant d'un prestataire à l'autre ?</h2>
+        <p>En Belgique, un devis pour un site web peut aller de 600 € à plus de 25 000 €. Cet écart s'explique par un point simple : on ne compare pas un thème pré-fabriqué installé en deux heures avec un produit conçu sur mesure pour attirer des clients sur Google et convertir.</p>
+
+        <h3>Repères budgétaires réalistes en 2026</h3>
+        <ul>
+          <li><strong>Site vitrine orienté conversion & SEO (1 500 € – 3 500 €)</strong> : design sur mesure, copywriting structuré, Next.js ultra-rapide, balisage SEO local et suivi analytique. Délai : 2 à 4 semaines.</li>
+          <li><strong>E-commerce ou plateforme avec réservation (3 500 € – 8 000 €)</strong> : catalogue produits, paiement Bancontact / Stripe, gestion des commandes et optimisation fiche produit.</li>
+          <li><strong>Application Web / SaaS sur mesure (6 000 € – 18 000 €+)</strong> : authentification, base de données, tableau de bord métier, intégrations API ou IA.</li>
+          <li><strong>Application Mobile iOS & Android (8 000 € – 25 000 €+)</strong> : design mobile natif, temps réel, notifications push et publication App Store / Google Play.</li>
+        </ul>
+
+        <h3>Les coûts cachés à vérifier avant de signer</h3>
+        <p>Avant de choisir un prestataire, posez toujours ces trois questions :</p>
+        <ul>
+          <li>Êtes-vous <strong>100% propriétaire</strong> du code source et du nom de domaine ?</li>
+          <li>Les performances mobiles et le <strong>SEO technique</strong> sont-ils inclus dès la livraison ?</li>
+          <li>Quel est le coût réel d'hébergement et de maintenance mensuelle après le lancement ?</li>
+        </ul>
+        <p>Chez <a href="/">Ryzq Digital</a>, nous privilégions des devis clairs par étapes et vous gardez la pleine propriété de votre code. Besoin d'un chiffrage précis ? <a href="/#contact">Demandez une estimation gratuite sous 24h</a>.</p>
+      `,
       en: `
-                <h2>The changing Belgian digital market</h2>
-                <p>Looking for a <strong>web agency in Belgium</strong> (Brussels, Liège, Namur) in 2025 means choosing a partner who understands the specificities of the European and local market.</p>
-                
-                <h3>Next.js and React expertise in Belgium</h3>
-                <p>The demand for high-performance sites continues to grow. Hiring local experts in <strong>Fullstack development</strong> guarantees better communication and personalized support for your digital transformation.</p>
-                
-                <h3>Services offered by Ryzq Digital</h3>
-                <p>Our agency specializes in:</p>
-                <ul>
-                    <li>Showcase and e-commerce website creation</li>
-                    <li>iOS and Android mobile application development</li>
-                    <li>Technical SEO audit for Belgian companies</li>
-                    <li>Digital strategy and Growth Hacking</li>
-                </ul>
-                <p>By working with us, you benefit from the responsiveness of a human-sized digital agency while enjoying the latest global technological innovations.</p>
-            `
-    }
+        <h2>Why do web development quotes vary so widely in Belgium?</h2>
+        <p>In Belgium, quotes range from €600 to over €25,000. The gap comes down to whether you are buying a generic pre-built template or a custom-engineered product built for search visibility and conversion.</p>
+
+        <h3>Realistic 2026 budget ranges</h3>
+        <ul>
+          <li><strong>Conversion & SEO marketing site (€1,500 – €3,500)</strong>: custom design, fast Next.js build, structured local SEO, and analytics. Timeline: 2–4 weeks.</li>
+          <li><strong>E-commerce or booking platform (€3,500 – €8,000)</strong>: Bancontact/Stripe checkout, product catalog, and conversion optimization.</li>
+          <li><strong>Custom Web App / SaaS (€6,000 – €18,000+)</strong>: authentication, database design, dashboards, and API or AI workflows.</li>
+          <li><strong>iOS & Android Mobile App (€8,000 – €25,000+)</strong>: mobile UX, real-time sync, push notifications, and store publishing.</li>
+        </ul>
+
+        <h3>Hidden costs to check before signing</h3>
+        <p>Always confirm code ownership, technical SEO inclusion, and ongoing hosting costs upfront. <a href="/#contact">Get a transparent estimate within 24h</a>.</p>
+      `,
+    },
+    faqs: [
+      {
+        question: {
+          fr: "Peut-on démarrer avec un MVP puis faire évoluer le projet ?",
+          en: "Can we start with an MVP and expand later?",
+        },
+        answer: {
+          fr: "Oui, c'est même l'approche recommandée. Lancer un périmètre prioritaire en 3 à 5 semaines permet de valider le marché rapidement avant d'investir dans des fonctionnalités secondaires.",
+          en: "Yes—launching a focused MVP in 3 to 5 weeks lets you validate real user demand before investing in secondary features.",
+        },
+      },
+    ],
   },
   {
-    slug: 'saas-scalable-nextjs-15',
+    slug: "refonte-site-web-sans-perdre-seo",
+    category: "seo",
     title: {
-      fr: 'Développer un SaaS scalable avec Next.js 15 en 2025',
-      en: 'Developing a scalable SaaS with Next.js 15 in 2025'
+      fr: "Refonte de site web : comment moderniser votre site sans perdre votre référencement Google ?",
+      en: "Website redesign: how to modernize your site without losing Google rankings",
     },
     excerpt: {
-      fr: 'Comment construire une architecture logicielle robuste pour votre application métier en utilisant le Cloud et Next.js.',
-      en: 'How to build a robust software architecture for your business application using Cloud and Next.js.'
+      fr: "La checklist technique indispensable (redirections 301, mapping d'URLs, balises canoniques, Search Console) pour réussir une refonte sans chute de trafic.",
+      en: "The essential technical checklist (301 redirects, URL mapping, canonicals, Search Console) to redesign without traffic drops.",
     },
-    date: '2025-06-15',
-    readTime: '10 min',
-    image: '/blog/saas-architecture.png',
+    keywords: {
+      fr: [
+        "refonte site web SEO",
+        "redirection 301 refonte",
+        "moderniser site internet Belgique",
+        "perte trafic refonte site",
+        "migration Next.js SEO",
+      ],
+      en: [
+        "website redesign SEO",
+        "301 redirects migration",
+        "modernize website without losing rankings",
+        "Next.js SEO migration",
+      ],
+    },
+    date: "2026-10-18",
+    readTime: "6 min",
+    image: "/blog/seo-optimization.png",
     content: {
       fr: `
-                <h2>L'essor des applications SaaS en 2025</h2>
-                <p>Le <strong>développement de logiciels SaaS</strong> (Software as a Service) est devenu incontournable pour les entreprises souhaitant automatiser leurs processus. Next.js 15 s'impose comme le framework de référence.</p>
-                
-                <h3>Architecture Serverless et Performance</h3>
-                <p>En 2025, la scalabilité ne doit plus être un frein. En utilisant des architectures serverless et des bases de données distribuées, nous permettons à votre application de supporter des milliers d'utilisateurs simultanés sans latence.</p>
-                
-                <h3>Sécurité et protection des données</h3>
-                <p>Avec les régulations RGPD toujours plus strictes, notre agence intègre la sécurité dès la première ligne de code (Security by Design). Nous gérons :</p>
-                <ul>
-                    <li>Authentification multi-facteurs (MFA)</li>
-                    <li>Chiffrement des données sensibles</li>
-                    <li>Hébergement cloud européen conforme</li>
-                </ul>
-                <p>Que vous soyez une startup ou une PME, construire votre MVP avec Next.js est la décision la plus stratégique en 2025.</p>
-            `,
+        <h2>L'erreur classique lors d'une refonte</h2>
+        <p>Changer de design ou passer d'un vieux CMS vers une stack moderne comme Next.js est souvent une excellente décision. Mais si les anciennes URLs disparaissent sans redirections, Google renvoie des erreurs 404 et votre positionnement accumulé pendant des années peut s'effondrer en quelques jours.</p>
+
+        <h3>La checklist en 5 étapes pour zéro perte SEO</h3>
+        <ol>
+          <li><strong>Inventaire complet des URLs actuelles</strong> : exportez toutes les pages indexées depuis Google Search Console et identifiez celles qui attirent du trafic ou des backlinks.</li>
+          <li><strong>Plan de redirections 301 strict</strong> : chaque ancienne URL modifiée doit pointer en 301 vers sa page équivalente (jamais tout rediriger en masse vers l'accueil).</li>
+          <li><strong>Préservation du contenu et des balises</strong> : conservez ou améliorez les titres <code>&lt;title&gt;</code>, <code>H1</code>, méta-descriptions et données structurées JSON-LD.</li>
+          <li><strong>Gain de performance mesurable</strong> : profitez de la refonte pour améliorer le LCP, compresser les images en WebP/AVIF et alléger le JavaScript.</li>
+          <li><strong>Suivi post-lancement</strong> : soumettez le nouveau <code>sitemap.xml</code> dans Search Console le jour J et surveillez les logs d'exploration pendant 30 jours.</li>
+        </ol>
+
+        <h3>Besoin d'un audit avant votre refonte ?</h3>
+        <p>Nous accompagnons régulièrement des entreprises en Belgique pour migrer des sites vieillissants vers des plateformes rapides tout en boostant leur trafic organique. <a href="/#contact">Parlons de votre refonte</a>.</p>
+      `,
       en: `
-                <h2>The rise of SaaS applications in 2025</h2>
-                <p><strong>SaaS software development</strong> (Software as a Service) has become essential for companies wishing to automate their processes. Next.js 15 stands out as the reference framework.</p>
-                
-                <h3>Serverless Architecture and Performance</h3>
-                <p>In 2025, scalability should no longer be a hurdle. By using serverless architectures and distributed databases, we allow your application to support thousands of simultaneous users without latency.</p>
-                
-                <h3>Security and data protection</h3>
-                <p>With increasingly strict GDPR regulations, our agency integrates security from the very first line of code (Security by Design). We manage:</p>
-                <ul>
-                    <li>Multi-factor authentication (MFA)</li>
-                    <li>Sensitive data encryption</li>
-                    <li>Compliant European cloud hosting</li>
-                </ul>
-                <p>Whether you're a startup or an SME, building your MVP with Next.js is the most strategic decision in 2025.</p>
-            `
-    }
+        <h2>The classic redesign mistake</h2>
+        <p>Upgrading an aging CMS to Next.js is a smart move—unless old URLs vanish without redirects, triggering 404 errors and wiping out years of search authority.</p>
+
+        <h3>5-step zero-loss SEO checklist</h3>
+        <ol>
+          <li><strong>Crawl & inventory existing URLs</strong> via Google Search Console to spot traffic-driving pages and backlinks.</li>
+          <li><strong>Build a 1-to-1 301 redirect map</strong> so every changed URL points to its closest equivalent.</li>
+          <li><strong>Preserve & improve metadata</strong> (titles, headings, canonicals, and JSON-LD schema).</li>
+          <li><strong>Upgrade Core Web Vitals</strong> with optimized images and server-rendered pages.</li>
+          <li><strong>Submit your updated sitemap</strong> and monitor Search Console coverage for 30 days after launch.</li>
+        </ol>
+      `,
+    },
+    faqs: [
+      {
+        question: {
+          fr: "Une refonte peut-elle au contraire augmenter mon trafic Google ?",
+          en: "Can a redesign actually increase Google traffic?",
+        },
+        answer: {
+          fr: "Oui ! Lorsque les redirections sont propres et que le nouveau site est beaucoup plus rapide, mieux structuré et optimisé mobile, Google récompense généralement la migration par une hausse de visibilité.",
+          en: "Yes—when redirects are clean and the new site improves speed, mobile UX, and semantic structure, rankings typically grow post-migration.",
+        },
+      },
+    ],
   },
   {
-    slug: 'optimiser-seo-nextjs',
+    slug: "automatisation-ia-pme-belgique-2026",
+    category: "ai",
     title: {
-      fr: 'Comment optimiser son SEO avec Next.js 15',
-      en: 'How to optimize SEO with Next.js 15'
+      fr: "Automatisation et agents IA pour PME en Belgique : les cas d'usage vraiment rentables en 2026",
+      en: "AI automation and agents for Belgian SMEs: profitable use cases in 2026",
     },
     excerpt: {
-      fr: 'Guide complet du référencement naturel technique pour 2025 : Core Web Vitals, Métadonnées et SSR.',
-      en: 'Complete technical SEO guide for 2025: Core Web Vitals, Metadata, and SSR.'
+      fr: "Au-delà du buzz : comment intégrer concrètement l'IA dans vos outils web pour gagner des heures chaque semaine sur les devis, le tri et le support.",
+      en: "Beyond the hype: practical ways to embed AI into your web tools to save hours every week on quoting, triage, and customer support.",
     },
-    date: '2025-03-20',
-    readTime: '8 min',
-    image: '/blog/seo-optimization.png',
+    keywords: {
+      fr: [
+        "automatisation IA PME Belgique",
+        "agent IA entreprise Hainaut",
+        "intégration IA site web",
+        "workflow IA Next.js",
+        "productivité PME Wallonie",
+      ],
+      en: [
+        "AI automation Belgian SME",
+        "AI agents business",
+        "integrate AI into web app",
+        "practical AI workflows",
+      ],
+    },
+    date: "2026-09-14",
+    readTime: "7 min",
+    image: "/blog/ai-development.png",
     content: {
       fr: `
-                <h2>SEO Technique : Le facteur différenciateur</h2>
-                <p>Le <strong>SEO técnica</strong> est la base de toute stratégie de visibilité. Next.js 15 offre des outils natifs pour dominer les résultats de recherche Google.</p>
-                
-                <h3>Core Web Vitals et Expérience Page</h3>
-                <p>Google privilégie les sites rapides. Nos développements se concentrent sur le LCP (Largest Contentful Paint) et le CLS (Cumulative Layout Shift) pour garantir une note de 100/100 sur PageSpeed Insights.</p>
-                
-                <h3>Mots-clés et Contenu Sémantique</h3>
-                <p>Au-delà de la technique, la structure de votre contenu (H1, H2, données structurées JSON-LD) est cruciale. Chez Ryzq Digital, nous couplons développement et expertise SEO pour un impact immédiat.</p>
-            `,
+        <h2>Arrêter les gadgets, viser le gain de temps mesurable</h2>
+        <p>Beaucoup d'entreprises pensent que l'intelligence artificielle se résume à un chatbot générique en bas d'écran. En réalité, les projets IA les plus rentables pour une PME belge sont ceux qui s'intègrent directement dans ses processus quotidiens.</p>
+
+        <h3>4 automatisations à fort retour sur investissement</h3>
+        <ul>
+          <li><strong>Qualification intelligente des demandes de devis</strong> : analyse automatique des messages entrants, extraction des besoins clés et génération d'un pré-chiffrage structuré.</li>
+          <li><strong>Recherche sémantique dans vos catalogues</strong> : permettre à vos clients de chercher en langage naturel (« SUV hybride fiable sous 22 000 € »), comme sur notre projet <a href="/#projects">Carivo</a>.</li>
+          <li><strong>Extraction de documents (PDF, factures, bons)</strong> : transformation automatique de pièces jointes en données prêtes pour votre ERP ou tableau de bord.</li>
+          <li><strong>Rédaction et synthèse multilingue FR/NL/EN</strong> : accélération de vos fiches produits et réponses clients sur le marché belge.</li>
+        </ul>
+
+        <h3>Sécurité et maîtrise des coûts</h3>
+        <p>Chez Ryzq Digital, chaque intégration IA est encadrée : validation humaine sur les actions critiques, cloisonnement des données clients (conformité RGPD) et choix de modèles adaptés pour garder des coûts d'API maîtrisés. <a href="/#contact">Échangeons sur vos processus automatisables</a>.</p>
+      `,
       en: `
-                <h2>Technical SEO: The differentiator</h2>
-                <p><strong>Technical SEO</strong> is the foundation of any visibility strategy. Next.js 15 offers native tools to dominate Google search results.</p>
-                
-                <h3>Core Web Vitals and Page Experience</h3>
-                <p>Google favors fast sites. Our developments focus on LCP (Largest Contentful Paint) and CLS (Cumulative Layout Shift) to guarantee a 100/100 score on PageSpeed Insights.</p>
-                
-                <h3>Keywords and Semantic Content</h3>
-                <p>Beyond technicality, the structure of your content (H1, H2, JSON-LD structured data) is crucial. At Ryzq Digital, we combine development and SEO expertise for immediate impact.</p>
-            `
-    }
+        <h2>Skip the gimmicks, target measurable time savings</h2>
+        <p>AI isn't just a generic chat widget. For Belgian SMEs, the highest ROI comes from embedding AI directly into daily workflows.</p>
+
+        <h3>4 high-ROI automations</h3>
+        <ul>
+          <li><strong>Smart lead qualification</strong>: parse incoming inquiries and prepare structured quote drafts automatically.</li>
+          <li><strong>Semantic catalog search</strong>: let buyers search in plain language, as built for <a href="/#projects">Carivo</a>.</li>
+          <li><strong>Document extraction</strong>: turn PDFs and invoices into clean structured records.</li>
+          <li><strong>FR/NL/EN multilingual assistance</strong> for faster Belgian customer communication.</li>
+        </ul>
+      `,
+    },
   },
   {
-    slug: 'design-system-moderne',
+    slug: "ia-generative-developpement-2026",
+    category: "ai",
     title: {
-      fr: 'L\'importance d\'un Design System Premium en 2025',
-      en: 'The importance of a Premium Design System in 2025'
+      fr: "L'IA Générative transforme le développement web en 2026",
+      en: "Generative AI transforms web development in 2026",
     },
     excerpt: {
-      fr: 'Pourquoi les entreprises leaders investissent dans des systèmes de design cohérents et évolutifs.',
-      en: 'Why leading companies invest in consistent and scalable design systems.'
+      fr: "Comment les outils d'IA redéfinissent l'architecture logicielle, les tests et la vitesse de livraison de vos projets digitaux.",
+      en: "How AI tools redefine software architecture, testing, and delivery speed for digital products.",
     },
-    date: '2025-01-10',
-    readTime: '9 min',
-    image: '/blog/design-system.png',
+    keywords: {
+      fr: ["IA générative développement web", "développement assisté IA", "agence digitale Hainaut", "qualité logicielle 2026"],
+      en: ["generative AI web development", "AI software engineering", "product studio Belgium"],
+    },
+    date: "2026-01-03",
+    readTime: "7 min",
+    image: "/blog/ai-development.png",
     content: {
       fr: `
-                <h2>Le design comme levier de croissance</h2>
-                <p>Un <strong>Design System</strong> n'est pas qu'une question d'esthétique. C'est un outil industriel qui permet de maintenir une image de marque forte sur tous vos supports numériques.</p>
-                
-                <h3>Vitesse de développement et Maintenance</h3>
-                <p>En standardisant les composants UI, votre entreprise gagne en agilité. Une modification sur un bouton se répercute instantanément sur l'ensemble de vos plateformes.</p>
-                
-                <h3>Identité visuelle et Crédibilité</h3>
-                <p>Dans un web saturé, la qualité du design (UI/UX) est le premier critère de confiance pour un prospect. Nous créons des designs sur mesure qui respirent le professionnalisme et l'innovation.</p>
-            `,
+        <h2>Une révolution opérationnelle</h2>
+        <p>En 2026, l'IA générative n'est plus une simple tendance : c'est un accélérateur majeur du <strong>développement web moderne</strong>. Chez Ryzq Digital (basé à Manage dans le Hainaut), nous utilisons ces workflows pour accélérer la livraison de vos projets sans jamais sacrifier l'architecture ou la maintenabilité.</p>
+        
+        <h3>L'impact sur la qualité et l'expérience utilisateur</h3>
+        <p>Plutôt que de passer des journées sur du code répétitif, nous concentrons notre énergie sur ce qui fait la différence pour votre entreprise : la logique métier, la sécurité, la clarté de l'interface et la conversion.</p>
+        
+        <h3>Bénéfices directs pour nos clients</h3>
+        <ul>
+          <li>Moins de régressions grâce aux vérifications et tests automatisés</li>
+          <li>Délais de mise sur le marché (Time to Market) nettement réduits</li>
+          <li>Budgets optimisés pour le développement d'applications sur mesure</li>
+        </ul>
+      `,
       en: `
-                <h2>Design as a growth lever</h2>
-                <p>A <strong>Design System</strong> is not just about aesthetics. It's an industrial tool that helps maintain a strong brand image across all your digital platforms.</p>
-                
-                <h3>Development Speed and Maintenance</h3>
-                <p>By standardizing UI components, your company gains agility. A change to a button is instantly reflected across all your platforms.</p>
-                
-                <h3>Visual Identity and Credibility</h3>
-                <p>In a saturated web, design quality (UI/UX) is the first trust criterion for a prospect. We create custom designs that breathe professionalism and innovation.</p>
-            `
-    }
+        <h2>An operational revolution</h2>
+        <p>In 2026, generative AI is a core accelerator of <strong>modern web engineering</strong>. At Ryzq Digital in Manage (Hainaut), we leverage AI-assisted workflows to ship faster without compromising architecture or code quality.</p>
+        
+        <h3>Impact on product quality</h3>
+        <p>Rather than spending days on repetitive boilerplate, we focus on business logic, security, interface clarity, and real conversion outcomes.</p>
+        
+        <h3>Direct client benefits</h3>
+        <ul>
+          <li>Fewer regressions through automated verification</li>
+          <li>Faster time to market</li>
+          <li>Better budget efficiency for custom builds</li>
+        </ul>
+      `,
+    },
   },
   {
-    slug: 'progressive-web-apps-2026',
+    slug: "progressive-web-apps-2026",
+    category: "mobile",
     title: {
-      fr: 'Progressive Web Apps : L\'avenir du mobile en 2026',
-      en: 'Progressive Web Apps: The Future of Mobile in 2026'
+      fr: "Progressive Web Apps : L'avenir du mobile en 2026",
+      en: "Progressive Web Apps: The Future of Mobile in 2026",
     },
     excerpt: {
-      fr: 'Découvrez pourquoi les PWA révolutionnent l\'expérience mobile et comment elles peuvent réduire vos coûts de développement de 60%.',
-      en: 'Discover why PWAs are revolutionizing the mobile experience and how they can reduce your development costs by 60%.'
+      fr: "Découvrez pourquoi les PWA révolutionnent l'expérience mobile et comment elles peuvent réduire vos coûts de développement jusqu'à 60%.",
+      en: "Discover why PWAs revolutionize mobile UX and can cut development costs by up to 60%.",
     },
-    date: '2026-01-08',
-    readTime: '8 min',
-    image: '/blog/pwa.png',
+    keywords: {
+      fr: ["Progressive Web App Belgique", "PWA vs application native", "développement mobile Hainaut", "coût app mobile"],
+      en: ["Progressive Web App Belgium", "PWA vs native app", "mobile development Hainaut"],
+    },
+    date: "2026-01-08",
+    readTime: "8 min",
+    image: "/blog/pwa.png",
     content: {
       fr: `
-                <h2>Qu'est-ce qu'une Progressive Web App ?</h2>
-                <p>Une <strong>Progressive Web App (PWA)</strong> est une application web qui offre une expérience utilisateur comparable à une application native, sans nécessiter de téléchargement depuis un app store. En 2026, les PWA sont devenues la norme pour les entreprises souhaitant maximiser leur portée tout en minimisant les coûts.</p>
-                
-                <h3>Les avantages concrets pour votre business</h3>
-                <ul>
-                    <li><strong>Installation simplifiée</strong> : Vos utilisateurs peuvent installer votre app directement depuis le navigateur, sans passer par l'App Store ou Google Play</li>
-                    <li><strong>Fonctionnement hors ligne</strong> : Grâce aux Service Workers, votre application reste accessible même sans connexion internet</li>
-                    <li><strong>Notifications push</strong> : Engagez vos utilisateurs avec des notifications personnalisées</li>
-                    <li><strong>Mises à jour instantanées</strong> : Plus besoin d'attendre la validation des stores, déployez en temps réel</li>
-                </ul>
+        <h2>Qu'est-ce qu'une Progressive Web App ?</h2>
+        <p>Une <strong>Progressive Web App (PWA)</strong> est une application web qui offre une expérience proche d'une application native, sans imposer de téléchargement via un store. Pour de nombreuses PME belges, c'est un levier redoutable pour lancer un outil mobile rapidement.</p>
+        
+        <h3>Les avantages concrets pour votre business</h3>
+        <ul>
+          <li><strong>Installation directe</strong> : vos utilisateurs ajoutent l'app à leur écran d'accueil en un clic depuis Safari ou Chrome.</li>
+          <li><strong>Fonctionnement hors ligne</strong> : grâce aux Service Workers, les écrans clés restent consultables même avec un réseau faible.</li>
+          <li><strong>Notifications push</strong> : gardez le lien avec vos clients sur iOS et Android.</li>
+          <li><strong>Mises à jour instantanées</strong> : zéro délai de validation App Store.</li>
+        </ul>
 
-                <h3>Économies et ROI</h3>
-                <p>Développer une PWA coûte en moyenne 60% moins cher que de créer deux applications natives (iOS + Android). Chez <strong>Ryzq Digital</strong>, nous accompagnons les entreprises bruxelloises dans cette transition technologique.</p>
-
-                <h3>Cas d'usage idéaux</h3>
-                <p>Les PWA sont particulièrement adaptées pour :</p>
-                <ul>
-                    <li>E-commerce et marketplaces</li>
-                    <li>Applications de réservation</li>
-                    <li>Plateformes de contenu et médias</li>
-                    <li>Outils SaaS B2B</li>
-                </ul>
-            `,
+        <h3>Économies et ROI</h3>
+        <p>Développer une PWA coûte souvent jusqu'à 60% moins cher que de maintenir deux applications natives séparées. Chez <strong>Ryzq Digital</strong>, nous aidons les entreprises du Hainaut et de toute la Belgique à choisir entre PWA, cross-platform et natif selon leur vrai besoin.</p>
+      `,
       en: `
-                <h2>What is a Progressive Web App?</h2>
-                <p>A <strong>Progressive Web App (PWA)</strong> is a web application that offers a user experience comparable to a native app, without requiring download from an app store. In 2026, PWAs have become the standard for businesses looking to maximize their reach while minimizing costs.</p>
-                
-                <h3>Concrete advantages for your business</h3>
-                <ul>
-                    <li><strong>Simplified installation</strong>: Your users can install your app directly from the browser, without going through the App Store or Google Play</li>
-                    <li><strong>Offline functionality</strong>: Thanks to Service Workers, your application remains accessible even without an internet connection</li>
-                    <li><strong>Push notifications</strong>: Engage your users with personalized notifications</li>
-                    <li><strong>Instant updates</strong>: No need to wait for store validation, deploy in real-time</li>
-                </ul>
+        <h2>What is a Progressive Web App?</h2>
+        <p>A <strong>Progressive Web App (PWA)</strong> delivers an app-like experience straight from the browser without app store friction.</p>
+        
+        <h3>Concrete business advantages</h3>
+        <ul>
+          <li><strong>Instant home-screen install</strong> without App Store or Play Store delays.</li>
+          <li><strong>Offline resilience</strong> powered by Service Workers.</li>
+          <li><strong>Push notifications</strong> on both iOS and Android.</li>
+          <li><strong>Instant deployments</strong> with zero store review wait times.</li>
+        </ul>
 
-                <h3>Savings and ROI</h3>
-                <p>Developing a PWA costs on average 60% less than creating two native applications (iOS + Android). At <strong>Ryzq Digital</strong>, we support Brussels companies in this technological transition.</p>
-
-                <h3>Ideal use cases</h3>
-                <p>PWAs are particularly suitable for:</p>
-                <ul>
-                    <li>E-commerce and marketplaces</li>
-                    <li>Booking applications</li>
-                    <li>Content and media platforms</li>
-                    <li>B2B SaaS tools</li>
-                </ul>
-            `
-    }
+        <h3>ROI for Belgian businesses</h3>
+        <p>Building a PWA can save up to 60% compared to maintaining two separate native codebases. At <strong>Ryzq Digital</strong> in Hainaut, we help teams choose the right mobile approach for their budget.</p>
+      `,
+    },
   },
   {
-    slug: 'ecommerce-belgique-2026',
+    slug: "ecommerce-belgique-2026",
+    category: "business",
     title: {
-      fr: 'E-commerce en Belgique : Tendances et stratégies 2026',
-      en: 'E-commerce in Belgium: Trends and Strategies 2026'
+      fr: "E-commerce en Belgique : Tendances et stratégies 2026",
+      en: "E-commerce in Belgium: Trends and Strategies 2026",
     },
     excerpt: {
-      fr: 'Analyse des dernières tendances e-commerce en Belgique : paiements mobiles, personnalisation IA et optimisation du taux de conversion.',
-      en: 'Analysis of the latest e-commerce trends in Belgium: mobile payments, AI personalization and conversion rate optimization.'
+      fr: "Paiements Bancontact, mobile-first, personnalisation IA et optimisation du taux de conversion pour les boutiques belges.",
+      en: "Bancontact payments, mobile-first UX, AI personalization, and conversion optimization for Belgian online stores.",
     },
-    date: '2025-12-15',
-    readTime: '9 min',
-    image: '/blog/ecommerce.png',
+    keywords: {
+      fr: ["e-commerce Belgique 2026", "Bancontact boutique en ligne", "taux de conversion e-commerce", "création e-commerce Hainaut"],
+      en: ["Belgian e-commerce 2026", "Bancontact online checkout", "e-commerce conversion optimization"],
+    },
+    date: "2025-12-15",
+    readTime: "9 min",
+    image: "/blog/ecommerce.png",
     content: {
       fr: `
-                <h2>Le marché e-commerce belge en 2026</h2>
-                <p>Le <strong>commerce en ligne en Belgique</strong> a connu une croissance de 18% en 2025, atteignant 15 milliards d'euros de chiffre d'affaires. Les consommateurs belges sont de plus en plus exigeants en matière d'expérience utilisateur et de rapidité de livraison.</p>
-                
-                <h3>Tendances majeures</h3>
-                <h4>1. Paiements mobiles et wallets digitaux</h4>
-                <p>Bancontact, Apple Pay et Google Pay représentent désormais 65% des transactions en ligne en Belgique. L'intégration de ces méthodes de paiement est devenue indispensable.</p>
+        <h2>Le marché e-commerce belge en pleine maturité</h2>
+        <p>Les acheteurs belges attendent aujourd'hui des boutiques rapides, transparentes sur la livraison et irréprochables sur smartphone.</p>
+        
+        <h3>Tendances majeures en Belgique</h3>
+        <h4>1. Paiements locaux et wallets mobiles</h4>
+        <p><strong>Bancontact</strong>, Apple Pay et Google Pay sont incontournables. Un tunnel d'achat qui ne propose pas Bancontact en un clic perd immédiatement une part importante des paniers belges.</p>
 
-                <h4>2. Personnalisation par IA</h4>
-                <p>Les algorithmes de recommandation basés sur l'IA augmentent le panier moyen de 35%. Nous implémentons ces technologies pour nos clients e-commerce à Bruxelles.</p>
+        <h4>2. Personnalisation et recherche rapide</h4>
+        <p>Une recherche instantanée tolérante aux fautes de frappe et des recommandations pertinentes augmentent sensiblement le panier moyen.</p>
 
-                <h4>3. Expérience omnicanale</h4>
-                <p>Les consommateurs belges attendent une expérience fluide entre le site web, l'application mobile et les points de vente physiques.</p>
-
-                <h3>Optimisation du taux de conversion</h3>
-                <p>Nos stratégies éprouvées :</p>
-                <ul>
-                    <li><strong>Checkout en une page</strong> : Réduction de 40% du taux d'abandon de panier</li>
-                    <li><strong>Images produits HD</strong> : Augmentation de 25% des conversions</li>
-                    <li><strong>Avis clients vérifiés</strong> : Boost de confiance de 50%</li>
-                    <li><strong>Livraison gratuite</strong> : Critère décisif pour 78% des acheteurs belges</li>
-                </ul>
-
-                <h3>Technologies recommandées</h3>
-                <p>Pour un e-commerce performant en 2026, nous recommandons :</p>
-                <ul>
-                    <li>Next.js pour le frontend (SEO optimal)</li>
-                    <li>Shopify ou WooCommerce pour la gestion produits</li>
-                    <li>Stripe pour les paiements internationaux</li>
-                    <li>Algolia pour la recherche instantanée</li>
-                </ul>
-            `,
+        <h3>Optimisation du taux de conversion</h3>
+        <ul>
+          <li><strong>Checkout simplifié</strong> : moins de champs, zéro création de compte obligatoire.</li>
+          <li><strong>Fiches produits claires</strong> : visuels rapides, délais de livraison affichés avant le panier.</li>
+          <li><strong>Performance mobile</strong> : chaque seconde gagnée améliore directement le chiffre d'affaires.</li>
+        </ul>
+      `,
       en: `
-                <h2>The Belgian e-commerce market in 2026</h2>
-                <p><strong>Online commerce in Belgium</strong> grew by 18% in 2025, reaching 15 billion euros in revenue. Belgian consumers are increasingly demanding in terms of user experience and delivery speed.</p>
-                
-                <h3>Major trends</h3>
-                <h4>1. Mobile payments and digital wallets</h4>
-                <p>Bancontact, Apple Pay and Google Pay now represent 65% of online transactions in Belgium. Integration of these payment methods has become essential.</p>
-
-                <h4>2. AI personalization</h4>
-                <p>AI-based recommendation algorithms increase the average basket by 35%. We implement these technologies for our e-commerce clients in Brussels.</p>
-
-                <h4>3. Omnichannel experience</h4>
-                <p>Belgian consumers expect a seamless experience between the website, mobile application and physical points of sale.</p>
-
-                <h3>Conversion rate optimization</h3>
-                <p>Our proven strategies:</p>
-                <ul>
-                    <li><strong>One-page checkout</strong>: 40% reduction in cart abandonment rate</li>
-                    <li><strong>HD product images</strong>: 25% increase in conversions</li>
-                    <li><strong>Verified customer reviews</strong>: 50% trust boost</li>
-                    <li><strong>Free delivery</strong>: Decisive criterion for 78% of Belgian buyers</li>
-                </ul>
-
-                <h3>Recommended technologies</h3>
-                <p>For high-performance e-commerce in 2026, we recommend:</p>
-                <ul>
-                    <li>Next.js for the frontend (optimal SEO)</li>
-                    <li>Shopify or WooCommerce for product management</li>
-                    <li>Stripe for international payments</li>
-                    <li>Algolia for instant search</li>
-                </ul>
-            `
-    }
+        <h2>The Belgian e-commerce landscape</h2>
+        <p>Belgian shoppers expect fast storefronts, clear delivery terms, and effortless mobile checkout.</p>
+        
+        <h3>Key pillars in Belgium</h3>
+        <ul>
+          <li><strong>Local payment methods</strong>: Bancontact, Apple Pay, and Google Pay are essential.</li>
+          <li><strong>Streamlined one-page checkout</strong> without forced account creation.</li>
+          <li><strong>Mobile performance</strong>: faster page loads directly lift conversion rates.</li>
+        </ul>
+      `,
+    },
   },
   {
-    slug: 'typescript-javascript-2026',
+    slug: "typescript-javascript-2026",
+    category: "web",
     title: {
-      fr: 'TypeScript vs JavaScript : Pourquoi TypeScript domine en 2026',
-      en: 'TypeScript vs JavaScript: Why TypeScript Dominates in 2026'
+      fr: "TypeScript vs JavaScript : Pourquoi TypeScript domine en 2026",
+      en: "TypeScript vs JavaScript: Why TypeScript Dominates in 2026",
     },
     excerpt: {
-      fr: 'TypeScript est devenu le standard de l\'industrie. Découvrez pourquoi 85% des nouveaux projets web l\'adoptent et comment il améliore la qualité du code.',
-      en: 'TypeScript has become the industry standard. Discover why 85% of new web projects adopt it and how it improves code quality.'
+      fr: "Découvrez pourquoi TypeScript est devenu la norme des projets web professionnels et comment il sécurise vos évolutions produit.",
+      en: "Discover why TypeScript is the industry standard for professional web apps and how it keeps products reliable as they scale.",
     },
-    date: '2025-11-20',
-    readTime: '7 min',
-    image: '/blog/typescript.png',
+    keywords: {
+      fr: ["TypeScript vs JavaScript", "développement TypeScript Belgique", "qualité code Next.js"],
+      en: ["TypeScript vs JavaScript", "TypeScript web development", "scalable Next.js code"],
+    },
+    date: "2025-11-20",
+    readTime: "7 min",
+    image: "/blog/typescript.png",
     content: {
       fr: `
-                <h2>L'ascension fulgurante de TypeScript</h2>
-                <p>En 2026, <strong>TypeScript</strong> n'est plus une option mais une nécessité pour tout projet web professionnel. Avec 85% des nouveaux projets l'adoptant, il est devenu le langage de référence pour le développement frontend et backend.</p>
-                
-                <h3>Les avantages concrets</h3>
-                <h4>1. Détection d'erreurs avant l'exécution</h4>
-                <p>TypeScript détecte les erreurs de type lors de la compilation, réduisant les bugs en production de 60%. Fini les <code>undefined is not a function</code> en pleine nuit !</p>
+        <h2>La fiabilité avant tout</h2>
+        <p>Sur un projet web qui évolue sur plusieurs années, le typage statique de <strong>TypeScript</strong> évite des classes entières de bugs dès la compilation.</p>
+        
+        <h3>Les avantages concrets pour votre produit</h3>
+        <ul>
+          <li><strong>Détection d'erreurs avant la mise en ligne</strong> : les incohérences entre API et interface sont bloquées avant le déploiement.</li>
+          <li><strong>Évolutions plus rapides</strong> : modifier une structure de données reste sûr sur toute l'application.</li>
+          <li><strong>Standard de l'écosystème Next.js</strong> : intégration native avec React, Tailwind et les SDK modernes.</li>
+        </ul>
 
-                <h4>2. IntelliSense et autocomplétion</h4>
-                <p>L'expérience développeur est incomparable. L'IDE suggère automatiquement les propriétés et méthodes disponibles, augmentant la productivité de 40%.</p>
-
-                <h4>3. Refactoring sécurisé</h4>
-                <p>Renommer une variable ou modifier une interface ? TypeScript met à jour automatiquement toutes les références, éliminant les erreurs humaines.</p>
-
-                <h3>Migration progressive</h3>
-                <p>Pas besoin de tout réécrire ! TypeScript permet une migration progressive :</p>
-                <ul>
-                    <li>Renommez vos fichiers <code>.js</code> en <code>.ts</code></li>
-                    <li>Ajoutez progressivement les types</li>
-                    <li>Activez les options strictes au fur et à mesure</li>
-                </ul>
-
-                <h3>TypeScript dans l'écosystème moderne</h3>
-                <p>Tous les frameworks majeurs supportent TypeScript nativement :</p>
-                <ul>
-                    <li><strong>Next.js</strong> : Support first-class depuis la v9</li>
-                    <li><strong>React</strong> : Types officiels via @types/react</li>
-                    <li><strong>Vue 3</strong> : Écrit entièrement en TypeScript</li>
-                    <li><strong>Angular</strong> : TypeScript par défaut depuis toujours</li>
-                </ul>
-
-                <h3>Notre approche chez Ryzq Digital</h3>
-                <p>Nous utilisons TypeScript sur 100% de nos projets à Bruxelles. Cette rigueur nous permet de livrer du code maintenable, scalable et avec moins de bugs. Nos clients apprécient la qualité et la fiabilité qui en découlent.</p>
-            `,
+        <h3>Notre standard chez Ryzq Digital</h3>
+        <p>Nous développons 100% de nos projets web et SaaS en TypeScript strict afin de garantir à nos clients belges un code propre, pérenne et transmissible à n'importe quelle équipe technique.</p>
+      `,
       en: `
-                <h2>The meteoric rise of TypeScript</h2>
-                <p>In 2026, <strong>TypeScript</strong> is no longer an option but a necessity for any professional web project. With 85% of new projects adopting it, it has become the reference language for frontend and backend development.</p>
-                
-                <h3>Concrete advantages</h3>
-                <h4>1. Error detection before execution</h4>
-                <p>TypeScript detects type errors during compilation, reducing production bugs by 60%. No more <code>undefined is not a function</code> in the middle of the night!</p>
-
-                <h4>2. IntelliSense and autocompletion</h4>
-                <p>The developer experience is incomparable. The IDE automatically suggests available properties and methods, increasing productivity by 40%.</p>
-
-                <h4>3. Safe refactoring</h4>
-                <p>Renaming a variable or modifying an interface? TypeScript automatically updates all references, eliminating human errors.</p>
-
-                <h3>Progressive migration</h3>
-                <p>No need to rewrite everything! TypeScript allows progressive migration:</p>
-                <ul>
-                    <li>Rename your <code>.js</code> files to <code>.ts</code></li>
-                    <li>Progressively add types</li>
-                    <li>Enable strict options gradually</li>
-                </ul>
-
-                <h3>TypeScript in the modern ecosystem</h3>
-                <p>All major frameworks support TypeScript natively:</p>
-                <ul>
-                    <li><strong>Next.js</strong>: First-class support since v9</li>
-                    <li><strong>React</strong>: Official types via @types/react</li>
-                    <li><strong>Vue 3</strong>: Written entirely in TypeScript</li>
-                    <li><strong>Angular</strong>: TypeScript by default since always</li>
-                </ul>
-
-                <h3>Our approach at Ryzq Digital</h3>
-                <p>We use TypeScript on 100% of our projects in Brussels. This rigor allows us to deliver maintainable, scalable code with fewer bugs. Our clients appreciate the resulting quality and reliability.</p>
-            `
-    }
-  }
+        <h2>Reliability by design</h2>
+        <p>For web products built to evolve over years, <strong>TypeScript</strong> catches whole classes of bugs at compile time before users ever encounter them.</p>
+        
+        <h3>Concrete product benefits</h3>
+        <ul>
+          <li><strong>Fewer production bugs</strong> thanks to end-to-end type safety between API and UI.</li>
+          <li><strong>Safer refactoring</strong> as new features are added.</li>
+          <li><strong>First-class Next.js support</strong> across the modern ecosystem.</li>
+        </ul>
+      `,
+    },
+  },
+  {
+    slug: "agence-web-belgique-2025",
+    category: "business",
+    title: {
+      fr: "Pourquoi choisir un studio web de proximité en Wallonie & Belgique ?",
+      en: "Why choose a local web studio in Wallonia & Belgium?",
+    },
+    excerpt: {
+      fr: "Proximité, transparence et compréhension du marché belge : les vrais avantages d'un partenaire technique local pour votre croissance.",
+      en: "Proximity, transparency, and local Belgian market insight: the real advantages of a nearby technical partner.",
+    },
+    keywords: {
+      fr: ["agence web Wallonie", "studio web Belgique", "développeur fullstack Hainaut", "partenaire digital PME"],
+      en: ["web studio Wallonia", "web agency Belgium", "fullstack developer Hainaut"],
+    },
+    date: "2025-09-12",
+    readTime: "6 min",
+    image: "/blog/belgium-agency.png",
+    content: {
+      fr: `
+        <h2>Le marché digital belge et ses spécificités</h2>
+        <p>Travailler avec un <strong>studio web en Belgique</strong> (que vous soyez dans le Hainaut, à Namur, Liège ou Bruxelles) garantit un partenaire qui comprend les réalités locales : habitudes des consommateurs, enjeux multilingues et exigences légales européennes (RGPD).</p>
+        
+        <h3>L'avantage d'un studio à taille humaine</h3>
+        <p>Chez Ryzq Digital, vous bénéficiez d'une réactivité directe et d'un interlocuteur unique sur l'ensemble de votre projet :</p>
+        <ul>
+          <li>Création de sites vitrines et e-commerce orientés conversion</li>
+          <li>Développement d'applications web Next.js et mobiles iOS/Android</li>
+          <li>Audit et optimisation SEO technique</li>
+          <li>Accompagnement pragmatique après la mise en ligne</li>
+        </ul>
+      `,
+      en: `
+        <h2>Understanding the Belgian digital landscape</h2>
+        <p>Partnering with a <strong>Belgian web studio</strong> ensures your product reflects local customer expectations, multilingual realities, and European compliance (GDPR).</p>
+        
+        <h3>Why a human-sized studio works better</h3>
+        <p>At Ryzq Digital, you get direct responsiveness and a single dedicated engineering partner across design, Next.js web builds, mobile apps, and technical SEO.</p>
+      `,
+    },
+  },
+  {
+    slug: "saas-scalable-nextjs-15",
+    category: "web",
+    title: {
+      fr: "Développer un SaaS scalable avec Next.js : architecture & bonnes pratiques",
+      en: "Building a scalable SaaS with Next.js: architecture & best practices",
+    },
+    excerpt: {
+      fr: "Comment structurer une application métier robuste : serverless, sécurité RGPD, authentification et performances.",
+      en: "How to architect a resilient business application: serverless backends, GDPR security, auth, and performance.",
+    },
+    keywords: {
+      fr: ["développement SaaS Next.js", "architecture application web", "SaaS RGPD Belgique", "MVP startup Belgique"],
+      en: ["Next.js SaaS architecture", "scalable web app Belgium", "GDPR compliant SaaS"],
+    },
+    date: "2025-06-15",
+    readTime: "10 min",
+    image: "/blog/saas-architecture.png",
+    content: {
+      fr: `
+        <h2>L'architecture d'un SaaS moderne</h2>
+        <p>Le <strong>développement de logiciels SaaS</strong> exige un équilibre entre rapidité de lancement et solidité technique. Next.js permet d'unifier frontend réactif, routes API sécurisées et rendu serveur sur une base de code unique.</p>
+        
+        <h3>Scalabilité et coûts maîtrisés</h3>
+        <p>Grâce aux architectures serverless et aux bases de données managées, votre plateforme démarre avec des coûts d'infrastructure minimes tout en restant capable d'absorber la croissance.</p>
+        
+        <h3>Sécurité et conformité RGPD</h3>
+        <ul>
+          <li>Authentification robuste et gestion fine des rôles utilisateurs</li>
+          <li>Protection des données sensibles et sauvegardes automatisées</li>
+          <li>Hébergement européen conforme aux exigences RGPD</li>
+        </ul>
+      `,
+      en: `
+        <h2>Modern SaaS architecture</h2>
+        <p>Building a <strong>SaaS platform</strong> requires balancing fast iteration with solid engineering. Next.js unifies reactive UI, server rendering, and API endpoints in one maintainable codebase.</p>
+        
+        <h3>Security & GDPR compliance</h3>
+        <ul>
+          <li>Role-based access control and strong authentication</li>
+          <li>Encrypted sensitive data and automated backups</li>
+          <li>European cloud hosting compliant with GDPR</li>
+        </ul>
+      `,
+    },
+  },
+  {
+    slug: "optimiser-seo-nextjs",
+    category: "seo",
+    title: {
+      fr: "Comment optimiser son SEO technique avec Next.js",
+      en: "How to optimize technical SEO with Next.js",
+    },
+    excerpt: {
+      fr: "Guide pratique du référencement naturel technique : Core Web Vitals, métadonnées dynamiques, JSON-LD et rendu serveur.",
+      en: "Practical technical SEO guide: Core Web Vitals, dynamic metadata, JSON-LD structured data, and server rendering.",
+    },
+    keywords: {
+      fr: ["SEO technique Next.js", "Core Web Vitals Google", "JSON-LD Next.js", "référencement naturel Belgique"],
+      en: ["Next.js technical SEO", "Core Web Vitals optimization", "JSON-LD structured data"],
+    },
+    date: "2025-03-20",
+    readTime: "8 min",
+    image: "/blog/seo-optimization.png",
+    content: {
+      fr: `
+        <h2>SEO Technique : le socle de votre visibilité</h2>
+        <p>Le <strong>SEO technique</strong> est la fondation de toute acquisition organique durable. Next.js offre nativement le rendu serveur (SSR/SSG), la génération de <code>sitemap.xml</code>, les balises OpenGraph et la gestion optimisée des polices et images.</p>
+        
+        <h3>Core Web Vitals et expérience mobile</h3>
+        <p>Google évalue la rapidité réelle de vos pages via le LCP, l'INP et le CLS. En optimisant le chargement des images et en évitant les scripts superflus, on améliore simultanément le classement et la conversion.</p>
+        
+        <h3>Structure sémantique et données structurées</h3>
+        <p>Au-delà de la vitesse, le balisage JSON-LD (<code>LocalBusiness</code>, <code>BlogPosting</code>, <code>FAQPage</code>) aide Google à comprendre précisément votre activité, votre zone géographique et vos réponses aux questions clients.</p>
+      `,
+      en: `
+        <h2>Technical SEO: your visibility foundation</h2>
+        <p><strong>Technical SEO</strong> is the backbone of sustainable organic growth. Next.js provides server rendering (SSR/SSG), automated sitemaps, dynamic metadata, and image optimization out of the box.</p>
+        
+        <h3>Core Web Vitals & structured data</h3>
+        <p>Fast LCP, zero layout shift (CLS), and rich JSON-LD schemas (<code>LocalBusiness</code>, <code>BlogPosting</code>, <code>FAQPage</code>) help search engines understand and reward your pages.</p>
+      `,
+    },
+  },
+  {
+    slug: "design-system-moderne",
+    category: "web",
+    title: {
+      fr: "L'importance d'un Design System cohérent pour votre produit digital",
+      en: "Why a cohesive Design System matters for your digital product",
+    },
+    excerpt: {
+      fr: "Pourquoi les produits les plus crédibles investissent dans une hiérarchie typographique claire et des composants réutilisables.",
+      en: "Why credible products invest in clear typographic hierarchy and reusable UI components.",
+    },
+    keywords: {
+      fr: ["Design System UI UX", "identité visuelle web", "ergonomie site web", "composants React"],
+      en: ["Design System UI UX", "web visual identity", "reusable React components"],
+    },
+    date: "2025-01-10",
+    readTime: "6 min",
+    image: "/blog/design-system.png",
+    content: {
+      fr: `
+        <h2>Le design comme levier de confiance</h2>
+        <p>Un <strong>Design System</strong> n'est pas un luxe esthétique : c'est un cadre clair (couleurs, espacements, typographie, boutons, cartes) qui rend votre produit immédiatement lisible et mémorable.</p>
+        
+        <h3>Vitesse d'évolution et cohérence</h3>
+        <p>En standardisant les composants UI dès le départ, chaque nouvelle page ou fonctionnalité s'intègre naturellement sans dette visuelle et avec un coût de maintenance réduit.</p>
+        
+        <h3>Crédibilité dès les premières secondes</h3>
+        <p>Sur un marché concurrentiel, la qualité perçue de votre interface influence directement la confiance d'un prospect avant même qu'il ait lu votre premier paragraphe.</p>
+      `,
+      en: `
+        <h2>Design as a trust accelerator</h2>
+        <p>A <strong>Design System</strong> defines clear typography, spacing, colors, and reusable components so every screen feels intentional and trustworthy.</p>
+        
+        <h3>Faster iteration</h3>
+        <p>Standardized UI primitives let new pages and features ship consistently with lower maintenance overhead.</p>
+      `,
+    },
+  },
 ];
