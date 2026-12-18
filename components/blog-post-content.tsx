@@ -72,9 +72,20 @@ export function BlogPostContent({ slug }: { slug: string }) {
             {post.excerpt[language]}
           </p>
 
-          <p className="text-xs font-medium text-muted-foreground">
-            {t.blog.authorLocation}
-          </p>
+          <div className="flex items-center gap-2.5 pt-1">
+            <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-border bg-panel">
+              <Image
+                src="/profile-zakariyae.jpg"
+                alt="Zakariyae El Amri"
+                fill
+                sizes="28px"
+                className="object-cover object-top"
+              />
+            </div>
+            <p className="text-xs font-medium text-muted-foreground">
+              {t.blog.authorLocation}
+            </p>
+          </div>
         </header>
 
         {/* Hero Image */}

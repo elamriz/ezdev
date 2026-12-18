@@ -406,8 +406,14 @@ export default function HomeClient() {
                 {/* Founder Badge */}
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
                   <div className="flex items-center gap-3.5">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-lg font-extrabold text-white shadow-sm">
-                      Z
+                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-border bg-panel shadow-sm">
+                      <Image
+                        src="/profile-zakariyae.jpg"
+                        alt="Zakariyae El Amri"
+                        fill
+                        sizes="56px"
+                        className="object-cover object-top"
+                      />
                     </div>
                     <div>
                       <p className="text-sm font-bold text-foreground">
