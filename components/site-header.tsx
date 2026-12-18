@@ -201,13 +201,6 @@ export function SiteHeader() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                href="/business-card"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-base font-medium text-muted-foreground hover:bg-panel hover:text-foreground"
-              >
-                {t.footer.businessCard}
-              </Link>
               <div className="pt-2">
                 <Link
                   href="/#contact"

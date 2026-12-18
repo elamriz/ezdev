@@ -124,14 +124,6 @@ export function SiteFooter() {
                   SEO & Performance
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/business-card"
-                  className="text-foreground/80 transition-colors hover:text-brand"
-                >
-                  {t.footer.businessCard}
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -169,12 +161,6 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <p>{t.footer.copyright}</p>
           <div className="flex items-center gap-5">
-            <Link
-              href="/business-card"
-              className="transition-colors hover:text-foreground"
-            >
-              {t.footer.businessCard}
-            </Link>
             <Link
               href="/sitemap.xml"
               className="transition-colors hover:text-foreground"
