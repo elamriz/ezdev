@@ -458,7 +458,7 @@ export const blogPosts: BlogPost[] = [
       en: "Bancontact payments, mobile-first UX, AI personalization, and conversion optimization for Belgian online stores.",
     },
     keywords: {
-      fr: ["e-commerce Belgique 2026", "Bancontact boutique en ligne", "taux de conversion e-commerce", "création e-commerce Hainaut"],
+      fr: ["e-commerce Belgique 2026", "agence Shopify Belgique", "Bancontact boutique en ligne", "taux de conversion e-commerce", "création e-commerce Hainaut"],
       en: ["Belgian e-commerce 2026", "Bancontact online checkout", "e-commerce conversion optimization"],
     },
     date: "2025-12-15",
@@ -482,6 +482,9 @@ export const blogPosts: BlogPost[] = [
           <li><strong>Fiches produits claires</strong> : visuels rapides, délais de livraison affichés avant le panier.</li>
           <li><strong>Performance mobile</strong> : chaque seconde gagnée améliore directement le chiffre d'affaires.</li>
         </ul>
+
+        <h3>Shopify, WooCommerce ou Next.js : quelle stack choisir ?</h3>
+        <p>Chez Ryzq Digital, nous mettons en place des boutiques <strong>Shopify</strong> rapides et simples à piloter au quotidien, ainsi que des architectures <strong>Shopify Headless + Next.js</strong> et Stripe pour les marques exigeant un SEO maximal. <a href="/creation-ecommerce-shopify-belgique">Découvrir notre offre e-commerce &amp; Shopify en Belgique</a>.</p>
       `,
       en: `
         <h2>The Belgian e-commerce landscape</h2>
@@ -493,6 +496,9 @@ export const blogPosts: BlogPost[] = [
           <li><strong>Streamlined one-page checkout</strong> without forced account creation.</li>
           <li><strong>Mobile performance</strong>: faster page loads directly lift conversion rates.</li>
         </ul>
+
+        <h3>Shopify or Custom Next.js Commerce?</h3>
+        <p>At Ryzq Digital, we build both fast, easy-to-manage <strong>Shopify stores</strong> and custom <strong>Headless Next.js + Stripe</strong> storefronts. <a href="/creation-ecommerce-shopify-belgique">Explore our e-commerce &amp; Shopify services</a>.</p>
       `,
     },
   },

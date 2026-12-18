@@ -167,7 +167,7 @@ const translations: Record<Language, Translations> = {
             titleHighlight: "propulsons",
             titleEnd: " vos produits numériques",
             description:
-                "Ryzq Digital est une agence digitale indépendante basée à Manage (Hainaut). Nous concevons des plateformes web Next.js, des apps mobiles et des interfaces pensées pour convertir partout en Belgique.",
+                "Ryzq Digital est une agence digitale indépendante basée à Manage (Hainaut). Nous concevons des sites vitrines, boutiques e-commerce & Shopify, plateformes Next.js et apps mobiles pensés pour convertir partout en Belgique.",
             ctaPrimary: "Démarrer un projet",
             ctaSecondary: "Voir les réalisations",
             trustLine: "Réponse sous 24h · Code 100% propriétaire · Belgique & Remote",
@@ -196,9 +196,9 @@ const translations: Record<Language, Translations> = {
                 "De l'identité visuelle jusqu'au déploiement en production, nous accompagnons des fondateurs et PME belges sur toute la chaîne produit.",
             items: [
                 {
-                    title: "Plateformes Web & SaaS",
-                    desc: "Sites vitrines à forte conversion, plateformes métier et applications Next.js rapides, accessibles et faciles à faire évoluer.",
-                    highlights: ["Next.js", "TypeScript", "API & Cloud"],
+                    title: "Web, E-commerce & Shopify",
+                    desc: "Sites vitrines, boutiques Shopify ou sur mesure (Bancontact, Stripe) et plateformes Next.js pensées pour vendre.",
+                    highlights: ["Shopify", "Next.js", "Bancontact"],
                 },
                 {
                     title: "Applications Mobiles",
@@ -317,6 +317,7 @@ const translations: Record<Language, Translations> = {
             formatsTitle: "Formats & délais indicatifs",
             formats: [
                 { label: "Site vitrine & SEO", timeline: "2 – 4 sem." },
+                { label: "E-commerce & Shopify", timeline: "3 – 6 sem." },
                 { label: "Plateforme Web / SaaS", timeline: "4 – 10 sem." },
                 { label: "App Mobile iOS & Android", timeline: "6 – 12 sem." },
             ],
@@ -340,7 +341,7 @@ const translations: Record<Language, Translations> = {
             items: [
                 {
                     question: "Quels types de projets réalisez-vous ?",
-                    answer: "Nous concevons des sites vitrines orientés conversion, des plateformes e-commerce, des applications web SaaS sur mesure (Next.js) ainsi que des applications mobiles iOS et Android.",
+                    answer: "Nous concevons des sites vitrines orientés conversion, des boutiques e-commerce (Shopify ou sur mesure avec Bancontact), des applications web SaaS (Next.js) ainsi que des applications mobiles iOS et Android.",
                 },
                 {
                     question: "Quels sont vos délais moyens ?",
@@ -425,7 +426,7 @@ const translations: Record<Language, Translations> = {
             titleHighlight: "scale",
             titleEnd: " memorable digital products",
             description:
-                "Ryzq Digital is an independent digital agency based in Manage (Hainaut, Belgium). We craft Next.js web platforms, mobile apps, and conversion-focused interfaces across Belgium.",
+                "Ryzq Digital is an independent digital agency based in Manage (Hainaut, Belgium). We craft showcase sites, Shopify & custom e-commerce stores, Next.js platforms, and mobile apps across Belgium.",
             ctaPrimary: "Start a project",
             ctaSecondary: "Explore our work",
             trustLine: "Reply within 24h · 100% code ownership · Belgium & Remote",
@@ -454,9 +455,9 @@ const translations: Record<Language, Translations> = {
                 "From brand interface design to production deployment, we partner with Belgian founders and SMEs across the full product lifecycle.",
             items: [
                 {
-                    title: "Web Platforms & SaaS",
-                    desc: "High-converting marketing sites, custom business portals, and fast, scalable Next.js web applications.",
-                    highlights: ["Next.js", "TypeScript", "API & Cloud"],
+                    title: "Web, E-commerce & Shopify",
+                    desc: "High-converting marketing sites, Shopify or custom stores (Bancontact, Stripe), and fast Next.js web applications.",
+                    highlights: ["Shopify", "Next.js", "Bancontact"],
                 },
                 {
                     title: "Mobile Applications",
@@ -575,6 +576,7 @@ const translations: Record<Language, Translations> = {
             formatsTitle: "Formats & typical timelines",
             formats: [
                 { label: "Marketing site & SEO", timeline: "2 – 4 wks" },
+                { label: "E-commerce & Shopify", timeline: "3 – 6 wks" },
                 { label: "Web Platform / SaaS", timeline: "4 – 10 wks" },
                 { label: "iOS & Android Mobile App", timeline: "6 – 12 wks" },
             ],
@@ -598,7 +600,7 @@ const translations: Record<Language, Translations> = {
             items: [
                 {
                     question: "What types of projects do you build?",
-                    answer: "We design conversion-focused websites, e-commerce platforms, custom SaaS web applications (Next.js), and native or cross-platform iOS & Android mobile apps.",
+                    answer: "We design conversion-focused websites, Shopify and custom e-commerce stores (with Bancontact & Stripe), SaaS web applications (Next.js), and iOS & Android mobile apps.",
                 },
                 {
                     question: "What are your typical timelines?",
