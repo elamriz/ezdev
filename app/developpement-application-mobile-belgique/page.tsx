@@ -58,7 +58,7 @@ const data: SeoLandingData = {
     "Suivi technique et évolutions continues",
   ],
   timeline: "6 à 12 semaines selon le périmètre",
-  budget: "À partir de 4 500 € (PWA) / 8 000 € (App mobile)",
+  budget: "À partir de 1 000 € HTVA selon les fonctionnalités",
   zonesTitle: "Pour startups & PME belges",
   zonesDesc:
     "Nous accompagnons des porteurs de projets et entreprises basés dans le Hainaut, en Wallonie, à Bruxelles et à l'international.",

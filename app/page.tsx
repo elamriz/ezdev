@@ -118,6 +118,14 @@ export default function Home() {
       },
       {
         "@type": "Question",
+        name: "Quels sont vos tarifs ?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Les sites vitrines démarrent à partir de 500 € HTVA, et les projets plus complexes (e-commerce / Shopify, SaaS, applications web ou mobiles) à partir de 1 000 € HTVA selon le périmètre.",
+        },
+      },
+      {
+        "@type": "Question",
         name: "Quels sont vos délais moyens ?",
         acceptedAnswer: {
           "@type": "Answer",

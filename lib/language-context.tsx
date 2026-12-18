@@ -314,12 +314,12 @@ const translations: Record<Language, Translations> = {
                     desc: "Vitesse d'affichage, SEO technique propre et design adapté au mobile dès le premier jour.",
                 },
             ],
-            formatsTitle: "Formats & délais indicatifs",
+            formatsTitle: "Formats, tarifs (HTVA) & délais",
             formats: [
-                { label: "Site vitrine & SEO", timeline: "2 – 4 sem." },
-                { label: "E-commerce & Shopify", timeline: "3 – 6 sem." },
-                { label: "Plateforme Web / SaaS", timeline: "4 – 10 sem." },
-                { label: "App Mobile iOS & Android", timeline: "6 – 12 sem." },
+                { label: "Site vitrine & SEO", timeline: "dès 500 € HTVA · 2–4 sem." },
+                { label: "E-commerce & Shopify", timeline: "dès 1 000 € HTVA · 3–6 sem." },
+                { label: "Plateforme Web / SaaS", timeline: "dès 1 000 € HTVA · 4–10 sem." },
+                { label: "App Mobile iOS & Android", timeline: "dès 1 000 € HTVA · 6–12 sem." },
             ],
             infoTitle: "En pratique",
             locationLabel: "Localisation",
@@ -342,6 +342,10 @@ const translations: Record<Language, Translations> = {
                 {
                     question: "Quels types de projets réalisez-vous ?",
                     answer: "Nous concevons des sites vitrines orientés conversion, des boutiques e-commerce (Shopify ou sur mesure avec Bancontact), des applications web SaaS (Next.js) ainsi que des applications mobiles iOS et Android.",
+                },
+                {
+                    question: "Quels sont vos tarifs ?",
+                    answer: "Les sites vitrines démarrent à partir de 500 € HTVA, et les projets plus complexes (e-commerce / Shopify, SaaS, applications web ou mobiles) à partir de 1 000 € HTVA selon le périmètre. Chaque devis est transparent et détaillé avant le démarrage.",
                 },
                 {
                     question: "Quels sont vos délais moyens ?",
@@ -573,12 +577,12 @@ const translations: Record<Language, Translations> = {
                     desc: "Fast page loads, clean technical SEO, and mobile-first polish built in from day one.",
                 },
             ],
-            formatsTitle: "Formats & typical timelines",
+            formatsTitle: "Formats, pricing (excl. VAT) & timelines",
             formats: [
-                { label: "Marketing site & SEO", timeline: "2 – 4 wks" },
-                { label: "E-commerce & Shopify", timeline: "3 – 6 wks" },
-                { label: "Web Platform / SaaS", timeline: "4 – 10 wks" },
-                { label: "iOS & Android Mobile App", timeline: "6 – 12 wks" },
+                { label: "Marketing site & SEO", timeline: "from €500 · 2–4 wks" },
+                { label: "E-commerce & Shopify", timeline: "from €1,000 · 3–6 wks" },
+                { label: "Web Platform / SaaS", timeline: "from €1,000 · 4–10 wks" },
+                { label: "iOS & Android Mobile App", timeline: "from €1,000 · 6–12 wks" },
             ],
             infoTitle: "Practical details",
             locationLabel: "Location",
@@ -601,6 +605,10 @@ const translations: Record<Language, Translations> = {
                 {
                     question: "What types of projects do you build?",
                     answer: "We design conversion-focused websites, Shopify and custom e-commerce stores (with Bancontact & Stripe), SaaS web applications (Next.js), and iOS & Android mobile apps.",
+                },
+                {
+                    question: "What are your rates?",
+                    answer: "Standard marketing websites start at €500 excl. VAT, while more complex projects (e-commerce / Shopify, SaaS, web or mobile apps) start at €1,000 excl. VAT depending on scope. Every quote is fixed and transparent before kickoff.",
                 },
                 {
                     question: "What are your typical timelines?",

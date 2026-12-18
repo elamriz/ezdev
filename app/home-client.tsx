@@ -469,12 +469,12 @@ export default function HomeClient() {
                     {t.studio.formats.map((fmt) => (
                       <div
                         key={fmt.label}
-                        className="flex items-center justify-between gap-3 px-4 py-3.5"
+                        className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-4 py-3.5"
                       >
                         <span className="text-sm font-semibold text-foreground">
                           {fmt.label}
                         </span>
-                        <span className="shrink-0 rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-xs font-semibold text-brand">
+                        <span className="max-w-full rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-xs font-semibold text-brand">
                           {fmt.timeline}
                         </span>
                       </div>

@@ -66,7 +66,7 @@ const data: SeoLandingData = {
     "Formation à la gestion des stocks et commandes",
   ],
   timeline: "3 à 6 semaines selon la taille du catalogue",
-  budget: "À partir de 2 500 € selon le périmètre",
+  budget: "À partir de 1 000 € HTVA selon le catalogue",
   zonesTitle: "Pour commerçants et marques belges",
   zonesDesc:
     "Nous accompagnons les commerces locaux du Hainaut qui passent en ligne comme les marques e-commerce actives partout en Belgique et en Europe.",
