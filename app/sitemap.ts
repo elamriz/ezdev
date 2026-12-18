@@ -42,12 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.85,
     },
-    {
-      url: `${baseUrl}/business-card`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
   ];
 
   const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
