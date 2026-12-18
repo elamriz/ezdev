@@ -3,7 +3,7 @@ import HomeClient from "./home-client";
 export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "ProfessionalService",
     "@id": "https://ryzq.dev",
     name: "Ryzq Digital",
     description:
