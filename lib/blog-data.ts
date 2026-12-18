@@ -75,7 +75,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2026-12-10",
     readTime: "7 min",
-    image: "/blog/belgium-agency.png",
+    image: "/blog/hainaut-pme.jpg",
     content: {
       fr: `
         <h2>Pourquoi un simple site vitrine ne suffit plus dans le Hainaut</h2>
@@ -162,7 +162,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2026-11-28",
     readTime: "8 min",
-    image: "/blog/saas-architecture.png",
+    image: "/blog/pricing-belgium.jpg",
     content: {
       fr: `
         <h2>Pourquoi les tarifs varient-ils autant d'un prestataire à l'autre ?</h2>
@@ -242,7 +242,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2026-10-18",
     readTime: "6 min",
-    image: "/blog/seo-optimization.png",
+    image: "/blog/website-redesign.jpg",
     content: {
       fr: `
         <h2>L'erreur classique lors d'une refonte</h2>
@@ -315,7 +315,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2026-09-14",
     readTime: "7 min",
-    image: "/blog/ai-development.png",
+    image: "/blog/ai-automation.jpg",
     content: {
       fr: `
         <h2>Arrêter les gadgets, viser le gain de temps mesurable</h2>
@@ -363,7 +363,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2026-01-03",
     readTime: "7 min",
-    image: "/blog/ai-development.png",
+    image: "/blog/ai-development.jpg",
     content: {
       fr: `
         <h2>Une révolution opérationnelle</h2>
@@ -412,7 +412,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2026-01-08",
     readTime: "8 min",
-    image: "/blog/pwa.png",
+    image: "/blog/pwa.jpg",
     content: {
       fr: `
         <h2>Qu'est-ce qu'une Progressive Web App ?</h2>
@@ -463,7 +463,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2025-12-15",
     readTime: "9 min",
-    image: "/blog/ecommerce.png",
+    image: "/blog/ecommerce.jpg",
     content: {
       fr: `
         <h2>Le marché e-commerce belge en pleine maturité</h2>
@@ -513,7 +513,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2025-11-20",
     readTime: "7 min",
-    image: "/blog/typescript.png",
+    image: "/blog/typescript.jpg",
     content: {
       fr: `
         <h2>La fiabilité avant tout</h2>
@@ -559,7 +559,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2025-09-12",
     readTime: "6 min",
-    image: "/blog/belgium-agency.png",
+    image: "/blog/belgium-agency.jpg",
     content: {
       fr: `
         <h2>Le marché digital belge et ses spécificités</h2>
@@ -600,7 +600,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2025-06-15",
     readTime: "10 min",
-    image: "/blog/saas-architecture.png",
+    image: "/blog/saas-architecture.jpg",
     content: {
       fr: `
         <h2>L'architecture d'un SaaS moderne</h2>
@@ -646,7 +646,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2025-03-20",
     readTime: "8 min",
-    image: "/blog/seo-optimization.png",
+    image: "/blog/seo-optimization.jpg",
     content: {
       fr: `
         <h2>SEO Technique : le socle de votre visibilité</h2>
@@ -684,7 +684,7 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2025-01-10",
     readTime: "6 min",
-    image: "/blog/design-system.png",
+    image: "/blog/design-system.jpg",
     content: {
       fr: `
         <h2>Le design comme levier de confiance</h2>
