@@ -324,7 +324,7 @@ export const blogPosts: BlogPost[] = [
         <h3>4 automatisations à fort retour sur investissement</h3>
         <ul>
           <li><strong>Qualification intelligente des demandes de devis</strong> : analyse automatique des messages entrants, extraction des besoins clés et génération d'un pré-chiffrage structuré.</li>
-          <li><strong>Recherche sémantique dans vos catalogues</strong> : permettre à vos clients de chercher en langage naturel (« SUV hybride fiable sous 22 000 € »), comme sur notre projet <a href="/#projects">Carivo</a>.</li>
+          <li><strong>Recherche multi-critères claire dans vos catalogues</strong> : permettre à vos clients de filtrer instantanément par ville, dates ou budget, comme sur notre plateforme de mobilité <a href="/#projects">Veyro</a>.</li>
           <li><strong>Extraction de documents (PDF, factures, bons)</strong> : transformation automatique de pièces jointes en données prêtes pour votre ERP ou tableau de bord.</li>
           <li><strong>Rédaction et synthèse multilingue FR/NL/EN</strong> : accélération de vos fiches produits et réponses clients sur le marché belge.</li>
         </ul>
@@ -339,7 +339,7 @@ export const blogPosts: BlogPost[] = [
         <h3>4 high-ROI automations</h3>
         <ul>
           <li><strong>Smart lead qualification</strong>: parse incoming inquiries and prepare structured quote drafts automatically.</li>
-          <li><strong>Semantic catalog search</strong>: let buyers search in plain language, as built for <a href="/#projects">Carivo</a>.</li>
+          <li><strong>Smart catalog filtering</strong>: let buyers filter effortlessly by city, dates, and budget, as built for <a href="/#projects">Veyro</a>.</li>
           <li><strong>Document extraction</strong>: turn PDFs and invoices into clean structured records.</li>
           <li><strong>FR/NL/EN multilingual assistance</strong> for faster Belgian customer communication.</li>
         </ul>

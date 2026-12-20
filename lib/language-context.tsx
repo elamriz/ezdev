@@ -6,7 +6,14 @@ export type Language = "fr" | "en";
 
 export type ProjectCategory = "web" | "app" | "ai" | "marketplace";
 
+export type ProjectScreenshot = {
+    src: string;
+    label: string;
+    caption: string;
+};
+
 export type ProjectItem = {
+    slug: string;
     name: string;
     desc: string;
     typeLabel: string;
@@ -15,8 +22,14 @@ export type ProjectItem = {
     tags: string[];
     status: "delivered" | "in-progress";
     results?: string;
-    demoUrl?: string;
+    demoUrl: string;
     image: string;
+    year: string;
+    client: string;
+    overview: string;
+    architecture: string;
+    highlights: string[];
+    screenshots: ProjectScreenshot[];
 };
 
 type Translations = {
@@ -59,9 +72,25 @@ type Translations = {
         title: string;
         subtitle: string;
         viewDemo: string;
+        viewDetails: string;
         inProgress: string;
         delivered: string;
         moreBlog: string;
+        modal: {
+            screenshotsTab: string;
+            liveDemoTab: string;
+            openLive: string;
+            desktopView: string;
+            mobileView: string;
+            overviewTitle: string;
+            highlightsTitle: string;
+            architectureTitle: string;
+            clientLabel: string;
+            yearLabel: string;
+            similarCta: string;
+            liveHint: string;
+            closeLabel: string;
+        };
         items: ProjectItem[];
     };
     studio: {
@@ -219,75 +248,140 @@ const translations: Record<Language, Translations> = {
         },
         projects: {
             kicker: "RÉALISATIONS",
-            title: "Des produits conçus pour générer un impact concret",
+            title: "Trois réalisations en ligne, cliquables et mesurables",
             subtitle:
-                "Une sélection de projets livrés pour nos clients et de produits développés en interne.",
-            viewDemo: "Voir la démo",
+                "Cliquez sur un projet pour explorer ses captures d'écran, tester la démo interactive ou consulter les détails de conception et de SEO.",
+            viewDemo: "Site en direct",
+            viewDetails: "Captures & détails",
             inProgress: "En cours",
-            delivered: "Livré",
+            delivered: "En ligne",
             moreBlog: "Lire nos retours d'expérience",
+            modal: {
+                screenshotsTab: "Captures d'écran",
+                liveDemoTab: "Démo interactive",
+                openLive: "Ouvrir le site",
+                desktopView: "Desktop",
+                mobileView: "Mobile",
+                overviewTitle: "Objectif & contexte",
+                highlightsTitle: "Ce qui a été conçu",
+                architectureTitle: "Ingénierie & SEO",
+                clientLabel: "Client",
+                yearLabel: "Année",
+                similarCta: "Un projet similaire ?",
+                liveHint: "Aperçu en direct du site déployé. Utilisez le bouton à droite pour l'ouvrir en plein écran.",
+                closeLabel: "Fermer",
+            },
             items: [
                 {
-                    name: "COSTI ELEC",
-                    desc: "Site vitrine optimisé pour la conversion et le référencement local d'un électricien professionnel en Belgique.",
+                    slug: "veyro",
+                    name: "Veyro",
+                    desc: "Marketplace belge de comparaison et réservation de véhicules auprès d'agences locales (Bruxelles, Anvers, Liège).",
+                    typeLabel: "Marketplace & SaaS",
+                    scopeLabel: "Produit interne",
+                    category: "marketplace",
+                    tags: ["Next.js", "TypeScript", "FR / NL / EN", "Marketplace"],
+                    status: "delivered",
+                    results: "Comparateur local BE",
+                    demoUrl: "https://veyro-xi.vercel.app/",
+                    image: "/projects/veyro-hero.jpg",
+                    year: "2026",
+                    client: "Ryzq Digital (Produit interne)",
+                    overview:
+                        "Veyro connecte les conducteurs en Belgique avec des loueurs indépendants locaux. L'objectif était de remplacer les formulaires vieillissants des agences de proximité par une interface claire, rapide et multilingue (FR / NL / EN).",
+                    architecture:
+                        "Conçue sous Next.js App Router avec filtrage instantané multi-critères (ville, dates, catégorie de véhicule), gestion des favoris, sélecteur de langue natif et cartes véhicules optimisées pour le mobile.",
+                    highlights: [
+                        "Moteur de recherche par lieu de départ, dates et catégories (Citadines, SUV, Sportives, Électriques, Vans)",
+                        "Fiches véhicules détaillées avec tarif journalier transparent, boîte, carburant et agence locale",
+                        "Interface trilingue FR / NL / EN adaptée au marché belge",
+                        "Espaces dédiés Explorer, Agences locales, Mes réservations et Devenir partenaire",
+                    ],
+                    screenshots: [
+                        {
+                            src: "/projects/veyro-hero.jpg",
+                            label: "Accueil & Recherche",
+                            caption: "Hero éditorial avec barre de recherche par ville et dates + premiers véhicules locaux.",
+                        },
+                        {
+                            src: "/projects/veyro-catalog.jpg",
+                            label: "Catalogue & Filtres",
+                            caption: "Grille de véhicules filtrable avec agences belges, tarifs journaliers et favoris.",
+                        },
+                    ],
+                },
+                {
+                    slug: "cti-elec",
+                    name: "CTI ELEC",
+                    desc: "Site haute conversion et stratégie SEO locale complète pour un électricien agréé à Bruxelles (dépannage 24/7, RGIE, bornes EV).",
                     typeLabel: "Site Web & SEO",
                     scopeLabel: "Client",
                     category: "web",
-                    tags: ["Next.js", "SEO Local", "Conversion"],
+                    tags: ["Next.js", "SEO Local", "JSON-LD", "Conversion"],
+                    status: "delivered",
+                    results: "SEO Bruxelles",
+                    demoUrl: "https://www.cti-elec.be/",
+                    image: "/projects/cti-hero.jpg",
+                    year: "2026",
+                    client: "CTI ELEC — Bruxelles",
+                    overview:
+                        "CTI ELEC avait besoin d'une présence digitale capable de rassurer instantanément un particulier ou un professionnel en urgence électrique tout en positionnant l'entreprise sur les recherches locales bruxelloises.",
+                    architecture:
+                        "Architecture Next.js ultra-rapide orientée SEO local : maillage géographique sur les 19 communes de Bruxelles, Brabant Wallon et périphérie, données structurées LocalBusiness, module de pré-qualification dès le Hero et suivi Search Console.",
+                    highlights: [
+                        "Widget de devis express interactif dès le premier écran (Maison, Appartement, Autre)",
+                        "Carrousel de réalisations récentes (Tableau KNX, Galerie d'Art au Sablon, Cabinet médical)",
+                        "Cartes services interactives couvrant Urgence 24/7 (< 30 min), Conformité RGIE et bornes EV",
+                        "SEO local complet : ciblage des 19 communes bruxelloises, FAQ structurée et contact WhatsApp direct",
+                    ],
+                    screenshots: [
+                        {
+                            src: "/projects/cti-hero.jpg",
+                            label: "Hero & Devis Express",
+                            caption: "Premier écran avec pré-qualification du bien, preuves sociales et accès WhatsApp immédiat.",
+                        },
+                        {
+                            src: "/projects/cti-services.jpg",
+                            label: "Réalisations & Services",
+                            caption: "Galerie de chantiers bruxellois et grille de services interactifs (Urgence 24/7, RGIE, KNX).",
+                        },
+                    ],
+                },
+                {
+                    slug: "costi-elec",
+                    name: "COSTI ELEC",
+                    desc: "Site vitrine optimisé SEO local et tunnel de devis express 7j/7 pour un électricien belge, ayant généré +180% de trafic organique.",
+                    typeLabel: "Site Web & SEO",
+                    scopeLabel: "Client",
+                    category: "web",
+                    tags: ["Next.js", "SEO Local", "Conversion", "Core Web Vitals"],
                     status: "delivered",
                     results: "+180% trafic organique",
-                    demoUrl: "https://costi.vercel.app",
-                    image: "/projects/costi-real.png",
-                },
-                {
-                    name: "Carivo",
-                    desc: "Marketplace automobile européenne intégrant une recherche sémantique assistée par IA pour trouver le véhicule idéal.",
-                    typeLabel: "Plateforme IA",
-                    scopeLabel: "Produit interne",
-                    category: "ai",
-                    tags: ["Marketplace", "Recherche IA", "Web App"],
-                    status: "in-progress",
-                    image: "/projects/carivo.png",
-                },
-                {
-                    name: "Mon Mariage Oriental",
-                    desc: "Application et marketplace dédiée aux futurs mariés et prestataires : robes, salles et organisation centralisée.",
-                    typeLabel: "App Mobile",
-                    scopeLabel: "Produit interne",
-                    category: "marketplace",
-                    tags: ["iOS & Android", "Marketplace", "Événementiel"],
-                    status: "in-progress",
-                    image: "/projects/mmo.png",
-                },
-                {
-                    name: "Loveline",
-                    desc: "Application de couple axée sur l'intimité : frise chronologique de souvenirs, journal partagé et suivi d'objectifs.",
-                    typeLabel: "App Mobile",
-                    scopeLabel: "Produit interne",
-                    category: "app",
-                    tags: ["Mobile", "Lifestyle", "UX"],
-                    status: "in-progress",
-                    image: "/projects/loveline.png",
-                },
-                {
-                    name: "RentHub",
-                    desc: "Outil tout-en-un pour loueurs automobiles indépendants : messagerie client, états des lieux photo et planning.",
-                    typeLabel: "SaaS & Mobile",
-                    scopeLabel: "Produit interne",
-                    category: "marketplace",
-                    tags: ["SaaS", "Mobilité", "Workflow"],
-                    status: "in-progress",
-                    image: "/projects/renthub.png",
-                },
-                {
-                    name: "Familink",
-                    desc: "Espace privé familial réunissant listes de courses, répartition des tâches, messagerie et organisation de voyages.",
-                    typeLabel: "App Mobile",
-                    scopeLabel: "Produit interne",
-                    category: "app",
-                    tags: ["Famille", "Temps réel", "Design"],
-                    status: "in-progress",
-                    image: "/projects/familink.png",
+                    demoUrl: "https://costi.vercel.app/",
+                    image: "/projects/costi-hero.jpg",
+                    year: "2025",
+                    client: "COSTI ELEC — Belgique",
+                    overview:
+                        "Refonte complète de la présence en ligne pour transformer les recherches locales (« électricien Bruxelles », « mise en conformité RGIE », « borne de recharge ») en demandes de devis qualifiées via WhatsApp et formulaire.",
+                    architecture:
+                        "Pages services optimisées par intention de recherche, temps de chargement instantané, preuves sociales chiffrées (500+ projets, 4.9/5) et intégration d'un parcours de devis express en 3 clics.",
+                    highlights: [
+                        "Croissance de +180% du trafic organique grâce au SEO technique et local",
+                        "Tunnel « Devis express » interactif intégré directement dans le Hero",
+                        "Bandeau de travaux récents géolocalisés (Uccle, Dilbeek, Ixelles, Waterloo, Woluwe, Zaventem)",
+                        "Grille Bento des services clés : Conformité RGIE, Bornes EV, Tableaux électriques et Sécurité",
+                    ],
+                    screenshots: [
+                        {
+                            src: "/projects/costi-hero.jpg",
+                            label: "Hero & Parcours Devis",
+                            caption: "Mise en avant de la réactivité 7j/7, avis 4.9/5 et sélecteur de devis express.",
+                        },
+                        {
+                            src: "/projects/costi-services.jpg",
+                            label: "Zones & Bento Services",
+                            caption: "Travaux géolocalisés en Belgique et présentation structurée des services RGIE & bornes EV.",
+                        },
+                    ],
                 },
             ],
         },
@@ -482,75 +576,140 @@ const translations: Record<Language, Translations> = {
         },
         projects: {
             kicker: "SELECTED WORK",
-            title: "Digital products built for measurable impact",
+            title: "Three live products, ready to explore",
             subtitle:
-                "A mix of client platforms shipped to production and products built in-house.",
-            viewDemo: "Live demo",
+                "Click any project to inspect screenshots, try the interactive live preview, or read through the build and SEO details.",
+            viewDemo: "Live site",
+            viewDetails: "Screenshots & details",
             inProgress: "In Progress",
-            delivered: "Shipped",
+            delivered: "Live",
             moreBlog: "Read our engineering notes",
+            modal: {
+                screenshotsTab: "Screenshots",
+                liveDemoTab: "Interactive demo",
+                openLive: "Open live site",
+                desktopView: "Desktop",
+                mobileView: "Mobile",
+                overviewTitle: "Goal & context",
+                highlightsTitle: "What we built",
+                architectureTitle: "Engineering & SEO",
+                clientLabel: "Client",
+                yearLabel: "Year",
+                similarCta: "Need something similar?",
+                liveHint: "Live interactive preview of the deployed site. Open in a new tab for full-screen navigation.",
+                closeLabel: "Close",
+            },
             items: [
                 {
-                    name: "COSTI ELEC",
-                    desc: "Conversion-focused website and local SEO architecture for a Belgian electrical contractor.",
+                    slug: "veyro",
+                    name: "Veyro",
+                    desc: "Belgian car rental marketplace comparing local independent agencies across Brussels, Antwerp, and Liège.",
+                    typeLabel: "Marketplace & SaaS",
+                    scopeLabel: "In-house",
+                    category: "marketplace",
+                    tags: ["Next.js", "TypeScript", "FR / NL / EN", "Marketplace"],
+                    status: "delivered",
+                    results: "Belgian Rental Hub",
+                    demoUrl: "https://veyro-xi.vercel.app/",
+                    image: "/projects/veyro-hero.jpg",
+                    year: "2026",
+                    client: "Ryzq Digital (In-house product)",
+                    overview:
+                        "Veyro connects drivers across Belgium with trusted local car rental agencies through a clean, fast, trilingual (FR / NL / EN) comparison interface.",
+                    architecture:
+                        "Built on Next.js App Router with instant multi-criteria filtering (city, dates, vehicle class), saved favorites, and responsive mobile-first booking cards.",
+                    highlights: [
+                        "Search bar by departure city, rental dates, and vehicle categories (Compact, SUV, Sport, EV, Vans)",
+                        "Clear vehicle cards showing daily EUR pricing, transmission, fuel type, seats, and local agency",
+                        "Full FR / NL / EN language switcher tailored to the Belgian market",
+                        "Dedicated flows for Explore, Partner Agencies, My Bookings, and Become a Partner",
+                    ],
+                    screenshots: [
+                        {
+                            src: "/projects/veyro-hero.jpg",
+                            label: "Home & Search",
+                            caption: "Editorial hero with city/date search bar and top local vehicle listings.",
+                        },
+                        {
+                            src: "/projects/veyro-catalog.jpg",
+                            label: "Catalog & Filters",
+                            caption: "Filterable Belgian vehicle grid with agency details, daily rates, and favorites.",
+                        },
+                    ],
+                },
+                {
+                    slug: "cti-elec",
+                    name: "CTI ELEC",
+                    desc: "High-converting website and full local SEO architecture for an accredited Brussels electrical contractor (24/7 emergency, RGIE, EV chargers).",
                     typeLabel: "Web & SEO",
                     scopeLabel: "Client",
                     category: "web",
-                    tags: ["Next.js", "Local SEO", "Conversion"],
+                    tags: ["Next.js", "Local SEO", "JSON-LD", "Conversion"],
+                    status: "delivered",
+                    results: "Brussels SEO",
+                    demoUrl: "https://www.cti-elec.be/",
+                    image: "/projects/cti-hero.jpg",
+                    year: "2026",
+                    client: "CTI ELEC — Brussels",
+                    overview:
+                        "CTI ELEC needed a digital presence built to reassure homeowners and businesses facing urgent electrical needs while ranking across local Brussels searches.",
+                    architecture:
+                        "High-speed Next.js build structured for Belgian local SEO: coverage across all 19 Brussels municipalities and Walloon Brabant, LocalBusiness schema, interactive hero intake, and Search Console optimization.",
+                    highlights: [
+                        "Interactive hero quote starter (House, Apartment, Other) with instant WhatsApp routing",
+                        "Horizontal showcase of completed installations (KNX panels, Art Gallery, Medical Practice)",
+                        "Interactive service cards for 24/7 Emergency (< 30 min), RGIE compliance, and EV chargers",
+                        "Targeted local SEO across 19 Brussels districts, structured FAQ, and trust metrics",
+                    ],
+                    screenshots: [
+                        {
+                            src: "/projects/cti-hero.jpg",
+                            label: "Hero & Quick Quote",
+                            caption: "Above-the-fold property selector, trust indicators, and instant WhatsApp quote flow.",
+                        },
+                        {
+                            src: "/projects/cti-services.jpg",
+                            label: "Work & Services",
+                            caption: "Project showcase strip and interactive service cards (24/7 Emergency, RGIE, KNX).",
+                        },
+                    ],
+                },
+                {
+                    slug: "costi-elec",
+                    name: "COSTI ELEC",
+                    desc: "Local-SEO showcase website and 7/7 express quote funnel for a Belgian electrician, achieving +180% organic traffic growth.",
+                    typeLabel: "Web & SEO",
+                    scopeLabel: "Client",
+                    category: "web",
+                    tags: ["Next.js", "Local SEO", "Conversion", "Core Web Vitals"],
                     status: "delivered",
                     results: "+180% organic traffic",
-                    demoUrl: "https://costi.vercel.app",
-                    image: "/projects/costi-real.png",
-                },
-                {
-                    name: "Carivo",
-                    desc: "European automotive marketplace powered by AI semantic search to simplify finding the right car.",
-                    typeLabel: "AI Platform",
-                    scopeLabel: "In-house",
-                    category: "ai",
-                    tags: ["Marketplace", "AI Search", "Web App"],
-                    status: "in-progress",
-                    image: "/projects/carivo.png",
-                },
-                {
-                    name: "Mon Mariage Oriental",
-                    desc: "Mobile app and curated marketplace connecting brides-to-be with dresses, venues, and wedding vendors.",
-                    typeLabel: "Mobile App",
-                    scopeLabel: "In-house",
-                    category: "marketplace",
-                    tags: ["iOS & Android", "Marketplace", "Events"],
-                    status: "in-progress",
-                    image: "/projects/mmo.png",
-                },
-                {
-                    name: "Loveline",
-                    desc: "Intimate couples app featuring a memory timeline, shared journal, mutual goals, and mood check-ins.",
-                    typeLabel: "Mobile App",
-                    scopeLabel: "In-house",
-                    category: "app",
-                    tags: ["Mobile", "Lifestyle", "UX"],
-                    status: "in-progress",
-                    image: "/projects/loveline.png",
-                },
-                {
-                    name: "RentHub",
-                    desc: "Operations platform for independent car rental agencies with client chat and before/after inspections.",
-                    typeLabel: "SaaS & Mobile",
-                    scopeLabel: "In-house",
-                    category: "marketplace",
-                    tags: ["SaaS", "Mobility", "Workflow"],
-                    status: "in-progress",
-                    image: "/projects/renthub.png",
-                },
-                {
-                    name: "Familink",
-                    desc: "Private family hub combining grocery lists, chores, group chat, trip planning, and shared albums.",
-                    typeLabel: "Mobile App",
-                    scopeLabel: "In-house",
-                    category: "app",
-                    tags: ["Family", "Real-time", "Design"],
-                    status: "in-progress",
-                    image: "/projects/familink.png",
+                    demoUrl: "https://costi.vercel.app/",
+                    image: "/projects/costi-hero.jpg",
+                    year: "2025",
+                    client: "COSTI ELEC — Belgium",
+                    overview:
+                        "Complete digital overhaul designed to convert local Belgian searches (RGIE inspection, EV charger installation, emergency electrical repair) into qualified WhatsApp and form leads.",
+                    architecture:
+                        "Intent-driven service pages, instant mobile page loads, prominent social proof (500+ projects, 4.9/5 rating), and a 3-step express quote selector in the hero.",
+                    highlights: [
+                        "+180% organic search traffic growth powered by technical and local SEO",
+                        "Interactive Express Quote widget right in the hero section",
+                        "Geolocated recent projects strip (Uccle, Dilbeek, Ixelles, Waterloo, Woluwe, Zaventem)",
+                        "Clean service bento grid covering RGIE compliance, EV chargers, panels, and security",
+                    ],
+                    screenshots: [
+                        {
+                            src: "/projects/costi-hero.jpg",
+                            label: "Hero & Express Quote",
+                            caption: "High-trust hero featuring 7/7 availability, 4.9/5 reviews, and express quote funnel.",
+                        },
+                        {
+                            src: "/projects/costi-services.jpg",
+                            label: "Areas & Service Bento",
+                            caption: "Geolocated Belgian installations and structured RGIE / EV service overview.",
+                        },
+                    ],
                 },
             ],
         },

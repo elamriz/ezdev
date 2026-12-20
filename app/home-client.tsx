@@ -13,8 +13,10 @@ import {
   Plus,
   Minus,
   Calendar,
+  Images,
 } from "lucide-react";
 import { useLanguage, ProjectCategory } from "@/lib/language-context";
+import { ProjectModal } from "@/components/project-modal";
 import { blogPosts } from "@/lib/blog-data";
 
 const SERVICE_ACCENTS = [
@@ -51,6 +53,9 @@ const CATEGORY_TINTS: Record<ProjectCategory, string> = {
 export default function HomeClient() {
   const { t, language } = useLanguage();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [selectedProjectIndex, setSelectedProjectIndex] = useState<
+    number | null
+  >(null);
 
   const latestPosts = blogPosts.slice(0, 3);
 
@@ -275,33 +280,38 @@ export default function HomeClient() {
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-3">
             {t.projects.items.map((project, i) => {
               const isInProgress = project.status === "in-progress";
               return (
                 <motion.article
-                  key={project.name}
+                  key={project.slug}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.35, delay: i * 0.05 }}
-                  className="group flex flex-col"
+                  className="group flex flex-col rounded-2xl border border-border bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:shadow-[0_20px_44px_-26px_rgba(25,24,21,0.35)]"
                 >
-                  {/* Thumbnail Frame */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-card shadow-xs transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_20px_44px_-26px_rgba(25,24,21,0.35)]">
+                  {/* Clickable Thumbnail Frame */}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProjectIndex(i)}
+                    className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden rounded-xl border border-border bg-panel text-left"
+                    aria-label={`${project.name} — ${t.projects.viewDetails}`}
+                  >
                     <Image
                       src={project.image}
                       alt={project.name}
                       fill
-                      priority={i < 2}
+                      priority={i < 3}
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-60" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70" />
 
                     {/* Top Status Badges */}
                     <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
                       {project.results ? (
-                        <span className="rounded-full bg-emerald-600/95 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm backdrop-blur-xs">
+                        <span className="truncate whitespace-nowrap rounded-full bg-emerald-600/95 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm backdrop-blur-xs">
                           {project.results}
                         </span>
                       ) : (
@@ -309,21 +319,27 @@ export default function HomeClient() {
                       )}
 
                       {isInProgress ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/95 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase shadow-sm backdrop-blur-xs">
+                        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-amber-500/95 px-2.5 py-1 text-[10px] font-bold tracking-wide text-white uppercase shadow-sm backdrop-blur-xs">
                           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />
                           {t.projects.inProgress}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-card/95 px-2.5 py-1 text-[10px] font-bold tracking-wide text-emerald-700 uppercase shadow-sm backdrop-blur-xs dark:text-emerald-300">
+                        <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-card/95 px-2.5 py-1 text-[10px] font-bold tracking-wide text-emerald-700 uppercase shadow-sm backdrop-blur-xs dark:text-emerald-300">
                           <CheckCircle2 className="h-3 w-3" />
                           {t.projects.delivered}
                         </span>
                       )}
                     </div>
-                  </div>
+
+                    {/* Subtle hover indicator */}
+                    <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-card/95 px-3 py-1 text-[11px] font-semibold text-foreground opacity-95 shadow-sm backdrop-blur-xs transition-transform group-hover:scale-105">
+                      <Images className="h-3 w-3 text-brand" />
+                      <span>{t.projects.viewDetails}</span>
+                    </span>
+                  </button>
 
                   {/* Metadata & Copy */}
-                  <div className="mt-4 flex flex-1 flex-col justify-between space-y-3">
+                  <div className="mt-4 flex flex-1 flex-col justify-between space-y-4">
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
@@ -339,21 +355,23 @@ export default function HomeClient() {
                       </div>
 
                       <div className="mt-2.5 flex items-center justify-between gap-2">
-                        <h3 className="text-lg font-bold tracking-[-0.015em] text-foreground transition-colors group-hover:text-brand">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProjectIndex(i)}
+                          className="cursor-pointer text-left text-lg font-bold tracking-[-0.015em] text-foreground transition-colors group-hover:text-brand"
+                        >
                           {project.name}
-                        </h3>
+                        </button>
 
-                        {project.demoUrl && (
-                          <Link
-                            href={project.demoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:border-brand hover:text-brand"
-                          >
-                            <span>{t.projects.viewDemo}</span>
-                            <ArrowUpRight className="h-3 w-3" />
-                          </Link>
-                        )}
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-full border border-border bg-panel px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:border-brand hover:text-brand"
+                        >
+                          <span>{t.projects.viewDemo}</span>
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
                       </div>
 
                       <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
@@ -361,15 +379,24 @@ export default function HomeClient() {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-panel px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tags.slice(0, 3).map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full bg-panel px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProjectIndex(i)}
+                        className="shrink-0 cursor-pointer text-xs font-bold text-brand hover:underline"
+                      >
+                        {language === "fr" ? "Détails →" : "Details →"}
+                      </button>
                     </div>
                   </div>
                 </motion.article>
@@ -731,6 +758,18 @@ export default function HomeClient() {
           <MessageCircle className="h-6 w-6" />
         </a>
       </motion.div>
+
+      <ProjectModal
+        projects={t.projects.items}
+        activeIndex={selectedProjectIndex}
+        onClose={() => setSelectedProjectIndex(null)}
+        onSelectIndex={setSelectedProjectIndex}
+        onContact={() => {
+          setSelectedProjectIndex(null);
+          scrollTo("contact");
+        }}
+        labels={t.projects.modal}
+      />
     </main>
   );
 }
