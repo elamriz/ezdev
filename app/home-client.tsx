@@ -235,6 +235,15 @@ export default function HomeClient() {
                     <p className="text-sm leading-relaxed text-muted-foreground">
                       {service.desc}
                     </p>
+                    {service.link && (
+                      <Link
+                        href={service.link.href}
+                        className="inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline"
+                      >
+                        {service.link.label}
+                        <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                      </Link>
+                    )}
                   </div>
 
                   <div className="relative z-10 mt-6 flex flex-wrap gap-1.5">

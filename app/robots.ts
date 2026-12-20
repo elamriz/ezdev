@@ -1,4 +1,5 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { SITE_ORIGIN } from "@/lib/site-url.mjs";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,7 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/private/", "/api/", "/business-card"],
       },
     ],
-    sitemap: "https://ryzq.dev/sitemap.xml",
-    host: "https://ryzq.dev",
+    sitemap: `${SITE_ORIGIN}/sitemap.xml`,
   };
 }

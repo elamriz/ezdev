@@ -65,6 +65,7 @@ type Translations = {
             title: string;
             desc: string;
             highlights: string[];
+            link?: { href: string; label: string };
         }[];
     };
     projects: {
@@ -228,6 +229,10 @@ const translations: Record<Language, Translations> = {
                     title: "Web, E-commerce & Shopify",
                     desc: "Sites vitrines, boutiques Shopify ou sur mesure (Bancontact, Stripe) et plateformes Next.js pensées pour vendre.",
                     highlights: ["Shopify", "Next.js", "Bancontact"],
+                    link: {
+                        href: "/creation-site-web-hainaut",
+                        label: "Création de site web dans le Hainaut",
+                    },
                 },
                 {
                     title: "Applications Mobiles",
@@ -556,6 +561,10 @@ const translations: Record<Language, Translations> = {
                     title: "Web, E-commerce & Shopify",
                     desc: "High-converting marketing sites, Shopify or custom stores (Bancontact, Stripe), and fast Next.js web applications.",
                     highlights: ["Shopify", "Next.js", "Bancontact"],
+                    link: {
+                        href: "/creation-site-web-hainaut",
+                        label: "Website design in Hainaut (in French)",
+                    },
                 },
                 {
                     title: "Mobile Applications",

@@ -1,22 +1,23 @@
+import { SITE_ORIGIN, SITE_URL } from "@/lib/site-url.mjs";
 import HomeClient from "./home-client";
 
 export default function Home() {
   const professionalServiceJsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "@id": "https://ryzq.dev/#organization",
+    "@id": `${SITE_ORIGIN}/#organization`,
     name: "Ryzq Digital",
     description:
       "Agence digitale basée à Manage (Hainaut) spécialisée en développement web Next.js, applications mobiles, design UI/UX et SEO local en Belgique",
-    url: "https://ryzq.dev",
-    logo: "https://ryzq.dev/logo.png",
-    image: "https://ryzq.dev/profile-zakariyae.jpg",
+    url: SITE_URL,
+    logo: `${SITE_ORIGIN}/logo.png`,
+    image: `${SITE_ORIGIN}/profile-zakariyae.jpg`,
     telephone: "+32470886024",
     email: "hello@ryzq.dev",
     founder: {
       "@type": "Person",
       name: "Zakariyae El Amri",
-      image: "https://ryzq.dev/profile-zakariyae.jpg",
+      image: `${SITE_ORIGIN}/profile-zakariyae.jpg`,
     },
     address: {
       "@type": "PostalAddress",
@@ -43,7 +44,7 @@ export default function Home() {
     ],
     priceRange: "€€",
     openingHours: "Mo-Fr 09:00-18:00",
-    sameAs: ["https://ryzq.dev", "https://github.com/elamriz"],
+    sameAs: ["https://github.com/elamriz"],
     serviceType: [
       "Création de site web",
       "Création de boutique e-commerce & Shopify",
@@ -61,7 +62,7 @@ export default function Home() {
           itemOffered: {
             "@type": "Service",
             name: "Création de site web & SaaS Next.js",
-            url: "https://ryzq.dev/creation-site-web-hainaut",
+            url: `${SITE_ORIGIN}/creation-site-web-hainaut`,
           },
         },
         {
@@ -69,7 +70,7 @@ export default function Home() {
           itemOffered: {
             "@type": "Service",
             name: "Création de boutique e-commerce & Shopify",
-            url: "https://ryzq.dev/creation-ecommerce-shopify-belgique",
+            url: `${SITE_ORIGIN}/creation-ecommerce-shopify-belgique`,
           },
         },
         {
@@ -77,7 +78,7 @@ export default function Home() {
           itemOffered: {
             "@type": "Service",
             name: "Développement d'applications mobiles iOS & Android",
-            url: "https://ryzq.dev/developpement-application-mobile-belgique",
+            url: `${SITE_ORIGIN}/developpement-application-mobile-belgique`,
           },
         },
         {
@@ -85,7 +86,7 @@ export default function Home() {
           itemOffered: {
             "@type": "Service",
             name: "Référencement naturel (SEO) technique & local",
-            url: "https://ryzq.dev/referencement-seo-belgique",
+            url: `${SITE_ORIGIN}/referencement-seo-belgique`,
           },
         },
       ],
@@ -95,12 +96,12 @@ export default function Home() {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://ryzq.dev/#website",
-    url: "https://ryzq.dev",
+    "@id": `${SITE_ORIGIN}/#website`,
+    url: SITE_URL,
     name: "Ryzq Digital",
     inLanguage: ["fr-BE", "en"],
     publisher: {
-      "@id": "https://ryzq.dev/#organization",
+      "@id": `${SITE_ORIGIN}/#organization`,
     },
   };
 

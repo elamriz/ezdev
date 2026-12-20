@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     "visibilité Google PME Wallonie",
   ],
   alternates: {
-    canonical: "https://ryzq.dev/referencement-seo-belgique",
+    canonical: "/referencement-seo-belgique",
   },
   openGraph: {
     title: "Référencement Naturel (SEO) en Belgique | Ryzq Digital",
     description:
       "Boostez votre visibilité sur Google en Belgique grâce au SEO technique, à la performance web et au contenu local ciblé.",
-    url: "https://ryzq.dev/referencement-seo-belgique",
+    url: "/referencement-seo-belgique",
     locale: "fr_BE",
     type: "website",
   },

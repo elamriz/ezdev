@@ -1,3 +1,4 @@
+import { SITE_ORIGIN, SITE_URL } from "@/lib/site-url.mjs";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2, Mail, MessageCircle } from "lucide-react";
 
@@ -23,6 +24,11 @@ export interface SeoLandingData {
     question: string;
     answer: string;
   }[];
+  project?: {
+    name: string;
+    description: string;
+    url: string;
+  };
   relatedPosts: {
     slug: string;
     title: string;
@@ -30,7 +36,7 @@ export interface SeoLandingData {
 }
 
 export function SeoLandingPage({ data }: { data: SeoLandingData }) {
-  const pageUrl = `https://ryzq.dev/${data.slug}`;
+  const pageUrl = `${SITE_ORIGIN}/${data.slug}`;
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -39,7 +45,7 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
     provider: {
       "@type": "ProfessionalService",
       name: "Ryzq Digital",
-      url: "https://ryzq.dev",
+      url: SITE_URL,
       telephone: "+32470886024",
       email: "hello@ryzq.dev",
       address: {
@@ -66,7 +72,7 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
         "@type": "ListItem",
         position: 1,
         name: "Accueil",
-        item: "https://ryzq.dev",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
@@ -202,7 +208,7 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
                   </div>
                   <div>
                     <p className="text-[11px] font-bold tracking-wider text-muted-foreground uppercase">
-                      Budget moyen
+                      Budget de départ
                     </p>
                     <p className="mt-1 text-base font-bold text-foreground">
                       {data.budget}
@@ -240,6 +246,24 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
                 </Link>
               </div>
             </div>
+
+            {data.project && (
+              <div className="mt-6 rounded-2xl border border-border bg-card p-7 sm:p-8">
+                <h2 className="text-xl font-extrabold text-foreground">
+                  Un exemple de réalisation pour {data.project.name}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                  {data.project.description}
+                </p>
+                <a
+                  href={data.project.url}
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brand hover:underline"
+                >
+                  Visiter le site de {data.project.name}
+                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+              </div>
+            )}
           </div>
         </section>
 

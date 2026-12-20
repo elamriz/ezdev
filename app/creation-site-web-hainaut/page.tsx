@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import { SeoLandingPage, SeoLandingData } from "@/components/seo-landing-page";
 
 export const metadata: Metadata = {
-  title:
-    "Création de Site Web dans le Hainaut (Manage, La Louvière, Mons, Charleroi) | Ryzq Digital",
+  title: "Création de site web dans le Hainaut | Ryzq Digital",
   description:
-    "Agence web basée à Manage (Hainaut) spécialisée dans la création de sites internet rapides en Next.js, vitrines orientées conversion et SEO local en Belgique.",
+    "Sites vitrines et e-commerce pour les indépendants et PME du Hainaut. Agence web basée à Manage. Site vitrine à partir de 500 € HTVA.",
   keywords: [
     "création site web Hainaut",
     "agence web Manage",
@@ -16,13 +15,13 @@ export const metadata: Metadata = {
     "Next.js Hainaut",
   ],
   alternates: {
-    canonical: "https://ryzq.dev/creation-site-web-hainaut",
+    canonical: "/creation-site-web-hainaut",
   },
   openGraph: {
     title: "Création de Site Web dans le Hainaut | Ryzq Digital",
     description:
       "Sites vitrines, e-commerce et plateformes Next.js rapides conçus à Manage pour les PME et indépendants du Hainaut.",
-    url: "https://ryzq.dev/creation-site-web-hainaut",
+    url: "/creation-site-web-hainaut",
     locale: "fr_BE",
     type: "website",
   },
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
 const data: SeoLandingData = {
   slug: "creation-site-web-hainaut",
   eyebrow: "MANAGE · LA LOUVIÈRE · MONS · CHARLEROI",
-  h1: "Création de site web dans le Hainaut pensé pour générer des clients",
+  h1: "Création de site web dans le Hainaut pour indépendants et PME",
   lead: "Basée à Manage (7170), Ryzq Digital conçoit des sites vitrines, e-commerce et plateformes sur mesure en Next.js pour les indépendants et PME du Hainaut et de Wallonie.",
   serviceName: "Création de site web dans le Hainaut",
   areaServed: [
@@ -100,6 +99,12 @@ const data: SeoLandingData = {
         "Oui, nous mettons en place un plan complet de redirections 301 et préservons vos URLs stratégiques pour maintenir puis améliorer votre trafic Google.",
     },
   ],
+  project: {
+    name: "CTI ELEC",
+    description:
+      "Pour cet électricien bruxellois, nous avons créé un site avec un module de demande de devis, des pages de services et des pages dédiées aux communes desservies.",
+    url: "https://www.cti-elec.be/",
+  },
   relatedPosts: [
     {
       slug: "creation-site-web-hainaut-manage-pme",

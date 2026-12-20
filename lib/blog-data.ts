@@ -27,6 +27,7 @@ export interface BlogPost {
     en: string[];
   };
   date: string;
+  updatedAt?: string;
   readTime: string;
   image?: string;
   content: {
@@ -74,6 +75,7 @@ export const blogPosts: BlogPost[] = [
       ],
     },
     date: "2026-12-10",
+    updatedAt: "2026-12-20",
     readTime: "7 min",
     image: "/blog/hainaut-pme.jpg",
     content: {
@@ -92,6 +94,7 @@ export const blogPosts: BlogPost[] = [
 
         <h3>Travailler avec une agence locale à Manage plutôt qu'une grosse structure</h3>
         <p>Choisir une agence indépendante implantée à <strong>Manage</strong>, c'est parler directement à la personne qui conçoit et code votre outil, sans payer les frais de structure d'un grand groupe ni subir des délais interminables. On peut se rencontrer autour d'un café dans le Centre ou avancer efficacement en visio.</p>
+        <p>Vous préparez un site vitrine pour votre entreprise ? Retrouvez le budget de départ, les délais et ce qui est inclus dans notre <a href="/creation-site-web-hainaut">offre de création de site web dans le Hainaut</a>.</p>
         <p>Pour aller plus loin sur la partie technique, consultez également <a href="/blog/optimiser-seo-nextjs">notre guide SEO technique avec Next.js</a> ou <a href="/#contact">contactez-nous pour discuter de votre projet</a>.</p>
       `,
       en: `
@@ -109,6 +112,7 @@ export const blogPosts: BlogPost[] = [
 
         <h3>Working with an independent agency in Manage</h3>
         <p>Partnering with an independent agency based in <strong>Manage</strong> means working directly with the engineer building your product—faster iterations, transparent pricing, and zero corporate bloat. <a href="/#contact">Reach out to discuss your project</a>.</p>
+        <p>See starting prices, timelines, and deliverables in our <a href="/creation-site-web-hainaut">website design service for Hainaut businesses</a> (in French).</p>
       `,
     },
     faqs: [

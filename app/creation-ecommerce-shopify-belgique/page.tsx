@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     "Shopify headless Next.js",
   ],
   alternates: {
-    canonical: "https://ryzq.dev/creation-ecommerce-shopify-belgique",
+    canonical: "/creation-ecommerce-shopify-belgique",
   },
   openGraph: {
     title: "Création E-commerce & Boutique Shopify en Belgique | Ryzq Digital",
     description:
       "Lancez une boutique en ligne performante sur Shopify ou Next.js avec Bancontact, Stripe, livraison automatisée et SEO produits.",
-    url: "https://ryzq.dev/creation-ecommerce-shopify-belgique",
+    url: "/creation-ecommerce-shopify-belgique",
     locale: "fr_BE",
     type: "website",
   },

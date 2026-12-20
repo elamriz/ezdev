@@ -1,54 +1,21 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog-data";
+import { SITE_ORIGIN } from "@/lib/site-url.mjs";
+
+const staticPaths = [
+  "/",
+  "/creation-site-web-hainaut",
+  "/creation-ecommerce-shopify-belgique",
+  "/developpement-application-mobile-belgique",
+  "/referencement-seo-belgique",
+  "/blog",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://ryzq.dev";
-  const now = new Date();
-
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/creation-site-web-hainaut`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/creation-ecommerce-shopify-belgique`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/developpement-application-mobile-belgique`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/referencement-seo-belgique`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-  ];
-
-  const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly",
-    priority: 0.7,
+  const staticPages = staticPaths.map((path) => ({ url: `${SITE_ORIGIN}${path}` }));
+  const blogPages = blogPosts.map((post) => ({
+    url: `${SITE_ORIGIN}/blog/${post.slug}`,
+    lastModified: post.updatedAt ?? post.date,
   }));
 
   return [...staticPages, ...blogPages];

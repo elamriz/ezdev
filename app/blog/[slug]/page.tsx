@@ -1,3 +1,4 @@
+import { SITE_ORIGIN, SITE_URL } from "@/lib/site-url.mjs";
 import { blogPosts } from "@/lib/blog-data";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const title = `${post.title.fr} | Ryzq Digital`;
   const description = post.excerpt.fr;
-  const url = `https://ryzq.dev/blog/${slug}`;
+  const url = `${SITE_ORIGIN}/blog/${slug}`;
 
   return {
     title,
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "Hainaut",
       "Belgique",
     ],
-    authors: [{ name: "Zakariyae El Amri", url: "https://ryzq.dev" }],
+    authors: [{ name: "Zakariyae El Amri", url: SITE_URL }],
     openGraph: {
       title,
       description,
@@ -46,6 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "fr_BE",
       type: "article",
       publishedTime: post.date,
+      ...(post.updatedAt && { modifiedTime: post.updatedAt }),
       authors: ["Zakariyae El Amri"],
       ...(post.image && { images: [{ url: post.image }] }),
     },
@@ -69,7 +71,7 @@ export default async function BlogPost({ params }: Props) {
     notFound();
   }
 
-  const articleUrl = `https://ryzq.dev/blog/${slug}`;
+  const articleUrl = `${SITE_ORIGIN}/blog/${slug}`;
 
   const blogPostingJsonLd = {
     "@context": "https://schema.org",
@@ -77,28 +79,28 @@ export default async function BlogPost({ params }: Props) {
     headline: post.title.fr,
     description: post.excerpt.fr,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updatedAt ?? post.date,
     keywords: post.keywords.fr.join(", "),
     inLanguage: "fr-BE",
     author: {
       "@type": "Person",
       name: "Zakariyae El Amri",
-      url: "https://ryzq.dev",
+      url: SITE_URL,
     },
     publisher: {
       "@type": "Organization",
       name: "Ryzq Digital",
-      url: "https://ryzq.dev",
+      url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: "https://ryzq.dev/logo.png",
+        url: `${SITE_ORIGIN}/logo.png`,
       },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": articleUrl,
     },
-    ...(post.image && { image: `https://ryzq.dev${post.image}` }),
+    ...(post.image && { image: `${SITE_ORIGIN}${post.image}` }),
   };
 
   const breadcrumbJsonLd = {
@@ -109,13 +111,13 @@ export default async function BlogPost({ params }: Props) {
         "@type": "ListItem",
         position: 1,
         name: "Accueil",
-        item: "https://ryzq.dev",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Journal",
-        item: "https://ryzq.dev/blog",
+        item: `${SITE_ORIGIN}/blog`,
       },
       {
         "@type": "ListItem",

@@ -11,7 +11,7 @@
  * Commands:
  *   node scripts/gsc.mjs auth           Authenticate via Google OAuth2 and save refresh token
  *   node scripts/gsc.mjs sites          List verified GSC properties accessible to credentials
- *   node scripts/gsc.mjs submit         Submit https://ryzq.dev/sitemap.xml and show status
+ *   node scripts/gsc.mjs submit         Submit https://www.ryzq.dev/sitemap.xml and show status
  *   node scripts/gsc.mjs inspect        Inspect indexing & rich-results status for all site URLs
  *   node scripts/gsc.mjs opportunities  Find quick-win keywords (pos 4-20) & low-CTR pages
  *   node scripts/gsc.mjs all            Run submit + inspect + opportunities and save report
@@ -22,9 +22,10 @@ import path from "node:path";
 import crypto from "node:crypto";
 import http from "node:http";
 
+import { SITE_ORIGIN } from "../lib/site-url.mjs";
+
 const DEFAULT_SITE_URL = "sc-domain:ryzq.dev";
-const BASE_PUBLIC_URL = "https://ryzq.dev";
-const SITEMAP_URL = `${BASE_PUBLIC_URL}/sitemap.xml`;
+const SITEMAP_URL = `${SITE_ORIGIN}/sitemap.xml`;
 const OAUTH_TOKEN_FILE = path.resolve(process.cwd(), ".gsc-token.json");
 const GSC_SCOPE = "https://www.googleapis.com/auth/webmasters";
 
@@ -315,9 +316,7 @@ function getLocalKnownUrls() {
     }
   }
 
-  return [...staticPaths, ...slugs].map((p) =>
-    p === "/" ? BASE_PUBLIC_URL : `${BASE_PUBLIC_URL}${p}`
-  );
+  return [...staticPaths, ...slugs].map((urlPath) => `${SITE_ORIGIN}${urlPath}`);
 }
 
 async function getSitemapUrls() {

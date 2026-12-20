@@ -1,3 +1,4 @@
+import { SITE_ORIGIN, SITE_URL } from "@/lib/site-url.mjs";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -23,7 +24,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ryzq.dev"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: "Ryzq Digital | Agence Web, Mobile & Produit — Manage, Hainaut",
   description:
     "Agence digitale basée à Manage (Hainaut, Belgique) spécialisée en développement web Next.js, applications mobiles iOS/Android, design UI/UX et SEO local. Réponse sous 24h.",
@@ -42,12 +43,12 @@ export const metadata: Metadata = {
     "développeur fullstack Belgique",
     "UI/UX design Belgique",
   ],
-  authors: [{ name: "Zakariyae El Amri", url: "https://ryzq.dev" }],
+  authors: [{ name: "Zakariyae El Amri", url: SITE_URL }],
   openGraph: {
     title: "Ryzq Digital | Agence Web & Mobile — Manage, Hainaut",
     description:
       "Nous imaginons, bâtissons et propulsons vos produits numériques depuis Manage (Hainaut). Développement web, apps mobiles, UI/UX et SEO partout en Belgique.",
-    url: "https://ryzq.dev",
+    url: SITE_URL,
     siteName: "Ryzq Digital",
     locale: "fr_BE",
     type: "website",
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
       "Agence digitale basée à Manage (Hainaut) : plateformes web Next.js, applications mobiles et SEO.",
   },
   alternates: {
-    canonical: "https://ryzq.dev",
+    canonical: SITE_URL,
   },
   robots: {
     index: true,

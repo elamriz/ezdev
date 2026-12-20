@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     "MVP startup Belgique",
   ],
   alternates: {
-    canonical: "https://ryzq.dev/developpement-application-mobile-belgique",
+    canonical: "/developpement-application-mobile-belgique",
   },
   openGraph: {
     title: "Développement d'Applications Mobiles en Belgique | Ryzq Digital",
     description:
       "Apps iOS & Android, marketplaces et Progressive Web Apps conçues de A à Z pour vos utilisateurs en Belgique.",
-    url: "https://ryzq.dev/developpement-application-mobile-belgique",
+    url: "/developpement-application-mobile-belgique",
     locale: "fr_BE",
     type: "website",
   },

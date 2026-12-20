@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     "automatisation IA PME",
   ],
   alternates: {
-    canonical: "https://ryzq.dev/blog",
+    canonical: "/blog",
   },
   openGraph: {
     title: "Journal | Ryzq Digital — Manage, Hainaut",
     description:
       "Guides pratiques sur le développement Next.js, le SEO local en Belgique et la conception de produits digitaux.",
-    url: "https://ryzq.dev/blog",
+    url: "/blog",
     siteName: "Ryzq Digital",
     locale: "fr_BE",
     type: "website",
