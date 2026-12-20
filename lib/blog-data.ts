@@ -165,6 +165,7 @@ export const blogPosts: BlogPost[] = [
       ],
     },
     date: "2026-11-28",
+    updatedAt: "2026-12-20",
     readTime: "8 min",
     image: "/blog/pricing-belgium.jpg",
     content: {
@@ -179,6 +180,10 @@ export const blogPosts: BlogPost[] = [
           <li><strong>Application Web / SaaS sur mesure (à partir de 1 000 € HTVA)</strong> : authentification, base de données, tableau de bord métier, intégrations API ou automatisations IA.</li>
           <li><strong>Application Mobile iOS & Android (à partir de 1 000 € HTVA)</strong> : design mobile soigné, temps réel, notifications push et accompagnement App Store / Google Play selon le périmètre.</li>
         </ul>
+
+        <h3>Comment comparer les agences web à Charleroi ?</h3>
+        <p>Pour un site vitrine à Charleroi, demandez des devis portant sur le même nombre de pages. Comparez le design mobile, la rédaction des textes, le référencement de base et le coût annuel après le lancement. Si votre budget est serré, listez d’abord les pages et fonctionnalités dont vos clients auront besoin pour comprendre votre offre et vous joindre.</p>
+        <p>Ryzq Digital est basée à Manage et intervient à Charleroi. Notre <a href="/creation-site-web-hainaut">offre de création de site vitrine dans le Hainaut</a> démarre à 500 € HTVA. Le devis précise le périmètre avant le début du projet.</p>
 
         <h3>Les coûts cachés à vérifier avant de signer</h3>
         <p>Avant de choisir un prestataire, posez toujours ces trois questions :</p>
@@ -200,6 +205,9 @@ export const blogPosts: BlogPost[] = [
           <li><strong>Custom Web App / SaaS (from €1,000 excl. VAT)</strong>: authentication, database design, dashboards, and API or AI workflows.</li>
           <li><strong>iOS & Android Mobile App (from €1,000 excl. VAT)</strong>: mobile UX, real-time sync, push notifications, and store publishing depending on scope.</li>
         </ul>
+
+        <h3>How to compare web agencies in Charleroi</h3>
+        <p>Compare quotes for the same number of pages, then check mobile design, copywriting, SEO, and annual running costs. Ryzq Digital is based in Manage and serves Charleroi. See our <a href="/creation-site-web-hainaut">website design service for Hainaut businesses</a> (in French) for starting prices and timelines.</p>
 
         <h3>Hidden costs to check before signing</h3>
         <p>Always confirm code ownership, technical SEO inclusion, and ongoing hosting costs upfront. <a href="/#contact">Get a transparent estimate within 24h</a>.</p>

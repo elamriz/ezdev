@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { AnalyticsPreferences } from "@/components/analytics-preferences";
 import { useLanguage } from "@/lib/language-context";
 import { Mail, MessageCircle, MapPin, Clock } from "lucide-react";
 
@@ -136,6 +137,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href="https://wa.me/32470886024"
+                  data-contact-method="whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-foreground/80 transition-colors hover:text-brand"
@@ -147,6 +149,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href="mailto:hello@ryzq.dev"
+                  data-contact-method="email"
                   className="inline-flex items-center gap-2 text-foreground/80 transition-colors hover:text-brand"
                 >
                   <Mail className="h-4 w-4 text-brand" />
@@ -167,6 +170,7 @@ export function SiteFooter() {
             >
               {t.footer.sitemap}
             </Link>
+            <AnalyticsPreferences />
           </div>
         </div>
       </div>

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { SeoLandingPage, SeoLandingData } from "@/components/seo-landing-page";
 
 export const metadata: Metadata = {
-  title: "Création de site web dans le Hainaut | Ryzq Digital",
+  title: "Création de site web à Charleroi et dans le Hainaut | Ryzq Digital",
   description:
-    "Sites vitrines et e-commerce pour les indépendants et PME du Hainaut. Agence web basée à Manage. Site vitrine à partir de 500 € HTVA.",
+    "Ryzq Digital, agence web basée à Manage, crée des sites pour les PME de Charleroi et du Hainaut. Site vitrine dès 500 € HTVA, délai indicatif de 2 à 4 semaines.",
   keywords: [
     "création site web Hainaut",
     "agence web Manage",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     canonical: "/creation-site-web-hainaut",
   },
   openGraph: {
-    title: "Création de Site Web dans le Hainaut | Ryzq Digital",
+    title: "Création de site web à Charleroi et dans le Hainaut | Ryzq Digital",
     description:
       "Sites vitrines, e-commerce et plateformes Next.js rapides conçus à Manage pour les PME et indépendants du Hainaut.",
     url: "/creation-site-web-hainaut",
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
 const data: SeoLandingData = {
   slug: "creation-site-web-hainaut",
   eyebrow: "MANAGE · LA LOUVIÈRE · MONS · CHARLEROI",
-  h1: "Création de site web dans le Hainaut pour indépendants et PME",
-  lead: "Basée à Manage (7170), Ryzq Digital conçoit des sites vitrines, e-commerce et plateformes sur mesure en Next.js pour les indépendants et PME du Hainaut et de Wallonie.",
+  h1: "Création de site web à Charleroi et dans le Hainaut",
+  lead: "Ryzq Digital est une agence web basée à Manage qui crée des sites pour les indépendants et les PME de Charleroi et du Hainaut. Un site vitrine démarre à 500 € HTVA, avec un délai indicatif de 2 à 4 semaines selon le projet.",
   serviceName: "Création de site web dans le Hainaut",
   areaServed: [
     "Manage",
@@ -84,9 +84,19 @@ const data: SeoLandingData = {
   ],
   faqs: [
     {
-      question: "Pourquoi choisir Next.js plutôt qu'un WordPress classique ?",
+      question: "Où faire créer un site web à Charleroi ?",
       answer:
-        "Next.js offre des temps de chargement nettement plus rapides, aucune faille de plugins tiers à maintenir chaque semaine et un contrôle total sur le SEO technique.",
+        "Ryzq Digital accompagne les indépendants et les PME de Charleroi depuis Manage. Nous réalisons des sites vitrines et des boutiques en ligne. Les rendez-vous peuvent se faire à Charleroi ou en visioconférence, et vous échangez directement avec la personne qui développe votre site.",
+    },
+    {
+      question: "Combien coûte un site vitrine à Charleroi chez Ryzq Digital ?",
+      answer:
+        "Le tarif commence à 500 € HTVA pour un site vitrine. Le devis précise le nombre de pages, le design mobile, le référencement technique, les options de contact et les coûts éventuels d’hébergement ou de maintenance. Pour une boutique en ligne, le tarif de départ est de 1 000 € HTVA.",
+    },
+    {
+      question: "Comment comparer les agences web à Charleroi avec un budget serré ?",
+      answer:
+        "Comparez des devis avec le même nombre de pages et les mêmes fonctionnalités. Vérifiez qui fournit les textes et les photos, ce qui est prévu pour le référencement, le coût annuel de l’hébergement et de la maintenance, et à qui appartiendront le code et le nom de domaine. Demandez aussi à voir un site client en ligne sur téléphone.",
     },
     {
       question: "Est-ce que je reste propriétaire de mon site et de mon domaine ?",
@@ -96,7 +106,7 @@ const data: SeoLandingData = {
     {
       question: "Pouvez-vous reprendre et moderniser un site existant sans perdre mon SEO ?",
       answer:
-        "Oui, nous mettons en place un plan complet de redirections 301 et préservons vos URLs stratégiques pour maintenir puis améliorer votre trafic Google.",
+        "Nous recensons les pages qui attirent du trafic, conservons leurs URL lorsque c’est possible et redirigeons les adresses qui changent. Après la mise en ligne, nous vérifions l’exploration et l’indexation dans Search Console.",
     },
   ],
   project: {

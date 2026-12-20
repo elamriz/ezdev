@@ -723,6 +723,7 @@ export default function HomeClient() {
               <div className="flex flex-col items-center justify-center gap-3.5 pt-3 sm:flex-row">
                 <a
                   href="https://wa.me/32470886024"
+                  data-contact-method="whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-400 sm:w-auto"
@@ -733,6 +734,7 @@ export default function HomeClient() {
 
                 <a
                   href="mailto:hello@ryzq.dev"
+                  data-contact-method="email"
                   className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#f8f7f3] px-7 py-3.5 text-sm font-bold text-[#191815] transition-all duration-200 hover:-translate-y-0.5 hover:bg-indigo-400 hover:text-white sm:w-auto"
                 >
                   <Mail className="h-4 w-4" />
@@ -759,6 +761,7 @@ export default function HomeClient() {
       >
         <a
           href="https://wa.me/32470886024"
+          data-contact-method="whatsapp"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp Ryzq Digital"

@@ -44,6 +44,7 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
     name: data.serviceName,
     provider: {
       "@type": "ProfessionalService",
+      "@id": `${SITE_URL}#organization`,
       name: "Ryzq Digital",
       url: SITE_URL,
       telephone: "+32470886024",
@@ -139,6 +140,7 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <a
                   href="https://wa.me/32470886024"
+                  data-contact-method="whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-emerald-400"
@@ -148,6 +150,7 @@ export function SeoLandingPage({ data }: { data: SeoLandingData }) {
                 </a>
                 <a
                   href="mailto:hello@ryzq.dev"
+                  data-contact-method="email"
                   className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-sm font-semibold text-foreground transition-all hover:-translate-y-0.5 hover:border-foreground/30"
                 >
                   <Mail className="h-4 w-4" />
