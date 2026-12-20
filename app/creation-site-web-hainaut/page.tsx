@@ -118,18 +118,15 @@ const data: SeoLandingData = {
   relatedPosts: [
     {
       slug: "creation-site-web-hainaut-manage-pme",
-      title:
-        "Création de site web dans le Hainaut (Manage, La Louvière, Mons, Charleroi) : le guide 2026",
+      title: "Préparer un site web pour sa PME dans le Hainaut",
     },
     {
       slug: "combien-coute-site-web-belgique-2026",
-      title:
-        "Combien coûte un site web ou une application mobile en Belgique en 2026 ?",
+      title: "Combien coûte un site web en Belgique ?",
     },
     {
       slug: "refonte-site-web-sans-perdre-seo",
-      title:
-        "Refonte de site web : comment moderniser votre site sans perdre votre référencement ?",
+      title: "5 vérifications SEO avant et après une refonte de site",
     },
   ],
 };

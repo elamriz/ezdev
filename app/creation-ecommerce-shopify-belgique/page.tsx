@@ -104,8 +104,7 @@ const data: SeoLandingData = {
     },
     {
       slug: "combien-coute-site-web-belgique-2026",
-      title:
-        "Combien coûte un site web ou une application mobile en Belgique en 2026 ?",
+      title: "Combien coûte un site web en Belgique ?",
     },
   ],
 };

@@ -148,6 +148,10 @@ type Translations = {
         backToBlog: string;
         readMore: string;
         articlesCount: string;
+        featuredGuides: string;
+        otherArticles: string;
+        searchResults: string;
+        updatedOn: string;
         searchPlaceholder: string;
         allCategories: string;
         noResults: string;
@@ -480,6 +484,10 @@ const translations: Record<Language, Translations> = {
             backToBlog: "Retour au journal",
             readMore: "Lire l'article",
             articlesCount: "articles publiés",
+            featuredGuides: "Guides à la une",
+            otherArticles: "Autres articles",
+            searchResults: "Articles correspondants",
+            updatedOn: "Mis à jour le",
             searchPlaceholder: "Rechercher un sujet (SEO, Next.js, tarif, Hainaut, IA...)",
             allCategories: "Tous",
             noResults: "Aucun article ne correspond à votre recherche.",
@@ -812,6 +820,10 @@ const translations: Record<Language, Translations> = {
             backToBlog: "Back to journal",
             readMore: "Read article",
             articlesCount: "published articles",
+            featuredGuides: "Featured guides",
+            otherArticles: "More articles",
+            searchResults: "Matching articles",
+            updatedOn: "Updated on",
             searchPlaceholder: "Search topics (SEO, Next.js, pricing, Hainaut, AI...)",
             allCategories: "All",
             noResults: "No articles match your search.",

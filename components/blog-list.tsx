@@ -3,13 +3,23 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Clock, Calendar, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Search } from "lucide-react";
 import {
   blogPosts,
   blogCategoryLabels,
   BlogCategory,
 } from "@/lib/blog-data";
 import { useLanguage } from "@/lib/language-context";
+
+const FEATURED_SLUGS = [
+  "combien-coute-site-web-belgique-2026",
+  "creation-site-web-hainaut-manage-pme",
+  "refonte-site-web-sans-perdre-seo",
+];
+
+const featuredPosts = FEATURED_SLUGS.flatMap((slug) =>
+  blogPosts.filter((post) => post.slug === slug),
+);
 
 const CATEGORY_ORDER: BlogCategory[] = [
   "seo",
@@ -54,16 +64,24 @@ export function BlogList() {
     });
   }, [selectedCategory, query, language]);
 
-  const showFeatured =
-    selectedCategory === "all" && query.trim() === "" && filteredPosts.length > 0;
-  const featuredPost = showFeatured ? filteredPosts[0] : null;
-  const gridPosts = showFeatured ? filteredPosts.slice(1) : filteredPosts;
+  const showFeatured = selectedCategory === "all" && query.trim() === "";
+  const postGroups = showFeatured
+    ? [
+        { id: "featured-guides", title: t.blog.featuredGuides, posts: featuredPosts },
+        {
+          id: "other-articles",
+          title: t.blog.otherArticles,
+          posts: filteredPosts.filter((post) => !FEATURED_SLUGS.includes(post.slug)),
+        },
+      ]
+    : [{ id: "search-results", title: t.blog.searchResults, posts: filteredPosts }];
 
   const formatDate = (date: string) =>
     new Date(date).toLocaleDateString(language === "fr" ? "fr-FR" : "en-US", {
       year: "numeric",
       month: "long",
       day: "numeric",
+      timeZone: "UTC",
     });
 
   return (
@@ -143,74 +161,24 @@ export function BlogList() {
         </div>
       </section>
 
-      {/* Posts Grid */}
-      <section className="py-14 sm:py-20">
-        <div className="mx-auto max-w-[1120px] space-y-10 px-5 sm:px-8">
-          {filteredPosts.length === 0 && (
-            <div className="rounded-2xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
-              {t.blog.noResults}
-            </div>
-          )}
+      <div className="mx-auto max-w-[1120px] space-y-12 px-5 py-12 sm:px-8 sm:py-16">
+        {filteredPosts.length === 0 && (
+          <div className="rounded-2xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
+            {t.blog.noResults}
+          </div>
+        )}
 
-          {/* Featured Latest Article */}
-          {featuredPost && (
-            <Link
-              href={`/blog/${featuredPost.slug}`}
-              className="group grid overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_48px_-28px_rgba(25,24,21,0.35)] md:grid-cols-12"
-            >
-              {featuredPost.image && (
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-panel md:col-span-6 md:aspect-auto md:min-h-[300px] md:border-r md:border-b-0">
-                  <Image
-                    src={featuredPost.image}
-                    alt={featuredPost.title[language]}
-                    fill
-                    priority
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-              )}
-
-              <div className="flex flex-col justify-between p-6 sm:p-9 md:col-span-6">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
-                        CATEGORY_BADGE_STYLES[featuredPost.category]
-                      }`}
-                    >
-                      {blogCategoryLabels[featuredPost.category][language]}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                      <Calendar className="h-3.5 w-3.5" />
-                      {formatDate(featuredPost.date)}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                      <Clock className="h-3.5 w-3.5" />
-                      {featuredPost.readTime}
-                    </span>
-                  </div>
-
-                  <h2 className="text-2xl leading-snug font-extrabold tracking-tight text-foreground transition-colors group-hover:text-brand sm:text-3xl">
-                    {featuredPost.title[language]}
-                  </h2>
-
-                  <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    {featuredPost.excerpt[language]}
-                  </p>
-                </div>
-
-                <div className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-foreground transition-colors group-hover:text-brand">
-                  <span>{t.blog.readMore}</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </div>
-              </div>
-            </Link>
-          )}
-
-          {/* Grid Posts */}
-          {gridPosts.length > 0 && (
-            <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-              {gridPosts.map((post) => (
+        {postGroups.filter((group) => group.posts.length > 0).map((group) => (
+          <section
+            key={group.id}
+            aria-labelledby={group.id}
+            className={group.id === "featured-guides" ? "rounded-3xl border border-border bg-panel/70 p-4 sm:p-7" : undefined}
+          >
+            <h2 id={group.id} className="mb-5 text-2xl font-extrabold tracking-tight text-foreground">
+              {group.title}
+            </h2>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {group.posts.map((post) => (
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
@@ -222,6 +190,7 @@ export function BlogList() {
                         src={post.image}
                         alt={post.title[language]}
                         fill
+                        sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 95vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
@@ -243,9 +212,9 @@ export function BlogList() {
                         </span>
                       </div>
 
-                      <h2 className="mt-3 text-lg leading-snug font-bold text-foreground transition-colors group-hover:text-brand">
+                      <h3 className="mt-3 text-lg leading-snug font-bold text-foreground transition-colors group-hover:text-brand">
                         {post.title[language]}
-                      </h2>
+                      </h3>
 
                       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
                         {post.excerpt[language]}
@@ -253,9 +222,9 @@ export function BlogList() {
                     </div>
 
                     <div className="mt-5 flex items-center justify-between pt-2 text-xs">
-                      <span className="text-muted-foreground">
+                      <time dateTime={post.date} className="text-muted-foreground">
                         {formatDate(post.date)}
-                      </span>
+                      </time>
                       <span className="inline-flex items-center gap-1 font-bold text-foreground transition-colors group-hover:text-brand">
                         <span>{t.blog.readMore}</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -265,9 +234,9 @@ export function BlogList() {
                 </Link>
               ))}
             </div>
-          )}
-        </div>
-      </section>
+          </section>
+        ))}
+      </div>
     </main>
   );
 }

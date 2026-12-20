@@ -24,6 +24,14 @@ export function BlogPostContent({ slug }: { slug: string }) {
     })
     .slice(0, 3);
 
+  const formatDate = (date: string) =>
+    new Date(date).toLocaleDateString(language === "fr" ? "fr-FR" : "en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    });
+
   return (
     <main className="min-h-screen bg-background py-12 sm:py-20">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
@@ -53,16 +61,19 @@ export function BlogPostContent({ slug }: { slug: string }) {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1">
               <Calendar className="h-3.5 w-3.5 text-brand" />
-              {new Date(post.date).toLocaleDateString(
-                language === "fr" ? "fr-FR" : "en-US",
-                { year: "numeric", month: "long", day: "numeric" }
-              )}
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1">
               <Clock className="h-3.5 w-3.5 text-brand" />
               {post.readTime}
             </span>
           </div>
+
+          {post.updatedAt && (
+            <p className="text-xs font-medium text-muted-foreground">
+              {t.blog.updatedOn} <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+            </p>
+          )}
 
           <h1 className="text-[clamp(1.85rem,4.5vw,2.85rem)] leading-[1.1] font-extrabold tracking-[-0.03em] text-foreground">
             {post.title[language]}

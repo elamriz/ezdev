@@ -50,12 +50,12 @@ export const blogPosts: BlogPost[] = [
     slug: "creation-site-web-hainaut-manage-pme",
     category: "seo",
     title: {
-      fr: "Création de site web dans le Hainaut (Manage, La Louvière, Mons, Charleroi) : le guide 2026 pour les PME",
-      en: "Website creation in Hainaut (Manage, La Louvière, Mons, Charleroi): the 2026 SME guide",
+      fr: "Préparer un site web pour sa PME dans le Hainaut",
+      en: "How to plan a website for your business in Hainaut",
     },
     excerpt: {
-      fr: "Comment les indépendants et PME du Hainaut peuvent transformer leur site vitrine en véritable moteur de devis locaux sur Google.",
-      en: "How independents and SMEs in Hainaut can turn their website into a reliable local lead-generation engine on Google.",
+      fr: "Les pages, les contenus et les questions à préparer avant de demander un devis pour un site web à Charleroi, Manage ou ailleurs dans le Hainaut.",
+      en: "A checklist of pages, materials and questions to prepare before requesting a website quote in Charleroi, Manage or elsewhere in Hainaut.",
     },
     keywords: {
       fr: [
@@ -76,64 +76,77 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2026-12-10",
     updatedAt: "2026-12-20",
-    readTime: "7 min",
+    readTime: "3 min",
     image: "/blog/hainaut-pme.jpg",
     content: {
       fr: `
-        <h2>Pourquoi un simple site vitrine ne suffit plus dans le Hainaut</h2>
-        <p>Aujourd'hui, qu'un client cherche un artisan à <strong>Manage</strong>, un cabinet à <strong>La Louvière</strong>, un commerçant à <strong>Mons</strong> ou un prestataire B2B à <strong>Charleroi</strong>, le réflexe est identique : il compare trois résultats sur Google en moins de trente secondes.</p>
-        <p>Beaucoup de PME du Hainaut possèdent encore un site lent, mal adapté au mobile ou sans structure SEO claire. Résultat : le site existe, mais il ne génère ni appels ni demandes de devis.</p>
+        <p>Pour préparer un site web dans le Hainaut, choisissez d’abord ce que vos visiteurs doivent pouvoir faire. Ils peuvent vouloir comprendre vos services, voir vos réalisations ou demander un devis. Listez ensuite les pages à créer, les photos et textes à fournir, et les communes où vous intervenez réellement. Cela permet de comparer des devis sur le même périmètre.</p>
 
-        <h3>Les 4 piliers d'un site rentable pour une entreprise hennuyère</h3>
+        <h2>Quelles pages prévoir pour un site vitrine ?</h2>
         <ul>
-          <li><strong>Vitesse d'affichage irréprochable</strong> : avec Next.js et un hébergement edge, vos pages s'ouvrent instantanément sur 4G/5G, ce qui améliore à la fois le taux de conversion et le score Core Web Vitals.</li>
-          <li><strong>Structure SEO locale propre</strong> : des pages dédiées à vos métiers et zones d'intervention (Centre, Manage, Nivelles, Soignies, Binche, Mons, Charleroi) reliées à une fiche Google Business Profile cohérente.</li>
-          <li><strong>Preuve sociale concrète</strong> : réalisations réelles, avis clients vérifiables et résultats chiffrés (comme <a href="/#projects">notre accompagnement pour COSTI ELEC</a> qui a généré +180% de trafic organique).</li>
-          <li><strong>Prise de contact sans friction</strong> : bouton WhatsApp direct, formulaire court et réponse rapide.</li>
+          <li><strong>Accueil.</strong> Présentez votre métier, les clients que vous accompagnez et votre zone d’intervention. Rendez le contact facile à trouver sur téléphone.</li>
+          <li><strong>Services.</strong> Décrivez chaque prestation importante, avec ce qui est inclus, un délai indicatif si vous en disposez et la façon de demander un devis.</li>
+          <li><strong>Réalisations.</strong> Montrez quelques projets avec le besoin du client, ce que vous avez livré et des photos que vous pouvez publier.</li>
+          <li><strong>Contact.</strong> Indiquez vos coordonnées, comment se déroule un premier échange et si vous vous déplacez ou recevez sur rendez-vous.</li>
         </ul>
 
-        <h3>Travailler avec une agence locale à Manage plutôt qu'une grosse structure</h3>
-        <p>Choisir une agence indépendante implantée à <strong>Manage</strong>, c'est parler directement à la personne qui conçoit et code votre outil, sans payer les frais de structure d'un grand groupe ni subir des délais interminables. On peut se rencontrer autour d'un café dans le Centre ou avancer efficacement en visio.</p>
-        <p>Vous préparez un site vitrine pour votre entreprise ? Retrouvez le budget de départ, les délais et ce qui est inclus dans notre <a href="/creation-site-web-hainaut">offre de création de site web dans le Hainaut</a>.</p>
-        <p>Pour aller plus loin sur la partie technique, consultez également <a href="/blog/optimiser-seo-nextjs">notre guide SEO technique avec Next.js</a> ou <a href="/#contact">contactez-nous pour discuter de votre projet</a>.</p>
+        <h2>Les informations à transmettre avant le devis</h2>
+        <p>Préparez vos services par ordre de priorité, votre logo, vos horaires, quelques photos légendées et la liste des communes desservies. Un artisan basé à Manage qui intervient à La Louvière et à Charleroi peut expliquer ces déplacements dans ses pages de services. Si vous avez déjà un site, partagez son adresse et signalez les pages qui comptent le plus pour votre activité.</p>
+
+        <h2>Les questions à poser à une agence web</h2>
+        <ol>
+          <li>Combien de pages sont incluses et qui rédige les textes ou prépare les photos ?</li>
+          <li>Les vues sur mobile, les titres et les liens de contact seront-ils vérifiés avant la mise en ligne ?</li>
+          <li>À qui appartiendront le nom de domaine, l’hébergement et le code ? Quels frais reviennent chaque année ?</li>
+          <li>Si le site existe déjà, quelles URL seront conservées et lesquelles seront redirigées ?</li>
+        </ol>
+        <p>Pour chiffrer le projet, consultez notre <a href="/blog/combien-coute-site-web-belgique-2026">guide des tarifs et frais à prévoir</a>. Pour un site existant, utilisez la <a href="/blog/refonte-site-web-sans-perdre-seo">checklist de refonte et de référencement</a>.</p>
+        <p>Ryzq Digital est basée à Manage et accompagne les entreprises de Charleroi et du Hainaut. Retrouvez les prestations, le délai indicatif et les moyens de nous contacter sur la <a href="/creation-site-web-hainaut">page de création de site web dans le Hainaut</a>.</p>
       `,
       en: `
-        <h2>Why a basic brochure site is no longer enough in Hainaut</h2>
-        <p>Whether a prospect searches for a contractor in <strong>Manage</strong>, a practice in <strong>La Louvière</strong>, a retailer in <strong>Mons</strong>, or a B2B partner in <strong>Charleroi</strong>, the habit is the same: they compare the top three Google results in under thirty seconds.</p>
-        <p>Many SMEs in Hainaut still rely on slow, outdated templates that fail on mobile and lack clear search structure. The site exists, yet produces zero qualified leads.</p>
+        <p>Start by deciding what visitors are likely to need on your business website in Hainaut. They may want to understand your services, see your work or request a quote. List the pages you need, the photos and text you can supply, and the places you actually serve. Use that list to compare quotes on the same scope.</p>
 
-        <h3>The 4 pillars of a high-converting SME website</h3>
+        <h2>Which pages should a small business website have?</h2>
         <ul>
-          <li><strong>Instant loading speed</strong>: built with Next.js and edge delivery so pages open immediately on mobile networks, boosting conversions and Core Web Vitals.</li>
-          <li><strong>Clean local SEO architecture</strong>: focused service pages connected to an optimized Google Business Profile covering Manage, La Louvière, Mons, Charleroi, and Walloon Brabant.</li>
-          <li><strong>Real proof</strong>: tangible case studies and measurable outcomes, like <a href="/#projects">COSTI ELEC</a> (+180% organic traffic).</li>
-          <li><strong>Frictionless contact</strong>: direct WhatsApp access, email, and clear response times.</li>
+          <li><strong>Home.</strong> Explain what you do, who you serve and where you work. Make the contact options easy to find on a phone.</li>
+          <li><strong>Services.</strong> Describe what is included, typical timelines when available and how to ask for a quote.</li>
+          <li><strong>Recent work.</strong> Show examples with the client’s needs, the work delivered and photos you have permission to publish.</li>
+          <li><strong>Contact.</strong> Provide contact details, explain the first step and say whether you travel or meet by appointment.</li>
         </ul>
 
-        <h3>Working with an independent agency in Manage</h3>
-        <p>Partnering with an independent agency based in <strong>Manage</strong> means working directly with the engineer building your product—faster iterations, transparent pricing, and zero corporate bloat. <a href="/#contact">Reach out to discuss your project</a>.</p>
-        <p>See starting prices, timelines, and deliverables in our <a href="/creation-site-web-hainaut">website design service for Hainaut businesses</a> (in French).</p>
+        <h2>What to send before requesting a quote</h2>
+        <p>Prepare your priority services, logo, opening hours, captioned photos and a list of the towns you serve. A tradesperson based in Manage who works in La Louvière and Charleroi can explain those service areas on the relevant pages. For an existing site, share its address and identify the pages that matter most to the business.</p>
+
+        <h2>What to ask a web agency</h2>
+        <ol>
+          <li>How many pages are included, and who supplies the text and images?</li>
+          <li>Will the agency check the mobile layout, page titles and contact links before launch?</li>
+          <li>Who will own the domain, hosting and source code? Which charges recur each year?</li>
+          <li>For a redesign, which URLs will stay the same and which will redirect?</li>
+        </ol>
+        <p>See our <a href="/blog/combien-coute-site-web-belgique-2026">guide to website costs in Belgium</a> for budgeting, or follow the <a href="/blog/refonte-site-web-sans-perdre-seo">redesign and SEO checklist</a> for an existing site.</p>
+        <p>Ryzq Digital is based in Manage and works with businesses in Charleroi and across Hainaut. See the <a href="/creation-site-web-hainaut">Hainaut web design service</a> for scope, timing and contact options (in French).</p>
       `,
     },
     faqs: [
       {
         question: {
-          fr: "Intervenez-vous uniquement à Manage et dans le Hainaut ?",
-          en: "Do you only work in Manage and Hainaut?",
+          fr: "Puis-je demander un devis si mes textes et photos ne sont pas prêts ?",
+          en: "Can I ask for a quote before my text and photos are ready?",
         },
         answer: {
-          fr: "Ryzq Digital est basé à Manage (7170, Hainaut), ce qui facilite les rencontres en personne dans le Centre, à Mons, Charleroi ou Nivelles, mais nous accompagnons des clients partout en Wallonie, à Bruxelles, en Flandre et en remote.",
-          en: "Ryzq Digital is based in Manage (Hainaut), making in-person meetings easy across Hainaut and Walloon Brabant, while we also serve clients across Brussels, Wallonia, Flanders, and remotely.",
+          fr: "Oui. Donnez la liste des pages et des services à présenter, puis indiquez les contenus dont vous disposez. Demandez que la rédaction, les photos ou leur mise en ligne soient précisées dans le devis.",
+          en: "Yes. List the pages and services you want to show, then say which materials you already have. Ask the agency to specify copywriting, photos and content entry in the quote.",
         },
       },
       {
         question: {
-          fr: "Combien de temps faut-il pour lancer un site vitrine optimisé SEO ?",
-          en: "How long does it take to launch an SEO-optimized website?",
+          fr: "Quel délai prévoir pour un site vitrine chez Ryzq Digital ?",
+          en: "How long does a marketing site take at Ryzq Digital?",
         },
         answer: {
-          fr: "Comptez généralement 2 à 4 semaines entre le cadrage initial, le design, le développement Next.js et la mise en production avec indexation Google.",
-          en: "Typically 2 to 4 weeks from initial scoping and design to Next.js build, launch, and Google Search Console indexing.",
+          fr: "Le délai indicatif est de 2 à 4 semaines selon le périmètre et la disponibilité des contenus. L’exploration et l’indexation par Google suivent leur propre calendrier après la publication.",
+          en: "Allow roughly 2 to 4 weeks, depending on scope and when the content is ready. Google crawls and indexes the pages on its own schedule after launch.",
         },
       },
     ],
@@ -142,12 +155,12 @@ export const blogPosts: BlogPost[] = [
     slug: "combien-coute-site-web-belgique-2026",
     category: "business",
     title: {
-      fr: "Combien coûte un site web ou une application mobile en Belgique en 2026 ?",
-      en: "How much does a website or mobile app cost in Belgium in 2026?",
+      fr: "Combien coûte un site web en Belgique ?",
+      en: "How much does a website cost in Belgium?",
     },
     excerpt: {
-      fr: "Fourchettes de prix transparentes pour un site vitrine, un e-commerce, un SaaS ou une app mobile iOS/Android en Belgique, sans mauvaises surprises.",
-      en: "Transparent budget ranges for a marketing site, e-commerce store, SaaS, or mobile app in Belgium without hidden surprises.",
+      fr: "Chez Ryzq Digital, un site vitrine démarre à 500 € HTVA et une boutique à 1 000 € HTVA. Comparez les prestations et les frais après la mise en ligne.",
+      en: "Ryzq Digital builds marketing sites from €500 and online stores from €1,000 excluding VAT. Compare what is included and which costs continue after launch.",
     },
     keywords: {
       fr: [
@@ -166,62 +179,67 @@ export const blogPosts: BlogPost[] = [
     },
     date: "2026-11-28",
     updatedAt: "2026-12-20",
-    readTime: "8 min",
+    readTime: "3 min",
     image: "/blog/pricing-belgium.jpg",
     content: {
       fr: `
-        <h2>Pourquoi les tarifs varient-ils autant d'un prestataire à l'autre ?</h2>
-        <p>En Belgique, un devis pour un site web peut aller de 500 € à plus de 25 000 €. Cet écart s'explique par les coûts de structure (les grosses agences facturent souvent leurs frais fixes) et par la complexité réelle du projet : un site vitrine bien structuré n'exige pas le même temps d'ingénierie qu'un e-commerce ou une application mobile sur mesure.</p>
+        <p>Chez Ryzq Digital, un <strong>site vitrine démarre à 500 € HTVA</strong> et une <strong>boutique en ligne à 1 000 € HTVA</strong>. Un site vitrine prend généralement 2 à 4 semaines selon le périmètre et la disponibilité des contenus. Le prix final dépend notamment du nombre de pages, des textes et photos à préparer et des fonctions à intégrer.</p>
 
-        <h3>Nos repères budgétaires chez Ryzq Digital (HTVA)</h3>
+        <h2>Tarifs de départ chez Ryzq Digital</h2>
+        <table>
+          <thead><tr><th scope="col">Projet</th><th scope="col">À partir de</th><th scope="col">Périmètre à préciser</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/creation-site-web-hainaut">Site vitrine</a></th><td><strong>500 € HTVA</strong></td><td>Pages de présentation, design mobile, référencement technique et liens de contact.</td></tr>
+            <tr><th scope="row"><a href="/creation-ecommerce-shopify-belgique">Boutique en ligne</a></th><td><strong>1 000 € HTVA</strong></td><td>Quantité de produits, paiement, modes de livraison et configuration du catalogue.</td></tr>
+            <tr><th scope="row">Application web ou mobile</th><td><strong>1 000 € HTVA</strong></td><td>Écrans, comptes utilisateurs, intégrations, données et éventuelle publication sur les stores.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Les frais à vérifier après la mise en ligne</h2>
         <ul>
-          <li><strong>Site vitrine orienté conversion & SEO (à partir de 500 € HTVA)</strong> : design sur mesure, copywriting structuré, Next.js ultra-rapide, balisage SEO local et suivi analytique. Délai : 2 à 4 semaines.</li>
-          <li><strong>E-commerce & Shopify (à partir de 1 000 € HTVA)</strong> : boutique clé en main ou headless, catalogue produits, paiement Bancontact / Stripe, gestion des commandes et SEO fiches produits.</li>
-          <li><strong>Application Web / SaaS sur mesure (à partir de 1 000 € HTVA)</strong> : authentification, base de données, tableau de bord métier, intégrations API ou automatisations IA.</li>
-          <li><strong>Application Mobile iOS & Android (à partir de 1 000 € HTVA)</strong> : design mobile soigné, temps réel, notifications push et accompagnement App Store / Google Play selon le périmètre.</li>
+          <li><strong>Nom de domaine et hébergement.</strong> Demandez le prix du renouvellement et à quel nom seront ouverts les comptes. La mise en place et l’abonnement sont deux postes à chiffrer.</li>
+          <li><strong>Maintenance et mises à jour.</strong> Demandez ce qui est couvert, le délai d’intervention et le tarif des modifications hors forfait.</li>
+          <li><strong>Services tiers pour une boutique.</strong> Vérifiez l’abonnement à la plateforme, les frais du prestataire de paiement et les applications payantes dont vous aurez besoin.</li>
         </ul>
 
-        <h3>Comment comparer les agences web à Charleroi ?</h3>
-        <p>Pour un site vitrine à Charleroi, demandez des devis portant sur le même nombre de pages. Comparez le design mobile, la rédaction des textes, le référencement de base et le coût annuel après le lancement. Si votre budget est serré, listez d’abord les pages et fonctionnalités dont vos clients auront besoin pour comprendre votre offre et vous joindre.</p>
-        <p>Ryzq Digital est basée à Manage et intervient à Charleroi. Notre <a href="/creation-site-web-hainaut">offre de création de site vitrine dans le Hainaut</a> démarre à 500 € HTVA. Le devis précise le périmètre avant le début du projet.</p>
-
-        <h3>Les coûts cachés à vérifier avant de signer</h3>
-        <p>Avant de choisir un prestataire, posez toujours ces trois questions :</p>
-        <ul>
-          <li>Êtes-vous <strong>100% propriétaire</strong> du code source et du nom de domaine ?</li>
-          <li>Les performances mobiles et le <strong>SEO technique</strong> sont-ils inclus dès la livraison ?</li>
-          <li>Quel est le coût réel d'hébergement et de maintenance mensuelle après le lancement ?</li>
-        </ul>
-        <p>Chez <a href="/">Ryzq Digital</a>, nous privilégions des devis clairs par étapes et vous gardez la pleine propriété de votre code. Besoin d'un chiffrage précis ? <a href="/#contact">Demandez une estimation gratuite sous 24h</a>.</p>
+        <h2>Comment comparer les devis d’agences web à Charleroi ?</h2>
+        <p>Envoyez la même liste de pages et de fonctions aux agences. Faites préciser qui fournit les textes et les photos, ce qui est prévu pour le référencement, le nombre de retours inclus et le coût des douze premiers mois. Comparez aussi ce que vous récupérez à la livraison, comme vos accès, votre domaine et votre code.</p>
+        <p>Pour cadrer un projet, utilisez le <a href="/blog/creation-site-web-hainaut-manage-pme">guide de préparation d’un site pour PME</a>. Ryzq Digital est basée à Manage et intervient à Charleroi. Retrouvez le périmètre et le contact sur notre <a href="/creation-site-web-hainaut">offre de création de site web dans le Hainaut</a>.</p>
       `,
       en: `
-        <h2>Why do web development quotes vary so widely in Belgium?</h2>
-        <p>In Belgium, quotes range from €500 to over €25,000 depending on agency overhead and technical complexity—a focused marketing site does not require the same engineering scope as a custom e-commerce store or mobile application.</p>
+        <p>At Ryzq Digital, a <strong>marketing website starts at €500 excluding VAT</strong> and an <strong>online store starts at €1,000 excluding VAT</strong>. A marketing website typically takes 2 to 4 weeks, depending on scope and when the content is ready. The final price depends on the number of pages, the content to prepare and the features required.</p>
 
-        <h3>Ryzq Digital transparent starting rates (excl. VAT)</h3>
+        <h2>Starting prices at Ryzq Digital</h2>
+        <table>
+          <thead><tr><th scope="col">Project</th><th scope="col">From</th><th scope="col">Scope to confirm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/creation-site-web-hainaut">Marketing website</a></th><td><strong>€500 excl. VAT</strong></td><td>Information pages, mobile design, technical SEO and contact links.</td></tr>
+            <tr><th scope="row"><a href="/creation-ecommerce-shopify-belgique">Online store</a></th><td><strong>€1,000 excl. VAT</strong></td><td>Product count, payment, shipping and catalogue setup.</td></tr>
+            <tr><th scope="row">Web or mobile app</th><td><strong>€1,000 excl. VAT</strong></td><td>Screens, user accounts, integrations, data and store publishing where relevant.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Expenses to check after launch</h2>
         <ul>
-          <li><strong>Conversion & SEO marketing site (from €500 excl. VAT)</strong>: custom design, fast Next.js build, structured local SEO, and analytics. Timeline: 2–4 weeks.</li>
-          <li><strong>E-commerce & Shopify store (from €1,000 excl. VAT)</strong>: Bancontact/Stripe checkout, product catalog, delivery setup, and product SEO.</li>
-          <li><strong>Custom Web App / SaaS (from €1,000 excl. VAT)</strong>: authentication, database design, dashboards, and API or AI workflows.</li>
-          <li><strong>iOS & Android Mobile App (from €1,000 excl. VAT)</strong>: mobile UX, real-time sync, push notifications, and store publishing depending on scope.</li>
+          <li><strong>Domain and hosting.</strong> Ask about renewal prices and whose name will be on the accounts. Check the setup and subscription costs separately.</li>
+          <li><strong>Maintenance and updates.</strong> Find out what is covered, response times and what extra edits will cost.</li>
+          <li><strong>Third-party store services.</strong> Check the platform subscription, payment processing fees and any paid apps you will need.</li>
         </ul>
 
-        <h3>How to compare web agencies in Charleroi</h3>
-        <p>Compare quotes for the same number of pages, then check mobile design, copywriting, SEO, and annual running costs. Ryzq Digital is based in Manage and serves Charleroi. See our <a href="/creation-site-web-hainaut">website design service for Hainaut businesses</a> (in French) for starting prices and timelines.</p>
-
-        <h3>Hidden costs to check before signing</h3>
-        <p>Always confirm code ownership, technical SEO inclusion, and ongoing hosting costs upfront. <a href="/#contact">Get a transparent estimate within 24h</a>.</p>
+        <h2>How to compare web agency quotes in Charleroi</h2>
+        <p>Send each agency the same list of pages and features. Ask who supplies the text and photos, which SEO work is included, how many revisions are covered and what the first twelve months will cost. Check what access you will receive on delivery, including the domain and source code.</p>
+        <p>Use our <a href="/blog/creation-site-web-hainaut-manage-pme">website planning guide</a> to define your scope. Ryzq Digital is based in Manage and serves Charleroi. See our <a href="/creation-site-web-hainaut">Hainaut web design service</a> for scope and contact details (in French).</p>
       `,
     },
     faqs: [
       {
         question: {
-          fr: "Peut-on démarrer avec un MVP puis faire évoluer le projet ?",
-          en: "Can we start with an MVP and expand later?",
+          fr: "L’hébergement est-il compris dans le prix du site ?",
+          en: "Is hosting included in the website price?",
         },
         answer: {
-          fr: "Oui, c'est même l'approche recommandée. Lancer un périmètre prioritaire en 3 à 5 semaines permet de valider le marché rapidement avant d'investir dans des fonctionnalités secondaires.",
-          en: "Yes—launching a focused MVP in 3 to 5 weeks lets you validate real user demand before investing in secondary features.",
+          fr: "Vérifiez dans le devis la différence entre la configuration au lancement et les frais de renouvellement. Demandez le montant et la fréquence de facturation pour le nom de domaine, l’hébergement et la maintenance.",
+          en: "Check the quote for launch setup and renewal costs. Ask how much the domain, hosting and maintenance will cost and how often they will be billed.",
         },
       },
     ],
@@ -230,12 +248,12 @@ export const blogPosts: BlogPost[] = [
     slug: "refonte-site-web-sans-perdre-seo",
     category: "seo",
     title: {
-      fr: "Refonte de site web : comment moderniser votre site sans perdre votre référencement Google ?",
-      en: "Website redesign: how to modernize your site without losing Google rankings",
+      fr: "5 vérifications SEO avant et après une refonte de site",
+      en: "Five SEO checks before and after a website redesign",
     },
     excerpt: {
-      fr: "La checklist technique indispensable (redirections 301, mapping d'URLs, balises canoniques, Search Console) pour réussir une refonte sans chute de trafic.",
-      en: "The essential technical checklist (301 redirects, URL mapping, canonicals, Search Console) to redesign without traffic drops.",
+      fr: "Une checklist avant et après la mise en ligne, avec le passage de Ryzq Digital vers www pour illustrer les redirections, les URL canoniques et le sitemap.",
+      en: "A checklist for launch using Ryzq Digital’s move to www to illustrate redirects, canonical URLs and sitemaps.",
     },
     keywords: {
       fr: [
@@ -253,48 +271,54 @@ export const blogPosts: BlogPost[] = [
       ],
     },
     date: "2026-10-18",
-    readTime: "6 min",
+    updatedAt: "2026-12-20",
+    readTime: "3 min",
     image: "/blog/website-redesign.jpg",
     content: {
       fr: `
-        <h2>L'erreur classique lors d'une refonte</h2>
-        <p>Changer de design ou passer d'un vieux CMS vers une stack moderne comme Next.js est souvent une excellente décision. Mais si les anciennes URLs disparaissent sans redirections, Google renvoie des erreurs 404 et votre positionnement accumulé pendant des années peut s'effondrer en quelques jours.</p>
+        <p>Pour limiter les pertes de visibilité après une refonte, commencez par repérer les pages qui reçoivent des clics ou des liens. Gardez leurs adresses quand c’est possible. Quand une URL change, redirigez-la directement vers la page équivalente et vérifiez que le sitemap présente l’adresse finale.</p>
 
-        <h3>La checklist en 5 étapes pour zéro perte SEO</h3>
+        <h2>Les 5 vérifications avant et après la mise en ligne</h2>
         <ol>
-          <li><strong>Inventaire complet des URLs actuelles</strong> : exportez toutes les pages indexées depuis Google Search Console et identifiez celles qui attirent du trafic ou des backlinks.</li>
-          <li><strong>Plan de redirections 301 strict</strong> : chaque ancienne URL modifiée doit pointer en 301 vers sa page équivalente (jamais tout rediriger en masse vers l'accueil).</li>
-          <li><strong>Préservation du contenu et des balises</strong> : conservez ou améliorez les titres <code>&lt;title&gt;</code>, <code>H1</code>, méta-descriptions et données structurées JSON-LD.</li>
-          <li><strong>Gain de performance mesurable</strong> : profitez de la refonte pour améliorer le LCP, compresser les images en WebP/AVIF et alléger le JavaScript.</li>
-          <li><strong>Suivi post-lancement</strong> : soumettez le nouveau <code>sitemap.xml</code> dans Search Console le jour J et surveillez les logs d'exploration pendant 30 jours.</li>
+          <li><strong>Inventorier les pages importantes.</strong> Exportez les pages du rapport Performances de Search Console et repérez celles qui reçoivent des clics ou des liens. Relevez leurs titres, leurs contenus utiles et les moyens de contact.</li>
+          <li><strong>Préparer les redirections.</strong> Associez chaque ancienne URL qui change à sa nouvelle page. Utilisez une redirection permanente 301 ou 308 et vérifiez qu’elle mène à la bonne page en un seul saut.</li>
+          <li><strong>Aligner les adresses.</strong> Pour chaque page finale, vérifiez un statut HTTP 200, une balise canonique qui pointe vers cette page et la même adresse dans le sitemap et les liens internes.</li>
+          <li><strong>Tester les pages sur mobile.</strong> Ouvrez les pages qui génèrent des visites ou des demandes. Testez la navigation, les formulaires et les liens de contact, puis vérifiez que l’accès aux pages publiques est autorisé.</li>
+          <li><strong>Suivre le recrawl.</strong> Soumettez le sitemap mis à jour. Inspectez quelques URL prioritaires, comparez l’adresse canonique déclarée à celle retenue par Google et suivez les impressions et les clics des pages migrées.</li>
         </ol>
 
-        <h3>Besoin d'un audit avant votre refonte ?</h3>
-        <p>Nous accompagnons régulièrement des entreprises en Belgique pour migrer des sites vieillissants vers des plateformes rapides tout en boostant leur trafic organique. <a href="/#contact">Parlons de votre refonte</a>.</p>
+        <h2>Comment Ryzq Digital est passé à www</h2>
+        <p>Ryzq Digital servait ses pages sur <code>www.ryzq.dev</code>, mais les balises canoniques et le sitemap indiquaient <code>ryzq.dev</code>, qui redirigeait temporairement. Les adresses envoyées aux moteurs se contredisaient.</p>
+        <p>Nous avons aligné les balises et le sitemap sur <code>www.ryzq.dev</code>, puis configuré une redirection permanente 308 qui conserve le chemin et les paramètres. Après le déploiement, nous avons vérifié que les 18 URL du sitemap répondaient avec le statut 200 et déclaraient leur propre adresse. Google peut encore montrer l’ancienne adresse dans son rapport jusqu’à une nouvelle exploration.</p>
+        <p>Vous préparez une refonte ? Rassemblez vos URL prioritaires et votre liste de changements, puis consultez notre <a href="/referencement-seo-belgique">accompagnement SEO technique en Belgique</a> ou <a href="/#contact">discutez de votre refonte avec Ryzq Digital</a>.</p>
       `,
       en: `
-        <h2>The classic redesign mistake</h2>
-        <p>Upgrading an aging CMS to Next.js is a smart move—unless old URLs vanish without redirects, triggering 404 errors and wiping out years of search authority.</p>
+        <p>To reduce the risk of losing visibility during a redesign, identify the pages that already receive clicks or links. Keep their addresses where possible. If a URL changes, redirect it straight to the matching page and make sure the sitemap lists the final address.</p>
 
-        <h3>5-step zero-loss SEO checklist</h3>
+        <h2>Five checks before and after launch</h2>
         <ol>
-          <li><strong>Crawl & inventory existing URLs</strong> via Google Search Console to spot traffic-driving pages and backlinks.</li>
-          <li><strong>Build a 1-to-1 301 redirect map</strong> so every changed URL points to its closest equivalent.</li>
-          <li><strong>Preserve & improve metadata</strong> (titles, headings, canonicals, and JSON-LD schema).</li>
-          <li><strong>Upgrade Core Web Vitals</strong> with optimized images and server-rendered pages.</li>
-          <li><strong>Submit your updated sitemap</strong> and monitor Search Console coverage for 30 days after launch.</li>
+          <li><strong>Inventory the important pages.</strong> Export the pages from the Search Console Performance report and identify those that receive clicks or links. Record their titles, useful content and contact options.</li>
+          <li><strong>Map the redirects.</strong> Match each changed address to its corresponding new page. Use a permanent 301 or 308 redirect and check that it leads to the correct page in one step.</li>
+          <li><strong>Align the addresses.</strong> For each final page, confirm an HTTP 200 response, a canonical tag pointing to that page and the same address in the sitemap and internal links.</li>
+          <li><strong>Test on a phone.</strong> Open pages that already attract visitors or enquiries. Test navigation, forms and contact links, and confirm public pages are accessible to crawlers.</li>
+          <li><strong>Follow the recrawl.</strong> Submit the updated sitemap, inspect a few important URLs and compare the declared canonical with the one Google selects. Track impressions and clicks on the pages you moved.</li>
         </ol>
+
+        <h2>How Ryzq Digital moved to www</h2>
+        <p>Ryzq Digital served its pages on <code>www.ryzq.dev</code>, but its canonical tags and sitemap used <code>ryzq.dev</code>, which redirected temporarily. Those signals gave search engines two different addresses.</p>
+        <p>We updated the tags and sitemap to use <code>www.ryzq.dev</code> and enabled a permanent 308 redirect that keeps the path and query parameters. After launch, we verified that all 18 sitemap URLs returned HTTP 200 and declared their own address. Google reports can still show the old address until it recrawls the page.</p>
+        <p>Planning a redesign? List your priority URLs and proposed changes, then see our <a href="/referencement-seo-belgique">technical SEO service in Belgium</a> (in French) or <a href="/#contact">talk through your redesign with Ryzq Digital</a>.</p>
       `,
     },
     faqs: [
       {
         question: {
-          fr: "Une refonte peut-elle au contraire augmenter mon trafic Google ?",
-          en: "Can a redesign actually increase Google traffic?",
+          fr: "Une redirection 301 ou 308 suffit-elle après une refonte ?",
+          en: "Is a 301 or 308 redirect enough after a redesign?",
         },
         answer: {
-          fr: "Oui ! Lorsque les redirections sont propres et que le nouveau site est beaucoup plus rapide, mieux structuré et optimisé mobile, Google récompense généralement la migration par une hausse de visibilité.",
-          en: "Yes—when redirects are clean and the new site improves speed, mobile UX, and semantic structure, rankings typically grow post-migration.",
+          fr: "Vérifiez aussi que chaque destination est la bonne page, qu’elle répond avec un statut 200 et que sa balise canonique, le sitemap et les liens internes utilisent tous la nouvelle adresse.",
+          en: "Also check that each destination is the correct page, returns HTTP 200 and uses the new address consistently in the canonical tag, sitemap and internal links.",
         },
       },
     ],

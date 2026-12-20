@@ -91,13 +91,11 @@ const data: SeoLandingData = {
     },
     {
       slug: "refonte-site-web-sans-perdre-seo",
-      title:
-        "Refonte de site web : comment moderniser votre site sans perdre votre référencement ?",
+      title: "5 vérifications SEO avant et après une refonte de site",
     },
     {
       slug: "creation-site-web-hainaut-manage-pme",
-      title:
-        "Création de site web dans le Hainaut (Manage, La Louvière, Mons, Charleroi)",
+      title: "Préparer un site web pour sa PME dans le Hainaut",
     },
   ],
 };
